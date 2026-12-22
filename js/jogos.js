@@ -10,6 +10,8 @@
    descricao  uma frase curta
    jogadores  ex.: "1 a 4 pessoas"
    controle   ex.: "Tela e celulares", "Teclado", "Controle ou toque"
+   roda       onde o jogo funciona; apague da lista o que não servir
+              opções: "PC", "TV", "Celular", "Tablet", "Navegador"
    tipos      viram os botões de filtro lá em cima
    previa     GIF que toca na tela da máquina (proporção 4:3, ex. 480x360)
    parada     imagem parada, usada quando a pessoa pausa as prévias
@@ -22,10 +24,11 @@
 const JOGOS = [
   {
     nome: "Ludo Faísca",
-    link: "",
+    link: "https://ludo-faisca.onrender.com/",
     descricao: "O Ludo de sempre ou com poderes: foguete, TNT, gelo e escudo.",
     jogadores: "1 a 4 pessoas",
     controle: "Toque ou controle",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Tabuleiro"],
     previa: "previas/ludo-faisca.gif",
     parada: "previas/ludo-faisca.png",
@@ -33,10 +36,11 @@ const JOGOS = [
   },
   {
     nome: "Stop",
-    link: "",
+    link: "https://stop-enos.onrender.com/",
     descricao: "Sorteie a letra, preencha tudo no celular e grite antes dos outros.",
     jogadores: "2 a 10 pessoas",
     controle: "Tela e celulares",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Palavras", "Em grupo"],
     previa: "previas/stop.gif",
     parada: "previas/stop.png",
@@ -45,19 +49,33 @@ const JOGOS = [
   },
   {
     nome: "Traço Torto",
-    link: "",
+    link: "https://traco-torto.onrender.com/tela",
     descricao: "Um desenha no celular, o resto da sala tenta adivinhar em voz alta.",
     jogadores: "2 a 10 pessoas",
     controle: "Tela e celulares",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Desenho", "Em grupo"],
     previa: "previas/traco-torto.gif",
     parada: "previas/traco-torto.png",
     cor: "#f2b134", tinta: "#1d1d2c", letra: "mao",
     celulares: true
+  },
+  {
+    nome: "Vigilanche",
+    link: "https://kizaboladao.itch.io/vigilante-navegador",
+    descricao: "Combate de carros com todo mundo dividindo a mesma tela. Ainda sem modo online.",
+    jogadores: "Até 8 pessoas",
+    controle: "Controle ou toque",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação", "Em grupo"],
+    previa: "previas/vigilanche.gif",
+    parada: "previas/vigilanche.png",
+    cor: "#1f6bff", tinta: "#ffffff", letra: "cartaz"
   }
 ];
 
-/* Mostra uma máquina desligada no fim, avisando que vem jogo novo. */
+/* Mostra uma máquina desligada no fim, avisando que vem jogo novo.
+   Ela some sozinha quando ficaria isolada em uma fileira. */
 const MOSTRAR_PROXIMO = true;
 
 /* Links do rodapé. Deixe vazio o que não quiser mostrar. */

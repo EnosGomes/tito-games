@@ -26,6 +26,15 @@ const painel = `<svg class="comandos" viewBox="0 0 240 46" aria-hidden="true">
   <ellipse cx="52" cy="34" rx="22" ry="8" fill="#0006"/><g class="manche"><path d="M52 33V13" stroke="#cfc4e6" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="11" r="10" fill="var(--c)"/><circle cx="49" cy="8" r="3" fill="#fff9"/></g>
   ${[[134, 28], [166, 19], [198, 25]].map(([x, y], i) => `<g><ellipse cx="${x}" cy="${y + 4}" rx="12" ry="8" fill="#0006"/><ellipse class="bt b${i}" cx="${x}" cy="${y}" rx="12" ry="8" fill="${["#ffd23f", "var(--c)", "#fff"][i]}"/></g>`).join("")}</svg>`;
 
+const icones = {
+  "PC": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  "TV": '<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M7 2l5 5 5-5"/>',
+  "Celular": '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  "Tablet": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 17.5h4"/>',
+  "Navegador": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/>'
+};
+const compat = r => (r || []).length ? `<ul class="roda" aria-label="Compatível com">${r.map(n => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icones[n] || ""}</svg>${limpo(n)}</li>`).join("")}</ul>` : "";
+
 const maquina = (j, i) => {
   const url = endereco(j.link);
   return `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
@@ -35,6 +44,7 @@ const maquina = (j, i) => {
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
       <ul><li>${limpo(j.jogadores)}</li><li>${limpo(j.controle)}</li></ul>
+      ${compat(j.roda)}
       ${url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
             : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`}
     </div></article>`;
@@ -64,13 +74,19 @@ function filtrar() {
     c.hidden = !ok; n += ok;
   });
   const fim = document.querySelector(".desligada");
-  if (fim) fim.hidden = tipo !== "Todos" || !!q;
+  if (fim) {
+    /* não deixa a máquina desligada sozinha em uma fileira */
+    const colunas = getComputedStyle($("maquinas")).gridTemplateColumns.split(" ").length;
+    fim.hidden = tipo !== "Todos" || !!q || (colunas > 1 && n % colunas === 0);
+  }
   $("vazio").hidden = n > 0;
   $("sortear").disabled = n === 0;
   [...$("filtros").children].forEach((b, i) => b.setAttribute("aria-pressed", tipos[i] === tipo));
 }
 $("filtros").onclick = e => { const i = [...$("filtros").children].indexOf(e.target.closest("button")); if (i >= 0) { tipo = tipos[i]; filtrar() } };
 $("busca").oninput = filtrar;
+addEventListener("resize", filtrar);
+filtrar();
 $("limpar").onclick = () => { tipo = "Todos"; $("busca").value = ""; filtrar() };
 
 /* ---------- pausar prévias ---------- */
