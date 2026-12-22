@@ -43,6 +43,7 @@ const maquina = (j, i) => {
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
+      ${j.destaque ? `<p class="destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/></svg>${limpo(j.destaque)}</p>` : ""}
       <ul><li>${limpo(j.jogadores)}</li><li>${limpo(j.controle)}</li></ul>
       ${compat(j.roda)}
       ${url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`

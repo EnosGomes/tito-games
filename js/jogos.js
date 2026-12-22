@@ -9,7 +9,8 @@
               vazio = a máquina aparece com o botão "Em breve"
    descricao  uma frase curta
    jogadores  ex.: "1 a 4 pessoas"
-   controle   ex.: "Tela e celulares", "Teclado", "Controle ou toque"
+   controle   ex.: "Tela e celulares", "Teclado", "Controle ou tela do celular"
+   destaque   opcional: algo especial do jogo, em amarelo na máquina
    roda       onde o jogo funciona; apague da lista o que não servir
               opções: "PC", "TV", "Celular", "Tablet", "Navegador"
    tipos      viram os botões de filtro lá em cima
@@ -27,7 +28,8 @@ const JOGOS = [
     link: "https://ludo-faisca.onrender.com/",
     descricao: "O Ludo de sempre ou com poderes: foguete, TNT, gelo e escudo.",
     jogadores: "1 a 4 pessoas",
-    controle: "Toque ou controle",
+    controle: "Controle ou tela do celular",
+    destaque: "Funciona com o controle remoto da TV",
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Tabuleiro"],
     previa: "previas/ludo-faisca.gif",
@@ -65,7 +67,7 @@ const JOGOS = [
     link: "https://kizaboladao.itch.io/vigilante-navegador",
     descricao: "Combate de carros com todo mundo dividindo a mesma tela. Ainda sem modo online.",
     jogadores: "Até 8 pessoas",
-    controle: "Controle ou toque",
+    controle: "Controle ou tela do celular",
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Ação", "Em grupo"],
     previa: "previas/vigilanche.gif",
