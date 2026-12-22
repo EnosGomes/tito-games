@@ -1,0 +1,45 @@
+# Tito Games
+
+Portal estático em HTML, CSS e JavaScript. Não precisa instalar nada: abra o `index.html` no navegador.
+
+## Colocar o link de um jogo
+
+Abra `js/jogos.js` e preencha o campo `link` com o endereço completo:
+
+```js
+link: "https://seu-usuario.github.io/ludo-faisca/",
+```
+
+Enquanto o `link` estiver vazio, a máquina mostra "Em breve". Com o link, ela mostra "Jogar" e a máquina inteira vira o botão.
+
+## Adicionar um jogo novo
+
+1. Coloque o GIF em `previas/`, na proporção 4:3 (480 × 360 fica ótimo, de preferência com menos de 1 MB).
+2. Coloque também uma imagem parada do jogo (PNG ou JPG) na mesma pasta.
+3. Em `js/jogos.js`, copie um bloco `{ ... }`, cole depois do último e troque os textos. Separe os blocos com vírgula.
+
+Os filtros são criados sozinhos a partir do campo `tipos`. A busca aparece quando houver 6 jogos ou mais.
+
+### Fazer o GIF a partir de um vídeo da tela
+
+Com o ffmpeg instalado, este comando usa 5 segundos a partir do segundo 3:
+
+```
+ffmpeg -ss 3 -t 5 -i video.mp4 -vf "fps=12,scale=480:360:force_original_aspect_ratio=increase,crop=480:360,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse" previas/meu-jogo.gif
+```
+
+## Publicar no GitHub Pages
+
+1. Crie um repositório público e envie todo o conteúdo desta pasta, com o `index.html` na raiz.
+2. No repositório, abra Settings > Pages.
+3. Em Source, escolha "Deploy from a branch", depois `main` e `/ (root)`, e salve.
+
+Em alguns minutos o endereço aparece nessa mesma página.
+
+## Mudar o nome e as cores
+
+- Nome: procure por "Tito Games" no `index.html`. O ícone da aba é o `icone.svg`.
+- Cores: estão no começo do `css/estilo.css`, um bloco para o modo escuro e outro para o claro.
+- Links do rodapé (GitHub, itch.io, Instagram): no fim do `js/jogos.js`.
+
+As fontes em `fonts/` (Unbounded, Onest, Lilita One e Patrick Hand) têm licença aberta SIL OFL.
