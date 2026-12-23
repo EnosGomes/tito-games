@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="escuro">
+<head>
+<meta charset="utf-8">
+<title>Painel do Tito Games</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/painel.css">
+<script>try{document.documentElement.dataset.modo=localStorage.getItem('tito-modo')||'escuro'}catch(e){}</script>
+</head>
+<body>
+<main class="painel-geral">
+  <header class="cabeca">
+    <div><h1>Painel dos jogos</h1><p id="quando" role="status">Conferindo os jogos.</p></div>
+    <button class="ficha" id="atualizar" type="button">Atualizar</button>
+  </header>
+
+  <section class="total" aria-label="Agora">
+    <div><b id="tPessoas">0</b><span>pessoas jogando</span></div>
+    <div><b id="tSalas">0</b><span>salas abertas</span></div>
+    <div><b id="tLigados">0</b><span>jogos gastando horas</span></div>
+  </section>
+
+  <section aria-labelledby="hJogos"><h2 id="hJogos">Cada jogo</h2><div class="quadros" id="quadros"></div></section>
+
+  <section class="horas" aria-labelledby="hHoras">
+    <h2 id="hHoras">Horas grátis do Render neste mês</h2>
+    <div class="horas-grade">
+      <form id="fHoras">
+        <label for="usadas">Horas já usadas</label>
+        <div><input id="usadas" type="number" inputmode="decimal" min="0" max="750" step="0.1" placeholder="ex.: 120"><button type="submit">Salvar</button></div>
+        <p>O Render só mostra esse número na sua conta. <a href="https://dashboard.render.com/billing#included-usage" target="_blank" rel="noopener">Ver no Render</a> e copie aqui.</p>
+      </form>
+      <div id="resumo" aria-live="polite"></div>
+    </div>
+  </section>
+  <p class="nota">Só aparecem totais, sem nome de ninguém nem código de sala. Quem joga Ludo Faísca sozinho ou no mesmo aparelho não passa pelo servidor e não entra na conta.</p>
+</main>
+<script src="js/painel.js"></script>
+</body>
+</html>

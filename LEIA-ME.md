@@ -36,6 +36,14 @@ ffmpeg -ss 3 -t 5 -i video.mp4 -vf "fps=12,scale=480:360:force_original_aspect_r
 
 Em alguns minutos o endereço aparece nessa mesma página.
 
+## Painel de controle
+
+Abra `painel.html` no endereço do portal. Ele mostra pessoas, salas, quanto ainda cabe em cada jogo e as horas grátis do Render. Nenhuma página do portal aponta para ele, mas ele não tem senha: quem souber o endereço consegue ver os totais.
+
+- Conferir um jogo que está dormindo não o acorda. O botão "Acordar e ver" acorda e gasta horas.
+- As horas usadas são digitadas por você, copiadas da página de cobrança do Render, e ficam salvas só naquele navegador.
+- Cada servidor precisa ter as rotas `/status` e `/robots.txt`. Para incluir um jogo novo, coloque-o na lista do começo de `js/painel.js`.
+
 ## Mudar o nome e as cores
 
 - Nome: procure por "Tito Games" no `index.html`. O ícone da aba é o `icone.svg`.

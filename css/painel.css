@@ -1,0 +1,33 @@
+.painel-geral{max-width:1160px;margin:auto;padding:clamp(20px,4vw,44px) clamp(16px,3vw,40px) 64px}
+.cabeca{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.cabeca p{margin:8px 0 0;color:var(--suave)}.cabeca .ficha{padding:0 28px;justify-content:center}
+.painel-geral h2{font-size:24px;margin:44px 0 18px}
+.total{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:28px;background:#6419e0;color:#fff;border-radius:20px;overflow:hidden}
+.total div{padding:20px clamp(12px,2.5vw,28px)}
+.total b{display:block;font:800 clamp(32px,6vw,60px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.total span{display:block;margin-top:8px;line-height:1.25}
+.quadros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+.quadro{display:flex;flex-direction:column;background:var(--gab);color:var(--gabtinta);border-radius:16px;overflow:hidden}
+.quadro h3{margin:0;padding:12px 20px;background:var(--c);color:var(--t);font:400 28px/1.1 "Lilita One",sans-serif}
+.quadro>div{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.quadro p{margin:0}
+.estado{font-weight:700;display:flex;gap:10px;align-items:center}
+.estado::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#a99bc4}
+.estado.livre::before{background:#4be08a}.estado.atencao::before{background:#ffd23f}.estado.cheio::before{background:#ff6b6b}
+.medida{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.medida strong{font-size:19px;font-variant-numeric:tabular-nums}
+.trilho{grid-column:1/-1;height:10px;border-radius:5px;background:#0005;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:5px;background:#ffd23f}.trilho .alto{background:#ff7d7d}
+.medida small{grid-column:1/-1;font-size:15px;color:var(--gabsuave)}
+.quadro button{margin-top:auto;min-height:48px;border-radius:12px;background:#fff2;box-shadow:inset 0 0 0 2px #fff5;font-weight:700}
+.quadro button:disabled{cursor:progress;opacity:.75}
+.horas-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 48px;align-items:start}
+.horas label{font-weight:700}
+.horas form div{display:flex;gap:10px;margin:8px 0}
+.horas input{flex:1;min-height:50px;padding:0 14px;border:2px solid var(--linha);border-radius:12px;background:var(--parede);font-size:18px}
+.horas form button{min-height:50px;padding:0 20px;border-radius:12px;background:var(--ficha);color:var(--fichatinta);font-weight:700}
+.horas p{margin:0 0 8px;color:var(--suave)}
+#resumo b{display:block;font:800 clamp(28px,4vw,42px)/1.1 Unbounded,sans-serif;color:var(--tinta);margin-bottom:12px}
+#resumo .trilho{height:16px;border-radius:8px;background:var(--chip);margin-bottom:14px}#resumo .trilho i{background:#8b3dff;border-radius:8px}#resumo .trilho .alto{background:#e3122a}
+.nota{margin:40px 0 0;color:var(--suave);max-width:70ch}
+@media(max-width:760px){.horas-grade{grid-template-columns:1fr}.cabeca .ficha{width:100%}}
