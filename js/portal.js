@@ -71,6 +71,8 @@ const botao = (j, url) => url ? `<a class="jogar" href="${limpo(url)}" aria-labe
 const eNovo = j => { const [a, m, d] = String(j.lancado || "").split("-").map(Number); const t = a ? Date.now() - new Date(a, m - 1, d) : -1; return t >= 0 && t < 14 * 864e5 };
 const curtir = (j, extra = "") => `<button class="curtir ${extra}" type="button" data-curtir="${chaveDe(j)}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span></span></button>`;
 
+/* a versão vem do GitHub (js/versao.js); o Vigilanche, do itch.io, tem número fixo em jogos.js */
+const versoes = {};
 const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
     <div class="topoMaq">${rede(j)}${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
@@ -80,6 +82,7 @@ const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo
       <p>${limpo(j.descricao)}</p>
       <ul class="avisos" aria-label="Como controlar">${avisos(j)}</ul>
       <p class="gente">${limpo(j.jogadores)}</p>
+      <p class="versao" data-versao="${chaveDe(j)}" hidden></p>
       ${compat(j.roda)}
       ${botao(j, endereco(j.link))}
       <div class="pe">${curtir(j)}<button class="mais" type="button" aria-haspopup="dialog" aria-label="Ver detalhes de ${limpo(j.nome)}">Ver detalhes</button></div>
@@ -92,7 +95,7 @@ function ficha(i, id) {
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}</div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -112,6 +115,11 @@ const proxima = `<article class="maq desligada" style="--c:#8b3dff;--t:#fff">
     <div class="corpo"><p>Esta máquina ainda está em montagem. O próximo jogo entra aqui.</p></div></article>`;
 
 $("maquinas").innerHTML = JOGOS.map(maquina).join("") + (MOSTRAR_PROXIMO ? proxima : "");
+JOGOS.forEach(j => {
+  const k = chaveDe(j), pronta = v => { if (!v) return; versoes[k] = Versao.texto(v); document.querySelectorAll(`[data-versao="${k}"]`).forEach(e => { e.textContent = versoes[k]; e.hidden = false }) };
+  if (j.repo) Versao.de(j.repo).then(pronta);
+  else if (j.versao) pronta({ numero: j.versao, quando: j.atualizado ? j.atualizado + "T12:00" : "" });
+});
 const cartas = [...document.querySelectorAll(".maq[data-i]")];
 
 function ranquear(novas) {

@@ -65,6 +65,14 @@ As **curtidas** usam o mesmo banco. Se elas não aparecerem, publique de novo o 
 - **Capa do link:** é o `capa.jpg` (1200 × 630). O WhatsApp guarda a capa antiga por um tempo; mandar o link com `?2` no fim costuma forçar a nova.
 - **Aplicativo:** o nome e o ícone ficam em `app.webmanifest` e na pasta `icones/`. O `sw.js` sempre busca a versão nova do site.
 
+## Versão dos jogos
+
+A versão sobe sozinha: cada commit na `master` do jogo soma 1. Ela aparece no portal e na tela inicial do jogo. Quem lê o GitHub é o `js/versao.js`, que os jogos também usam; se mudar o nome ou o lugar dele, a versão some de dentro dos jogos.
+
+Jogo novo: ponha `repo` em `js/jogos.js` e, no menu do jogo, `<versao-tito jogo="nome-do-repo"></versao-tito>` com `<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>` antes de `</body>`.
+
+O Vigilanche está no itch.io: troque `versao` e `atualizado` à mão em `js/jogos.js`.
+
 ## Pix
 
 A chave fica em `const PIX`, no fim do `js/jogos.js`. O QR Code muda sozinho junto com ela. Chave vazia esconde a área.

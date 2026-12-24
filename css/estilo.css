@@ -113,6 +113,7 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .avisos li{display:flex;align-items:center;gap:10px}
 .avisos svg,.jeitos svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .corpo .gente{margin-top:auto;color:var(--gabsuave);font-size:15px}
+.corpo .versao{margin-top:-6px;font-weight:700;font-size:15px}
 .mais{position:relative;z-index:1;min-height:44px;padding:0 8px;background:none;color:var(--gabtinta);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .maq:has(.jogar):hover .jogar:not(.breve),.maq.aberta .jogar:not(.breve),.espiar .jogar:not(.breve),.jogar:not(.breve):hover,.jogar:not(.breve):focus-visible{background:#2fdc74;color:#04240f}
 

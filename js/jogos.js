@@ -12,6 +12,10 @@
    acorda     só para jogos que dormem no Render: endereço de uma imagem pequena
               do próprio jogo. O portal espera ela abrir antes de mandar a pessoa
    lancado    data de lançamento, "ano-mês-dia". Mostra "Novo" por 14 dias
+   repo       nome do projeto no GitHub (tem que ser público). A versão sobe
+              sozinha a cada commit e aparece na máquina e dentro do jogo
+   versao     só para jogo sem "repo": o número da versão, trocado na mão
+   atualizado junto com "versao": data da última atualização, "ano-mês-dia"
    nivel      "Fácil", "Médio" ou "Difícil": a etiqueta em cima da máquina
    online     true = tem modo online; false = só offline. Vira etiqueta também
    descricao  uma frase curta
@@ -41,6 +45,7 @@ const JOGOS = [
   {
     nome: "Ludo Faísca",
     link: "https://ludo-faisca.onrender.com/",
+    repo: "ludofaisca",
     acorda: "https://ludo-faisca.onrender.com/acordado.svg",
     nivel: "Fácil",
     online: true,
@@ -59,6 +64,7 @@ const JOGOS = [
   {
     nome: "Stop",
     link: "https://stop-enos.onrender.com/",
+    repo: "stop-enos",
     acorda: "https://stop-enos.onrender.com/comum/convite.png",
     nivel: "Médio",
     online: true,
@@ -77,6 +83,7 @@ const JOGOS = [
   {
     nome: "Traço Torto",
     link: "https://traco-torto.onrender.com/tela",
+    repo: "traco-torto",
     acorda: "https://traco-torto.onrender.com/icone.svg",
     nivel: "Fácil",
     online: true,
@@ -95,6 +102,7 @@ const JOGOS = [
   {
     nome: "Vigilanche",
     link: "https://kizaboladao.itch.io/vigilante-navegador",
+    versao: 12, atualizado: "2026-12-04",
     nivel: "Difícil",
     online: false,
     descricao: "Combate de carros com todo mundo dividindo a mesma tela. Ainda sem modo online.",
@@ -113,6 +121,7 @@ const JOGOS = [
     nome: "Esconde-Esconde",
     subnome: "Chicote Queimado",
     link: "https://enosgomes.github.io/esconde/",
+    repo: "esconde",
     nivel: "Médio",
     online: false,
     lancado: "2026-12-24",
@@ -132,6 +141,7 @@ const JOGOS = [
     nome: "Bola na Rua",
     subnome: "Travinha e Vôlei",
     link: "https://travinha.onrender.com/",
+    repo: "travinha",
     nivel: "Difícil",
     online: false,
     lancado: "2026-12-24",
@@ -150,6 +160,7 @@ const JOGOS = [
   {
     nome: "Queimado",
     link: "https://enosgomes.github.io/queimado/",
+    repo: "queimado",
     nivel: "Médio",
     online: false,
     lancado: "2026-12-24",
