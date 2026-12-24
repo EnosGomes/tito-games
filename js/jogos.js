@@ -175,6 +175,25 @@ const JOGOS = [
     previa: "previas/queimado.gif",
     parada: "previas/queimado.png",
     cor: "#ff6fb0", tinta: "#1d1030", letra: "cartaz"
+  },
+  {
+    nome: "Manchete",
+    link: "https://enosgomes.github.io/manchete/",
+    repo: "manchete",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-24",
+    descricao: "5 contra 5 em 3D: derrube a torre de tampinhas, monte o M de giz e fuja da bola.",
+    jogadores: "1 pessoa, com a equipe e os rivais do jogo",
+    controles: ["virtual", "teclado"],
+    tv: [],
+    roda: ["PC", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação"],
+    sobre: "Brincadeira de rua dos anos 90, na Rua 27. Uma equipe derruba a torre com a bola e arrasta cada tampinha até uma ponta do M. A outra corre atrás para queimar todo mundo antes da quinta tampinha.",
+    como: ["Solte a força na faixa verde para arremessar bem", "Quem monta o M não pode encostar na bola", "Escolha se quem é queimado sai do jogo ou congela"],
+    previa: "previas/manchete.gif",
+    parada: "previas/manchete.png",
+    cor: "#fff6e2", tinta: "#2b1b3d", letra: "cartaz"
   }
 ];
 
