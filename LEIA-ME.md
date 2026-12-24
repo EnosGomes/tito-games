@@ -36,6 +36,30 @@ ffmpeg -ss 3 -t 5 -i video.mp4 -vf "fps=12,scale=480:360:force_original_aspect_r
 
 Em alguns minutos o endereço aparece nessa mesma página.
 
+## Ligar os contadores (online, jogadas e ranking)
+
+O GitHub Pages não guarda dados, então os números ficam em um banco gratuito do Google, o Firebase. Leva uns 5 minutos:
+
+1. Entre em https://console.firebase.google.com com sua conta Google e crie um projeto. Pode desligar o Google Analytics. Fique no plano gratuito, sem cadastrar cartão.
+2. No menu, abra **Realtime Database** e clique em **Criar banco de dados**. Escolha o local e o modo **bloqueado**.
+3. Na aba **Regras**, apague tudo, cole o conteúdo do arquivo `contador-regras.json` e clique em **Publicar**.
+4. Na aba **Dados**, copie o endereço que aparece no topo, parecido com `https://seu-projeto-default-rtdb.firebaseio.com`.
+5. Em `js/jogos.js`, cole o endereço em `const CONTADOR = "";`, entre as aspas, e envie para o GitHub.
+
+Esse endereço pode ficar público: as regras só deixam somar de um em um.
+
+O que cada número conta:
+
+- **Online agora:** quem está com o portal aberto. Quem já entrou em um jogo sai da conta.
+- **Já testaram:** quem abriu pelo menos um jogo pelo portal. Conta uma vez por navegador.
+- **Ranking:** quantas vezes cada jogo foi aberto pelo portal. A mesma pessoa conta uma vez a cada meia hora por jogo.
+
+Para zerar ou corrigir um número, edite na aba Dados do Firebase.
+
+## Pix
+
+A chave fica em `const PIX`, no fim do `js/jogos.js`. O QR Code muda sozinho junto com ela. Chave vazia esconde a área.
+
 ## Painel de controle
 
 Abra `painel.html` no endereço do portal. Ele mostra pessoas, salas, quanto ainda cabe em cada jogo e as horas grátis do Render. Nenhuma página do portal aponta para ele, mas ele não tem senha: quem souber o endereço consegue ver os totais.
@@ -50,4 +74,4 @@ Abra `painel.html` no endereço do portal. Ele mostra pessoas, salas, quanto ain
 - Cores: estão no começo do `css/estilo.css`, um bloco para o modo escuro e outro para o claro.
 - Links do rodapé (GitHub, itch.io, Instagram): no fim do `js/jogos.js`.
 
-As fontes em `fonts/` (Unbounded, Onest, Lilita One e Patrick Hand) têm licença aberta SIL OFL.
+As fontes em `fonts/` (Unbounded, Onest, Lilita One e Patrick Hand) têm licença aberta SIL OFL. O QR Code usa a biblioteca qrcode-generator, de Kazuhiko Arase, licença MIT. O símbolo do Pix vem do Font Awesome Free, licença CC BY 4.0.

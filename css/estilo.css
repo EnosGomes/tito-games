@@ -53,7 +53,7 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .ficha:active{transform:translateY(4px);box-shadow:0 1px 0 #b3870f}.ficha:disabled{cursor:progress}
 .ficha svg{width:40px;height:40px;fill:#b3870f}.ficha .aro{fill:#ffe99a}.ficha path{fill:#6b1fd6}
 .ficha:disabled svg{animation:gira .5s linear infinite}@keyframes gira{50%{transform:scaleX(.1)}}
-.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:22px 30px}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:22px 42px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto}
 .filtros button,.pausa,#limpar{min-height:44px;padding:0 16px;border-radius:12px;background:var(--chip);font-weight:600;font-size:16px}
 .filtros [aria-pressed=true]{background:var(--tinta);color:var(--parede)}
@@ -80,8 +80,6 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .corpo .roda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding-top:12px;border-top:2px solid #fff3;color:var(--gabtinta);font-size:14px;font-weight:600}
 .roda li{display:flex;align-items:center;gap:6px}
 .roda svg{width:18px;height:18px;fill:none;stroke:#ffd23f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.corpo .destaque{display:flex;align-items:center;gap:10px;color:#ffe07a;font-weight:700;font-size:15px;line-height:1.3}
-.destaque svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .jogar{display:grid;place-items:center;min-height:50px;border-radius:12px;background:var(--ficha);color:var(--fichatinta);font-weight:800;font-size:18px;text-decoration:none}
 .jogar::after{content:"";position:absolute;inset:0 -8px}   /* a máquina inteira é clicável */
 .jogar.breve{background:#fff2;color:var(--gabtinta);box-shadow:inset 0 0 0 2px #fff5}
@@ -100,14 +98,56 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .letreiro{min-height:86px}.letreiro:has(small){font-size:29px;white-space:nowrap;align-content:center}
 .letreiro small{display:block;font-size:.62em;line-height:1.1;margin-top:3px}
 
-/* ---------- em grupo ---------- */
-.juntos{background:#6419e0;color:#fff;padding:clamp(48px,7vw,96px) clamp(16px,3vw,40px)}
-.dentro{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.cena{width:100%;height:auto;font-family:Unbounded,sans-serif}.cena text{letter-spacing:-.03em}
-.juntos h2{font-size:clamp(26px,3.2vw,40px)}
-.juntos ol{margin:26px 0;padding-left:1.4em;display:grid;gap:16px}.juntos li::marker{font-weight:800;color:#ffd23f}
-.juntos b{display:block;font-size:19px}.juntos :focus-visible{outline-color:#ffd23f}
-.onde{margin:0;font-weight:700;color:#ffe07a}
+/* ---------- etiqueta de dificuldade e troféu ---------- */
+.topoMaq{height:34px;display:flex;justify-content:flex-end;padding-right:14px}
+.nivel{display:flex;align-items:center;gap:8px;margin:0;padding:0 14px;height:34px;border-radius:11px 11px 0 0;font-weight:800;font-size:15px;color:#0d2415;background:#4be08a}
+.nivel.n2{background:#ffd23f;color:#2a1a02}.nivel.n3{background:#ff7168;color:#320605}
+.nivel svg{width:20px;height:16px;fill:currentColor}.nivel.solta{border-radius:9px}
+.m1{--m1:#ffd23f;--m2:#c98a0a}.m2{--m1:#e6ebf4;--m2:#98a3b8}.m3{--m1:#eba36a;--m2:#a65f2a}
+.lugar{position:absolute;left:-20px;top:-30px;margin:0;z-index:2;width:64px;height:69px;filter:drop-shadow(0 4px 5px #0007);pointer-events:none}
+.lugar svg{width:100%;height:100%;font-family:Unbounded,sans-serif}
+
+/* ---------- avisos de controle ---------- */
+.corpo .avisos,.avisos{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#ffe07a;font-weight:700;font-size:15px;line-height:1.25}
+.avisos li{display:flex;align-items:center;gap:10px}
+.avisos svg,.jeitos svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.corpo .gente{margin-top:auto;color:var(--gabsuave);font-size:15px}
+.mais{position:relative;z-index:1;align-self:center;min-height:44px;padding:0 14px;margin:-4px 0 -10px;background:none;color:var(--gabtinta);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.maq:has(.jogar):hover .jogar:not(.breve),.maq.aberta .jogar:not(.breve),.espiar .jogar:not(.breve),.jogar:not(.breve):hover,.jogar:not(.breve):focus-visible{background:#2fdc74;color:#04240f}
+
+/* ---------- tela de detalhes ---------- */
+.espiar,.detalhes{width:440px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;padding:0;border:3px solid #8b3dff;border-radius:18px;background:var(--gab2);color:var(--gabtinta)}
+.espiar{position:fixed;z-index:6;box-shadow:0 18px 50px #000a;animation:surge .14s ease-out}@keyframes surge{from{opacity:0;transform:scale(.97)}}
+.detalhes{margin:auto}.detalhes::backdrop{background:#0b0318cc}
+.fichaTopo{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--c);color:var(--t);position:sticky;top:0;z-index:1}
+.fichaTopo h2{flex:1;font-size:22px}.fichaTopo .cartaz{font:400 30px/1 "Lilita One",sans-serif}.fichaTopo .mao{font:400 34px/1 "Patrick Hand",cursive}.fichaTopo small{display:block;font-size:.6em;margin-top:3px}
+.fechar{width:44px;height:44px;border-radius:12px;background:#0002;color:inherit}.fechar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.fichaCorpo{padding:16px 18px 20px;display:grid;gap:14px}.fichaCorpo p{margin:0}.fichaCorpo h3{margin:2px 0 -6px;font-size:16px}
+.fichaCorpo img{width:100%;height:auto;max-height:min(30vh,240px);object-fit:cover;border-radius:10px;display:block}
+.fichaDados{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:600;font-size:15px}
+.medalha{display:flex;align-items:center;gap:7px}.medalha svg{width:28px;height:30px;font-family:Unbounded,sans-serif}
+.fichaCorpo .como{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:16px;line-height:1.35}.como li::marker{color:#ffd23f}
+.jeitos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:15px;font-weight:600}
+.jeitos li{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:10px;background:#fff2}.jeitos svg{width:22px;height:22px}
+.fichaCorpo .gente{color:var(--gabsuave);font-size:15px}.fichaCorpo .jogar::after{content:none}
+.fichaCorpo .jogar{position:sticky;bottom:12px;box-shadow:0 0 0 12px var(--gab2)}
+.espiar .fichaCorpo{gap:11px;padding-top:12px}.espiar .sobre{font-size:16px;line-height:1.4}.espiar img{max-height:min(22vh,180px)}
+
+/* ---------- quem está online ---------- */
+.abre .placar{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;font-weight:700;color:var(--tinta);font-size:17px;font-variant-numeric:tabular-nums}
+.vivo:not(:empty)::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#2fdc74;box-shadow:0 0 0 4px #2fdc7440}
+
+/* ---------- Pix ---------- */
+.apoio{background:#6419e0;color:#fff;padding:clamp(44px,6vw,80px) clamp(16px,3vw,40px)}.apoio :focus-visible{outline-color:#ffd23f}
+.dentro{max-width:1060px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(28px,6vw,80px);align-items:center}
+.apoio h2{font-size:clamp(26px,3.4vw,42px);margin:14px 0}.apoio p{margin:0;font-size:18px;max-width:46ch}
+.apoio .marcaPix{display:flex;align-items:center;gap:12px;font:800 26px/1 Unbounded,sans-serif;color:#6ff0dc}.marcaPix svg{width:52px;height:52px;fill:currentColor}
+.chave{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:26px 0 12px;padding:14px 14px 14px 20px;border-radius:16px;background:#fff;color:#1a0540}
+.chave span{font-size:15px}.chave b{display:block;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+.chave button{min-height:50px;padding:0 22px;border-radius:12px;background:var(--ficha);color:var(--fichatinta);font-weight:800}
+.colar{min-height:44px;padding:0;background:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.apoio figure{margin:0;text-align:center}.apoio figcaption{margin-top:12px;font-size:15px;line-height:1.35}
+#qrPix{background:#fff;border-radius:18px;padding:10px}#qrPix svg{display:block;width:100%;height:auto}
 
 /* ---------- rodapé e aviso ---------- */
 .rodape{max-width:1320px;margin:auto;padding:36px clamp(16px,3vw,40px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;color:var(--suave)}
@@ -116,9 +156,9 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ficha);color:var(--fichatinta);font-weight:700;font-size:18px;padding:14px 24px;border-radius:14px;max-width:calc(100vw - 32px);width:max-content;visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 8px 30px #0008;z-index:8}
 .aviso.on{transform:translate(-50%,0);visibility:visible}
 
-@media(max-width:820px){.dentro{grid-template-columns:1fr}}
+@media(max-width:760px){.dentro{grid-template-columns:1fr}.apoio figure{width:min(270px,100%);margin:auto}}
 @media(max-width:600px){
-  .topo nav{display:none}.abre>div{flex-basis:100%}.ficha{width:100%;justify-content:center}
+  .topo nav{display:none}.marca{font-size:20px}.marca span,.modo{white-space:nowrap}.modo{padding:0 12px}.abre>div{flex-basis:100%}.ficha{width:100%;justify-content:center}
   .maquinas{gap:52px}.letreiro.cartaz{font-size:40px}.letreiro.mao{font-size:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

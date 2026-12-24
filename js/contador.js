@@ -1,0 +1,49 @@
+/* Conta quem está online, quem já testou e quantas vezes cada jogo foi aberto.
+   Os números ficam no Realtime Database do Firebase. De cada pessoa só se guarda
+   um código sorteado, sem nome nem endereço, apagado quando ela sai do site. */
+const Contador = (() => {
+  const base = /^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/i.test(CONTADOR) ? CONTADOR.replace(/\/$/, "") : "";
+  const BATIDA = 45000, SUMIU = 110000, REPETE = 30 * 60000;
+  const mem = { ler: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, por: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} } };
+  const eu = [...crypto.getRandomValues(new Uint8Array(12))].map(b => (b % 36).toString(36)).join("");
+  const url = (c, q = "") => `${base}/${c}.json${q}`;
+  const ler = async (c, q) => { const r = await fetch(url(c, q), { cache: "no-store", signal: AbortSignal.timeout(12000) }); if (!r.ok) throw r.status; return r.json() };
+  /* POST com o método na URL: não precisa de permissão extra e termina mesmo se a pessoa já saiu da página */
+  const enviar = (c, metodo, corpo) => fetch(url(c, `?x-http-method-override=${metodo}`), { method: "POST", keepalive: true, body: corpo === undefined ? undefined : JSON.stringify(corpo) });
+  const MAIS_UM = { ".sv": { increment: 1 } };
+  let avisar = () => {}, relogio;
+
+  async function bater() {
+    clearTimeout(relogio);
+    if (document.hidden) return;
+    try {
+      const r = await enviar(`online/${eu}`, "PUT", { ".sv": "timestamp" });
+      if (!r.ok) throw r.status;
+      let agora = await r.json();
+      if (typeof agora !== "number") agora = await ler(`online/${eu}`);   /* hora do servidor, porque o relógio da pessoa pode estar errado */
+      const vivos = await ler("online", `?orderBy=${encodeURIComponent('"$value"')}&startAt=${agora - SUMIU}`);
+      avisar({ online: Math.max(1, Object.keys(vivos || {}).length) });
+    } catch (e) {}
+    relogio = setTimeout(bater, BATIDA);
+  }
+  async function totais() {
+    try { const [j, t] = await Promise.all([ler("jogadas"), ler("testaram")]); avisar({ jogadas: j || {}, testaram: t || 0 }) } catch (e) {}
+  }
+  return {
+    ligado: !!base,
+    ouvir(f) {
+      if (!base) return;
+      avisar = f; bater(); totais();
+      document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(relogio); else bater() });
+      addEventListener("pagehide", () => { clearTimeout(relogio); enviar(`online/${eu}`, "DELETE").catch(() => {}) });
+      addEventListener("pageshow", e => { if (e.persisted) { bater(); totais() } });
+    },
+    /* a mesma pessoa abrindo o mesmo jogo conta uma vez a cada meia hora */
+    jogou(jogo) {
+      if (!base) return;
+      const k = `tito-jogou-${jogo}`, agora = Date.now();
+      if (agora - (+mem.ler(k) || 0) > REPETE) { mem.por(k, agora); enviar(`jogadas/${jogo}`, "PUT", MAIS_UM).catch(() => {}) }
+      if (!mem.ler("tito-testou")) { mem.por("tito-testou", "sim"); enviar("testaram", "PUT", MAIS_UM).catch(() => {}) }
+    }
+  };
+})();

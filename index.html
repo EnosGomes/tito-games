@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tito Games</title>
-<meta name="claude:search" content="Portal de jogos em português, com cara de fliperama roxo. Cada jogo é uma máquina com prévia animada na tela; o visitante filtra, sorteia um jogo e clica para jogar. Tem modo escuro e modo claro. O mascote é um bebê roxo de chupeta amarela. Também chamado de site de jogos, arcade, catálogo ou portfólio de jogos.">
+<meta name="claude:search" content="Portal de jogos em português, com cara de fliperama roxo. Cada jogo é uma máquina com prévia animada na tela; o visitante filtra, vê detalhes, dificuldade e ranking dos mais jogados, sorteia um jogo e clica para jogar. Tem área de apoio por Pix. Tem modo escuro e modo claro. O mascote é um bebê roxo de chupeta amarela. Também chamado de site de jogos, arcade, catálogo ou portfólio de jogos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Jogos de navegador para jogar com a família e os amigos. Escolha uma máquina e jogue.">
 <meta property="og:title" content="Tito Games">
@@ -20,7 +20,7 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><g class="curva" fill="none" stroke="#8b3dff" stroke-width="3.4" stroke-linecap="round"><path d="M23 11c-3-6 3-11 7-7 2.5 3-2 6-4 3"/></g><g fill="#8b3dff"><circle cx="6.5" cy="28" r="5"/><circle cx="41.5" cy="28" r="5"/><circle cx="24" cy="27.5" r="18"/></g><g class="olhos"><circle cx="16.5" cy="25" r="5.5" fill="#fff"/><circle cx="31.5" cy="25" r="5.5" fill="#fff"/><circle cx="17.5" cy="25.5" r="3" fill="#150728"/><circle cx="30.5" cy="25.5" r="3" fill="#150728"/></g><path d="M15 33.5c3-2.6 6-1 9-1s6-1.6 9 1c2.5 2.2 1 6-2 6H17c-3 0-4.5-3.8-2-6z" fill="#ffd23f"/><circle cx="24" cy="41.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="36.5" r="3" fill="#e3122a"/></svg>
     <span>Tito Games</span>
   </a>
-  <nav aria-label="Principal"><a href="#jogos">Jogos</a><a href="#juntos">Jogar em grupo</a></nav>
+  <nav aria-label="Principal"><a href="#jogos">Jogos</a></nav>
   <button class="modo" id="modo" type="button">
     <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
     <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
@@ -34,6 +34,7 @@
       <div>
         <h1 id="titulo">Escolha uma máquina e jogue</h1>
         <p>Jogos de navegador para a família e os amigos.</p>
+        <p class="placar" id="placar" hidden><span class="vivo" id="online"></span><span id="testaram"></span></p>
       </div>
       <button class="ficha" id="sortear" type="button">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="aro" cx="20" cy="20" r="13"/><path d="M12.5 13h15v5h-5v10h-5V18h-5z"/></svg>
@@ -50,29 +51,17 @@
     <noscript><p class="vazio">Ative o JavaScript do navegador para ver os jogos.</p></noscript>
   </section>
 
-  <section class="juntos" id="juntos" aria-labelledby="t2">
+  <section class="apoio" id="apoio" aria-labelledby="tPix" hidden>
     <div class="dentro">
-      <svg class="cena" viewBox="0 0 560 360" role="img" aria-label="Uma TV com um QR Code e três celulares em volta">
-        <ellipse cx="280" cy="334" rx="250" ry="18" fill="#4a10b8"/>
-        <path d="M250 246h60l14 62h-88z" fill="#2b0a6b"/><rect x="196" y="302" width="168" height="14" rx="7" fill="#1a0540"/>
-        <rect x="92" y="22" width="376" height="232" rx="20" fill="#1a0540"/><rect x="106" y="36" width="348" height="204" rx="10" fill="#fff"/>
-        <g id="qr" fill="#1a0540"></g>
-        <text x="270" y="106" font-size="19" font-weight="800" fill="#1a0540">Entre na sala</text>
-        <g fill="#7a2cf5"><rect x="270" y="126" width="36" height="46" rx="8"/><rect x="312" y="126" width="36" height="46" rx="8"/><rect x="354" y="126" width="36" height="46" rx="8"/><rect x="396" y="126" width="36" height="46" rx="8"/></g>
-        <g fill="#fff" font-size="25" font-weight="800" text-anchor="middle"><text x="288" y="158">F</text><text x="330" y="158">A</text><text x="372" y="158">R</text><text x="414" y="158">O</text></g>
-        <g class="cel" transform="rotate(-12 74 262)"><rect x="34" y="194" width="80" height="142" rx="15" fill="#1a0540"/><rect x="41" y="204" width="66" height="122" rx="8" fill="#ff6f59"/><path d="M56 286q8-44 20-14t18-26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
-        <g class="cel" transform="rotate(10 486 258)"><rect x="446" y="190" width="80" height="142" rx="15" fill="#1a0540"/><rect x="453" y="200" width="66" height="122" rx="8" fill="#ffd23f"/><circle cx="486" cy="261" r="23" fill="#e3122a"/><path d="M477 261h18" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
-        <g class="cel" transform="rotate(4 392 280)"><rect x="354" y="216" width="76" height="134" rx="14" fill="#1a0540"/><rect x="361" y="225" width="62" height="116" rx="8" fill="#5fe0c0"/><circle cx="392" cy="274" r="15" fill="#1a0540"/><path d="M370 322c0-34 44-34 44 0z" fill="#1a0540"/></g>
-      </svg>
       <div>
-        <h2 id="t2">Uma tela para todos, um celular para cada um</h2>
-        <ol>
-          <li><b>Abra o jogo na TV ou no notebook</b>É nessa tela grande que todo mundo acompanha a partida.</li>
-          <li><b>Aponte a câmera para o QR Code</b>O celular vira o controle, sem instalar nada.</li>
-          <li><b>Junte até 10 pessoas</b>Com 2 já dá para começar.</li>
-        </ol>
-        <p class="onde" id="onde"></p>
+        <!-- símbolo do Pix: Font Awesome Free, licença CC BY 4.0 -->
+        <p class="marcaPix"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M242.4 292.5c5.4-5.4 14.7-5.4 20.1 0l77 77c14.2 14.2 33.1 22 53.1 22l15.1 0-97.1 97.1c-30.3 29.5-79.5 29.5-109.8 0l-97.5-97.4 9.3 0c20 0 38.9-7.8 53.1-22l76.7-76.7zm20.1-73.6c-6.4 5.5-14.6 5.6-20.1 0l-76.7-76.7c-14.2-15.1-33.1-22-53.1-22l-9.3 0 97.4-97.4c30.4-30.3 79.6-30.3 109.9 0l97.2 97.1-15.2 0c-20 0-38.9 7.8-53.1 22l-77 77zM112.6 142.7c13.8 0 26.5 5.6 37.1 15.4l76.7 76.7c7.2 6.3 16.6 10.8 26.1 10.8 9.4 0 18.8-4.5 26-10.8l77-77c9.8-9.7 23.3-15.3 37.1-15.3l37.7 0 58.3 58.3c30.3 30.3 30.3 79.5 0 109.8l-58.3 58.3-37.7 0c-13.8 0-27.3-5.6-37.1-15.4l-77-77c-13.9-13.9-38.2-13.9-52.1 .1l-76.7 76.6c-10.6 9.8-23.3 15.4-37.1 15.4l-31.8 0-58-58c-30.3-30.3-30.3-79.5 0-109.8l58-58.1 31.8 0z"/></svg>Pix</p>
+        <h2 id="tPix">Curtiu os jogos? Ajude com um Pix</h2>
+        <p>Jogar é de graça. Se quiser ajudar, qualquer valor conta para o próximo jogo sair.</p>
+        <div class="chave"><span>Chave Pix<b id="chavePix"></b>Em nome de <strong class="nomePix"></strong></span><button type="button" id="copiarPix">Copiar chave</button></div>
+        <button type="button" class="colar" id="copiarCola">Copiar o Pix copia e cola</button>
       </div>
+      <figure><div id="qrPix" role="img" aria-label="QR Code para fazer um Pix"></div><figcaption>Aponte a câmera do app do banco. Antes de pagar, confira se o nome é <strong class="nomePix"></strong></figcaption></figure>
     </div>
   </section>
 </main>
@@ -81,8 +70,12 @@
   <p><b>Tito Games</b> Novas máquinas chegam quando ficam prontas.</p>
   <nav id="redes" aria-label="Onde me encontrar"></nav>
 </footer>
+<aside class="espiar" id="espiar" aria-hidden="true" hidden></aside>
+<dialog class="detalhes" id="detalhes" aria-labelledby="detNome"></dialog>
 <div class="aviso" id="aviso" role="status"></div>
 <script src="js/jogos.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/contador.js"></script>
 <script src="js/portal.js"></script>
 </body>
 </html>

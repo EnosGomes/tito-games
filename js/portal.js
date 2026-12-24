@@ -21,6 +21,11 @@ $("modo").onclick = () => {
 };
 pintarModo();
 
+/* ---------- ranking: os mais jogados primeiro ---------- */
+const num = n => Number(n).toLocaleString("pt-BR");
+const chaveDe = j => simples(j.nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+let jogadas = {}, lugares = {}, parado = ler("tito-pausa") === "sim" || (ler("tito-pausa") === null && quieto.matches);
+
 /* ---------- máquinas ---------- */
 const painel = `<svg class="comandos" viewBox="0 0 240 46" aria-hidden="true">
   <ellipse cx="52" cy="34" rx="22" ry="8" fill="#0006"/><g class="manche"><path d="M52 33V13" stroke="#cfc4e6" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="11" r="10" fill="var(--c)"/><circle cx="49" cy="8" r="3" fill="#fff9"/></g>
@@ -35,27 +40,63 @@ const icones = {
 };
 const compat = r => (r || []).length ? `<ul class="roda" aria-label="Compatível com">${r.map(n => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icones[n] || ""}</svg>${limpo(n)}</li>`).join("")}</ul>` : "";
 
-const destaques = {
-  controle: '<rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/>',
-  pessoas: '<circle cx="8.5" cy="7.5" r="4"/><path d="M1.5 21c0-10 14-10 14 0M15.5 3.8a4 4 0 0 1 0 7.4M18.5 14.5c2.5 1 4 3.2 4 6.5"/>'
+/* com o que se joga */
+const jeitos = {
+  remoto: ["Controle remoto da TV", '<rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/>'],
+  celular: ["Celular vira controle", '<rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M9 12h6M12 9v6"/>'],
+  joystick: ["Controle de videogame", '<path d="M7 6h10a5 5 0 0 1 5 4.5l.6 5a3 3 0 0 1-5.4 2L15.5 15h-7l-1.7 2.5a3 3 0 0 1-5.4-2l.6-5A5 5 0 0 1 7 6z"/><path d="M8 9v3.5M6.2 10.7h3.6M16 9.5v.1M17.8 11.7v.1"/>'],
+  teclado: ["Teclado", '<rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5.5 9.5v.1M9.5 9.5v.1M13.5 9.5v.1M17.5 9.5v.1M7.5 14.5h9"/>'],
+  toque: ["Toque na tela", '<path d="M9 12V5a2 2 0 0 1 4 0v6l5 1.3a2.5 2.5 0 0 1 1.9 2.9L19 22h-8l-5-6.5a1.8 1.8 0 0 1 2.7-2.3z"/>']
 };
+const desenho = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+/* a frase que diz, sem rodeio, o que precisa ter na mão */
+function avisos(j) {
+  const tv = j.tv || [];
+  const l = [];
+  if (tv.includes("remoto")) l.push(["remoto", "Funciona com o controle remoto da TV"]);
+  if (tv.includes("celular")) l.push(["celular", "O celular vira controle"]);
+  if (tv.length === 1 && tv[0] === "joystick") l.push(["joystick", "Na TV, só com controle de videogame"]);
+  return l.map(([k, t]) => `<li class="${k}">${desenho(jeitos[k][1])}${t}</li>`).join("");
+}
+const nivelBarras = { "Fácil": 1, "Médio": 2, "Difícil": 3 };
+const nivel = (n, extra = "") => nivelBarras[n] ? `<p class="nivel n${nivelBarras[n]} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true">${[1, 2, 3].map(k => `<rect x="${k * 7 - 7}" y="${15 - k * 5}" width="5" height="${k * 5}" rx="1.5" opacity="${k <= nivelBarras[n] ? 1 : .3}"/>`).join("")}</svg><span class="so-leitor">Dificuldade: </span>${n}</p>` : "";
+const trofeu = n => `<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M11 9H3c0 11 4 16 11 17M37 9h8c0 11-4 16-11 17" fill="none" stroke="var(--m2)" stroke-width="4.5"/><path d="M10 3h28v14c0 10-6 16-14 16S10 27 10 17z" fill="var(--m1)"/><path d="M15 3h5v27c-4-2-5-7-5-12z" fill="#fff" opacity=".45"/><path d="M21 33h6v7h-6z" fill="var(--m2)"/><rect x="13" y="40" width="22" height="9" rx="2.5" fill="var(--m2)"/><text x="24" y="24.5" text-anchor="middle" font-size="19" font-weight="900" fill="#2a1602">${n}</text></svg>`;
+const botao = (j, url) => url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
+  : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`;
 
-const maquina = (j, i) => {
-  const url = endereco(j.link);
-  return `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
+const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
+    <div class="topoMaq">${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
     <div class="tela"><img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
-      ${j.destaque ? `<p class="destaque"><svg viewBox="0 0 24 24" aria-hidden="true">${destaques[j.iconeDestaque] || destaques.controle}</svg>${limpo(j.destaque)}</p>` : ""}
-      <ul><li>${limpo(j.jogadores)}</li><li>${limpo(j.controle)}</li></ul>
+      <ul class="avisos" aria-label="Para jogar na TV">${avisos(j)}</ul>
+      <p class="gente">${limpo(j.jogadores)}</p>
       ${compat(j.roda)}
-      ${url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
-            : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`}
+      ${botao(j, endereco(j.link))}
+      <button class="mais" type="button" aria-haspopup="dialog" aria-label="Ver detalhes de ${limpo(j.nome)}">Ver detalhes</button>
     </div></article>`;
-};
+
+/* a tela de detalhes, usada ao passar o mouse e no botão "Ver detalhes" */
+function ficha(i, id) {
+  const j = JOGOS[i], n = jogadas[chaveDe(j)] || 0, l = lugares[i];
+  return `<div class="fichaTopo" style="--c:${limpo(j.cor)};--t:${limpo(j.tinta)}">
+      <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
+    <div class="fichaCorpo">
+      <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}</div>
+      <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
+      ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
+      <h3>Dá para jogar com</h3>
+      <ul class="jeitos">${(j.controles || []).filter(k => jeitos[k]).map(k => `<li>${desenho(jeitos[k][1])}${jeitos[k][0]}</li>`).join("")}</ul>
+      ${(j.tv || []).join() === "joystick" ? `<ul class="avisos">${avisos(j)}</ul>` : ""}
+      <p class="gente">${limpo(j.jogadores)}</p>
+      ${botao(j, endereco(j.link))}
+    </div>`;
+}
 const proxima = `<article class="maq desligada" style="--c:#8b3dff;--t:#fff">
+    <div class="topoMaq"></div>
     <h2 class="letreiro larga">Próximo jogo</h2>
     <div class="tela"><svg viewBox="0 0 480 360" aria-hidden="true"><rect width="480" height="360" fill="#1d0d3a"/>
       <g fill="none" stroke="#3b1f73" stroke-width="4"><path d="M0 60h480M0 120h480M0 180h480M0 240h480M0 300h480M60 0v360M120 0v360M180 0v360M240 0v360M300 0v360M360 0v360M420 0v360"/></g>
@@ -65,6 +106,23 @@ const proxima = `<article class="maq desligada" style="--c:#8b3dff;--t:#fff">
 
 $("maquinas").innerHTML = JOGOS.map(maquina).join("") + (MOSTRAR_PROXIMO ? proxima : "");
 const cartas = [...document.querySelectorAll(".maq[data-i]")];
+
+function ranquear(novas) {
+  jogadas = novas; lugares = {};
+  const total = c => jogadas[chaveDe(JOGOS[c.dataset.i])] || 0;
+  cartas.sort((a, b) => total(b) - total(a) || a.dataset.i - b.dataset.i);
+  const foco = document.activeElement;
+  cartas.forEach((c, k) => {
+    c.querySelector(".lugar")?.remove();
+    if (k < 3 && total(c) > 0) {
+      lugares[c.dataset.i] = k + 1;
+      c.insertAdjacentHTML("afterbegin", `<p class="lugar m${k + 1}">${trofeu(k + 1)}<span class="so-leitor">${k + 1}º mais jogado</span></p>`);
+    }
+  });
+  if (cartas.some((c, k) => $("maquinas").children[k] !== c)) { $("maquinas").prepend(...cartas); if (foco && foco !== document.activeElement) foco.focus({ preventScroll: true }) }
+}
+/* começa com o último ranking visto, para as máquinas não pularem de lugar */
+if (Contador.ligado) try { ranquear(JSON.parse(ler("tito-ranking")) || {}) } catch (e) {}
 
 /* ---------- filtros e busca ---------- */
 const tipos = ["Todos", ...new Set(JOGOS.flatMap(j => j.tipos || []))];
@@ -76,7 +134,7 @@ function filtrar() {
   let n = 0;
   cartas.forEach(c => {
     const j = JOGOS[c.dataset.i];
-    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${(j.tipos || []).join(" ")}`).includes(q);
+    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${j.nivel || ""} ${(j.tipos || []).join(" ")}`).includes(q);
     c.hidden = !ok; n += ok;
   });
   const fim = document.querySelector(".desligada");
@@ -96,7 +154,6 @@ filtrar();
 $("limpar").onclick = () => { tipo = "Todos"; $("busca").value = ""; filtrar() };
 
 /* ---------- pausar prévias ---------- */
-let parado = ler("tito-pausa") === "sim" || (ler("tito-pausa") === null && quieto.matches);
 function previas() {
   document.querySelectorAll("img[data-gif]").forEach(im => { const s = parado ? im.dataset.parada : im.dataset.gif; if (im.getAttribute("src") !== s) im.src = s });
   raiz.classList.toggle("parado", parado);
@@ -140,20 +197,77 @@ $("sortear").onclick = async () => {
   $("sortear").disabled = false;
 };
 
-/* ---------- seção em grupo e rodapé ---------- */
-const nomes = JOGOS.filter(j => j.celulares).map(j => j.nome);
-$("onde").textContent = nomes.length ? `Funciona assim em ${new Intl.ListFormat("pt-BR").format(nomes)}.` : "";
-$("juntos").hidden = !nomes.length;
-document.querySelector('nav a[href="#juntos"]').hidden = !nomes.length;
-$("redes").innerHTML = Object.entries(REDES).filter(([, l]) => endereco(l)).map(([n, l]) => `<a href="${limpo(l)}">${limpo(n)}</a>`).join("");
-/* desenho decorativo no formato de um QR Code; não leva a lugar nenhum */
-let qr = "", s = 7;
-for (let y = 0; y < 17; y++) for (let x = 0; x < 17; x++) {
-  s = (s * 73 + 41) % 1009;
-  const canto = (x < 6 || x > 10) && (y < 6 || y > 10) && !(x > 10 && y > 10);
-  const cx = x > 10 ? x - 12 : x, cy = y > 10 ? y - 12 : y;
-  const liga = canto ? cx >= 0 && cy >= 0 && cx < 5 && cy < 5 && (cx % 4 === 0 || cy % 4 === 0 || (cx === 2 && cy === 2)) : s % 2;
-  if (liga) qr += `<rect x="${124 + x * 7.6}" y="${73 + y * 7.6}" width="7.7" height="7.7"/>`;
+/* ---------- detalhes: mouse abre ao lado, toque e teclado abrem pelo botão ---------- */
+const espiar = $("espiar"), detalhes = $("detalhes");
+let aberta = null, abre, fecha;
+function esconder() { clearTimeout(abre); clearTimeout(fecha); espiar.hidden = true; aberta?.classList.remove("aberta"); aberta = null }
+function mostrar(c) {
+  clearTimeout(fecha);
+  if (aberta === c || detalhes.open) return;
+  aberta?.classList.remove("aberta"); aberta = c; c.classList.add("aberta");
+  espiar.innerHTML = ficha(+c.dataset.i); espiar.hidden = false;
+  const r = c.getBoundingClientRect(), w = espiar.offsetWidth, h = espiar.offsetHeight, W = raiz.clientWidth;
+  const dir = r.right + 6 + w <= W - 8 ? r.right + 6 : r.left - 6 - w >= 8 ? r.left - 6 - w : Math.min(W - w - 8, Math.max(8, r.right - 40));
+  espiar.style.left = `${dir}px`;
+  espiar.style.top = `${Math.max(10, Math.min(innerHeight - h - 10, r.top + 20))}px`;
 }
-$("qr").innerHTML = qr;
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  cartas.forEach(c => {
+    c.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; clearTimeout(fecha); clearTimeout(abre); abre = setTimeout(() => mostrar(c), aberta ? 160 : 380) });
+    c.addEventListener("pointerleave", () => { clearTimeout(abre); fecha = setTimeout(esconder, 260) });
+  });
+  espiar.addEventListener("pointerenter", () => { clearTimeout(fecha); clearTimeout(abre) });
+  espiar.addEventListener("pointerleave", () => { fecha = setTimeout(esconder, 200) });
+  addEventListener("scroll", () => { if (aberta || abre) esconder() }, { passive: true });
+  addEventListener("keydown", e => { if (e.key === "Escape") esconder() });
+}
+$("maquinas").addEventListener("click", e => {
+  const b = e.target.closest(".mais"); if (!b) return;
+  esconder();
+  detalhes.innerHTML = ficha(+b.closest(".maq").dataset.i, "detNome");
+  detalhes.showModal();
+});
+detalhes.addEventListener("click", e => { if (e.target === detalhes || e.target.closest(".fechar")) detalhes.close() });
+
+/* ---------- contadores ---------- */
+const contar = e => {
+  const a = e.target.closest("a.jogar"); if (!a || e.button > 1) return;
+  const i = a.closest(".maq")?.dataset.i ?? JOGOS.findIndex(j => endereco(j.link) === a.getAttribute("href"));
+  if (JOGOS[i]) Contador.jogou(chaveDe(JOGOS[i]));
+};
+document.addEventListener("click", contar);
+document.addEventListener("auxclick", contar);
+Contador.ouvir(d => {
+  if (d.jogadas) { guardar("tito-ranking", JSON.stringify(d.jogadas)); if (!aberta && !detalhes.open) ranquear(d.jogadas) }
+  if (Number.isFinite(d.online)) $("online").textContent = `${num(d.online)} online agora`;
+  if (Number.isFinite(d.testaram)) $("testaram").textContent = d.testaram === 0 ? "Seja a primeira pessoa a testar" : `${num(d.testaram)} ${d.testaram === 1 ? "pessoa já testou" : "pessoas já testaram"} os jogos`;
+  $("placar").hidden = !$("online").textContent && !$("testaram").textContent;
+});
+
+/* ---------- Pix ---------- */
+const semAcento = t => simples(t).toUpperCase();
+function copiaECola({ chave, nome, cidade }) {
+  const c = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  const s = c("00", "01") + c("26", c("00", "br.gov.bcb.pix") + c("01", chave)) + c("52", "0000") + c("53", "986") + c("58", "BR")
+    + c("59", semAcento(nome).slice(0, 25)) + c("60", semAcento(cidade).slice(0, 15)) + c("62", c("05", "***")) + "6304";
+  let crc = 0xFFFF;
+  for (const ch of s) { crc ^= ch.charCodeAt(0) << 8; for (let k = 0; k < 8; k++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xFFFF }
+  return s + crc.toString(16).toUpperCase().padStart(4, "0");
+}
+async function copiar(t, dito) {
+  try { await navigator.clipboard.writeText(t); avisar(dito) }
+  catch (e) { avisar("Não deu para copiar. Selecione a chave e copie na mão.") }
+}
+if (PIX.chave) {
+  const cola = copiaECola(PIX), q = qrcode(0, "M"); q.addData(cola); q.make();
+  $("chavePix").textContent = PIX.chave;
+  document.querySelectorAll(".nomePix").forEach(e => e.textContent = PIX.nome);
+  $("qrPix").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+  $("copiarPix").onclick = () => copiar(PIX.chave, "Chave Pix copiada. Obrigado!");
+  $("copiarCola").onclick = () => copiar(cola, "Pix copia e cola copiado. Obrigado!");
+  $("apoio").hidden = false;
+}
+
+/* ---------- rodapé ---------- */
+$("redes").innerHTML = Object.entries(REDES).filter(([, l]) => endereco(l)).map(([n, l]) => `<a href="${limpo(l)}">${limpo(n)}</a>`).join("");
 }
