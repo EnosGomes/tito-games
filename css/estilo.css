@@ -62,7 +62,9 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .vazio{font-size:19px;padding:60px 0 240px}
 
 /* ---------- máquina de fliperama ---------- */
-.maquinas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:44px 34px;padding-inline:8px}
+.maquinas{--col:4;--vao:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:44px var(--vao);padding-inline:8px}
+.maquinas>*{flex:0 0 calc((100% - var(--vao)*(var(--col) - 1))/var(--col))}
+@media(max-width:1239px){.maquinas{--col:3}}@media(max-width:929px){.maquinas{--col:2}}@media(max-width:639px){.maquinas{--col:1}}
 .maq{--luz:0;position:relative;display:flex;flex-direction:column}
 .maq::before{content:"";position:absolute;inset:-80px -90px 22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) var(--brilho),transparent),transparent);opacity:calc(.55 + var(--luz)*.45);transition:opacity .2s}
 .letreiro{display:grid;place-items:center;text-align:center;min-height:74px;margin-inline:-8px;padding:8px 14px;background:var(--c);color:var(--t);border-radius:16px 16px 5px 5px;border:5px solid var(--gab2);font-size:21px;box-shadow:inset 0 0 0 2px #fff5}
@@ -94,6 +96,9 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .desligada .letreiro{background:var(--gab);color:var(--gabtinta)}.desligada .comandos{opacity:.5}
 .rosto .olhos{animation:espia 5s infinite}@keyframes espia{0%,90%,96%,100%{transform:none}93%{transform:scaleY(.06)}}
 .parado .rosto .olhos{animation:none}
+
+.letreiro{min-height:82px}.letreiro:has(small){font-size:29px;white-space:nowrap;align-content:center}
+.letreiro small{display:block;font-size:.62em;line-height:1.1;margin-top:3px}
 
 /* ---------- em grupo ---------- */
 .juntos{background:#6419e0;color:#fff;padding:clamp(48px,7vw,96px) clamp(16px,3vw,40px)}

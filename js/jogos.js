@@ -5,6 +5,7 @@
    último e troque os textos. A ordem da lista é a ordem no site.
 
    nome       nome que aparece no letreiro da máquina
+   subnome    opcional: segunda linha, menor, no letreiro
    link       endereço do jogo (GitHub Pages, Render, itch.io...)
               vazio = a máquina aparece com o botão "Em breve"
    descricao  uma frase curta
@@ -73,6 +74,19 @@ const JOGOS = [
     previa: "previas/vigilanche.gif",
     parada: "previas/vigilanche.png",
     cor: "#1f6bff", tinta: "#ffffff", letra: "cartaz"
+  },
+  {
+    nome: "Esconde-Esconde",
+    subnome: "Chicote Queimado",
+    link: "https://enosgomes.github.io/esconde/",
+    descricao: "Duas brincadeiras de rua em 3D: conte no pique ou suma, e ache a camisa para dar camisada.",
+    jogadores: "1 pessoa contra a turma do jogo",
+    controle: "Teclado, controle ou toque na tela",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação"],
+    previa: "previas/esconde-esconde.gif",
+    parada: "previas/esconde-esconde.png",
+    cor: "#4fb84a", tinta: "#1d1030", letra: "cartaz"
   }
 ];
 

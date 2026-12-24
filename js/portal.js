@@ -38,7 +38,7 @@ const compat = r => (r || []).length ? `<ul class="roda" aria-label="Compatível
 const maquina = (j, i) => {
   const url = endereco(j.link);
   return `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
-    <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}</h2>
+    <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
     <div class="tela"><img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
     <div class="corpo">
@@ -71,13 +71,13 @@ function filtrar() {
   let n = 0;
   cartas.forEach(c => {
     const j = JOGOS[c.dataset.i];
-    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.descricao} ${(j.tipos || []).join(" ")}`).includes(q);
+    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${(j.tipos || []).join(" ")}`).includes(q);
     c.hidden = !ok; n += ok;
   });
   const fim = document.querySelector(".desligada");
   if (fim) {
     /* não deixa a máquina desligada sozinha em uma fileira */
-    const colunas = getComputedStyle($("maquinas")).gridTemplateColumns.split(" ").length;
+    const colunas = +getComputedStyle($("maquinas")).getPropertyValue("--col");
     fim.hidden = tipo !== "Todos" || !!q || (colunas > 1 && n % colunas === 0);
   }
   $("vazio").hidden = n > 0;
