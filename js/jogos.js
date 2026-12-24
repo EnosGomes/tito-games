@@ -10,6 +10,7 @@
    link       endereço do jogo (GitHub Pages, Render, itch.io...)
               vazio = a máquina aparece com o botão "Em breve"
    nivel      "Fácil", "Médio" ou "Difícil": a etiqueta em cima da máquina
+   online     true = tem modo online; false = só offline. Vira etiqueta também
    descricao  uma frase curta
    jogadores  ex.: "1 a 4 pessoas"
    controles  com o que dá para jogar. Opções:
@@ -38,6 +39,7 @@ const JOGOS = [
     nome: "Ludo Faísca",
     link: "https://ludo-faisca.onrender.com/",
     nivel: "Fácil",
+    online: true,
     descricao: "O Ludo de sempre ou com poderes: foguete, TNT, gelo e escudo.",
     jogadores: "1 a 4 pessoas",
     controles: ["remoto", "celular", "joystick", "teclado", "toque"],
@@ -54,6 +56,7 @@ const JOGOS = [
     nome: "Stop",
     link: "https://stop-enos.onrender.com/",
     nivel: "Médio",
+    online: true,
     descricao: "Sorteie a letra, preencha tudo no celular e grite antes dos outros.",
     jogadores: "2 a 10 pessoas",
     controles: ["celular"],
@@ -70,6 +73,7 @@ const JOGOS = [
     nome: "Traço Torto",
     link: "https://traco-torto.onrender.com/tela",
     nivel: "Fácil",
+    online: true,
     descricao: "Um desenha no celular, o resto da sala tenta adivinhar em voz alta.",
     jogadores: "2 a 10 pessoas",
     controles: ["celular"],
@@ -86,6 +90,7 @@ const JOGOS = [
     nome: "Vigilanche",
     link: "https://kizaboladao.itch.io/vigilante-navegador",
     nivel: "Difícil",
+    online: false,
     descricao: "Combate de carros com todo mundo dividindo a mesma tela. Ainda sem modo online.",
     jogadores: "Até 8 pessoas na mesma tela",
     controles: ["joystick", "virtual"],
@@ -103,6 +108,7 @@ const JOGOS = [
     subnome: "Chicote Queimado",
     link: "https://enosgomes.github.io/esconde/",
     nivel: "Médio",
+    online: false,
     descricao: "Duas brincadeiras de rua em 3D: conte no pique ou suma, e ache a camisa para dar camisada.",
     jogadores: "1 pessoa contra a turma do jogo",
     controles: ["joystick", "virtual", "teclado"],
@@ -120,6 +126,7 @@ const JOGOS = [
     subnome: "Travinha e Vôlei",
     link: "https://travinha.onrender.com/",
     nivel: "Difícil",
+    online: false,
     descricao: "Travinha 2 contra 2 em 3D, com caneta, lençol e bicicleta. O vôlei de rua chega em breve.",
     jogadores: "1 pessoa, com dupla e rivais do jogo",
     controles: ["joystick", "virtual", "teclado"],
@@ -136,6 +143,7 @@ const JOGOS = [
     nome: "Queimado",
     link: "https://enosgomes.github.io/queimado/",
     nivel: "Médio",
+    online: false,
     descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai para o cemitério.",
     jogadores: "1 a 4 pessoas no mesmo aparelho",
     controles: ["joystick", "virtual", "teclado"],

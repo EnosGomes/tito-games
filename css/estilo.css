@@ -95,13 +95,14 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .rosto .olhos{animation:espia 5s infinite}@keyframes espia{0%,90%,96%,100%{transform:none}93%{transform:scaleY(.06)}}
 .parado .rosto .olhos{animation:none}
 
-.letreiro{min-height:86px}.letreiro:has(small){font-size:29px;white-space:nowrap;align-content:center}
+.letreiro{min-height:86px}.letreiro:has(small){padding-inline:6px;font-size:26px;white-space:nowrap;align-content:center}
 .letreiro small{display:block;font-size:.62em;line-height:1.1;margin-top:3px}
 
 /* ---------- etiqueta de dificuldade e troféu ---------- */
-.topoMaq{height:34px;display:flex;justify-content:flex-end;padding-right:14px}
-.nivel{display:flex;align-items:center;gap:8px;margin:0;padding:0 14px;height:34px;border-radius:11px 11px 0 0;font-weight:800;font-size:15px;color:#0d2415;background:#4be08a}
+.topoMaq{height:34px;display:flex;justify-content:flex-end;padding-right:10px;gap:6px}
+.nivel{display:flex;align-items:center;gap:8px;margin:0;padding:0 11px;height:34px;border-radius:11px 11px 0 0;font-weight:800;font-size:15px;color:#0d2415;background:#4be08a}
 .nivel.n2{background:#ffd23f;color:#2a1a02}.nivel.n3{background:#ff7168;color:#320605}
+.nivel.on{background:#5cc8ff;color:#04233a}.nivel.off{background:#d9d2e6;color:#2a1f3d}
 .nivel svg{width:20px;height:16px;fill:currentColor}.nivel.solta{border-radius:9px}
 .m1{--m1:#ffd23f;--m2:#c98a0a}.m2{--m1:#e6ebf4;--m2:#98a3b8}.m3{--m1:#eba36a;--m2:#a65f2a}
 .lugar{position:absolute;left:-20px;top:-30px;margin:0;z-index:2;width:64px;height:69px;filter:drop-shadow(0 4px 5px #0007);pointer-events:none}

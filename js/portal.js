@@ -62,12 +62,13 @@ function avisos(j) {
 }
 const nivelBarras = { "Fácil": 1, "Médio": 2, "Difícil": 3 };
 const nivel = (n, extra = "") => nivelBarras[n] ? `<p class="nivel n${nivelBarras[n]} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true">${[1, 2, 3].map(k => `<rect x="${k * 7 - 7}" y="${15 - k * 5}" width="5" height="${k * 5}" rx="1.5" opacity="${k <= nivelBarras[n] ? 1 : .3}"/>`).join("")}</svg><span class="so-leitor">Dificuldade: </span>${n}</p>` : "";
+const rede = (j, extra = "") => `<p class="nivel ${j.online ? "on" : "off"} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6c5-5 11-5 16 0M5.5 9.5c3-3 6-3 9 0"/>${j.online ? "" : '<path d="M4 15L16 1"/>'}</g><circle cx="10" cy="13.4" r="1.9"/></svg>${j.online ? "Online" : "Offline"}</p>`;
 const trofeu = n => `<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M11 9H3c0 11 4 16 11 17M37 9h8c0 11-4 16-11 17" fill="none" stroke="var(--m2)" stroke-width="4.5"/><path d="M10 3h28v14c0 10-6 16-14 16S10 27 10 17z" fill="var(--m1)"/><path d="M15 3h5v27c-4-2-5-7-5-12z" fill="#fff" opacity=".45"/><path d="M21 33h6v7h-6z" fill="var(--m2)"/><rect x="13" y="40" width="22" height="9" rx="2.5" fill="var(--m2)"/><text x="24" y="24.5" text-anchor="middle" font-size="19" font-weight="900" fill="#2a1602">${n}</text></svg>`;
 const botao = (j, url) => url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
   : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`;
 
 const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
-    <div class="topoMaq">${nivel(j.nivel)}</div>
+    <div class="topoMaq">${rede(j)}${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
     <div class="tela"><img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
@@ -87,7 +88,7 @@ function ficha(i, id) {
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}</div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}</div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -136,7 +137,7 @@ function filtrar() {
   let n = 0;
   cartas.forEach(c => {
     const j = JOGOS[c.dataset.i];
-    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${j.nivel || ""} ${(j.tipos || []).join(" ")}`).includes(q);
+    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${j.nivel || ""} ${j.online ? "online" : "offline"} ${(j.tipos || []).join(" ")}`).includes(q);
     c.hidden = !ok; n += ok;
   });
   const fim = document.querySelector(".desligada");
