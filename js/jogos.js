@@ -16,7 +16,9 @@
               "remoto"   controle remoto da TV
               "celular"  o celular vira controle
               "joystick" controle de videogame
-              "teclado", "toque"
+              "virtual"  botões e alavanca desenhados na tela do celular ou tablet
+              "teclado"
+              "toque"    basta tocar na tela
    tv         "remoto", "celular" ou "joystick": o que a pessoa precisa
               ter na mão para jogar na TV. Aceita mais de um.
    roda       onde o jogo funciona; apague da lista o que não servir
@@ -86,12 +88,12 @@ const JOGOS = [
     nivel: "Difícil",
     descricao: "Combate de carros com todo mundo dividindo a mesma tela. Ainda sem modo online.",
     jogadores: "Até 8 pessoas na mesma tela",
-    controles: ["joystick", "toque"],
+    controles: ["joystick", "virtual"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Ação", "Em grupo"],
     sobre: "Combate de carros sem trégua, com a tela dividida para caber todo mundo. Ainda não tem modo online.",
-    como: ["Junte controles: são até 8 na mesma tela", "No celular, os botões aparecem na tela"],
+    como: ["Junte controles: são até 8 na mesma tela", "No celular e no tablet, os controles aparecem na tela"],
     previa: "previas/vigilanche.gif",
     parada: "previas/vigilanche.png",
     cor: "#1f6bff", tinta: "#ffffff", letra: "cartaz"
@@ -103,7 +105,7 @@ const JOGOS = [
     nivel: "Médio",
     descricao: "Duas brincadeiras de rua em 3D: conte no pique ou suma, e ache a camisa para dar camisada.",
     jogadores: "1 pessoa contra a turma do jogo",
-    controles: ["joystick", "teclado", "toque"],
+    controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Ação"],
@@ -120,7 +122,7 @@ const JOGOS = [
     nivel: "Difícil",
     descricao: "Travinha 2 contra 2 em 3D, com caneta, lençol e bicicleta. O vôlei de rua chega em breve.",
     jogadores: "1 pessoa, com dupla e rivais do jogo",
-    controles: ["joystick", "teclado", "toque"],
+    controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte"],
@@ -136,7 +138,7 @@ const JOGOS = [
     nivel: "Médio",
     descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai para o cemitério.",
     jogadores: "1 a 4 pessoas no mesmo aparelho",
-    controles: ["joystick", "teclado", "toque"],
+    controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte", "Em grupo"],
