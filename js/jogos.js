@@ -194,6 +194,25 @@ const JOGOS = [
     previa: "previas/manchete.gif",
     parada: "previas/manchete.png",
     cor: "#fff6e2", tinta: "#2b1b3d", letra: "cartaz"
+  },
+  {
+    nome: "Rouba-Bandeira",
+    link: "https://enosgomes.github.io/rouba-bandeira/",
+    repo: "rouba-bandeira",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-24",
+    descricao: "5 contra 5 em 3D: invada o campo rival, pegue a bandeira e volte sem ser pego.",
+    jogadores: "1 pessoa, com o time e os rivais do jogo",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação"],
+    sobre: "O pique-bandeira da infância, na Rua 27 ou no ginásio Castelinho. No seu campo você está seguro; no deles, encostou, colou. Um colega pode correr até lá e salvar quem ficou parado.",
+    como: ["Controle só você, troque de jogador ou comande o time todo", "Dentro da roda ninguém pega você, por 4 segundos", "Drible no campo deles, bote no seu"],
+    previa: "previas/rouba-bandeira.gif",
+    parada: "previas/rouba-bandeira.png",
+    cor: "#c3e63b", tinta: "#1f2a05", letra: "cartaz"
   }
 ];
 
