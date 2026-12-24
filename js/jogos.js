@@ -87,6 +87,19 @@ const JOGOS = [
     previa: "previas/esconde-esconde.gif",
     parada: "previas/esconde-esconde.png",
     cor: "#4fb84a", tinta: "#1d1030", letra: "cartaz"
+  },
+  {
+    nome: "Bola na Rua",
+    subnome: "Travinha e Vôlei",
+    link: "https://travinha.onrender.com/",
+    descricao: "Travinha 2 contra 2 em 3D, com caneta, lençol e bicicleta. O vôlei de rua chega em breve.",
+    jogadores: "1 pessoa, com dupla e rivais do jogo",
+    controle: "Teclado, controle ou toque na tela",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte"],
+    previa: "previas/bola-na-rua.gif",
+    parada: "previas/bola-na-rua.png",
+    cor: "#1fc2c9", tinta: "#1d1030", letra: "cartaz"
   }
 ];
 
