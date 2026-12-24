@@ -162,7 +162,7 @@ const PIX = { chave: "60281084300", nome: "Enos Santos Gomes", cidade: "BRASIL" 
 /* Contadores de pessoas online, jogadas e ranking. Cole aqui o endereço do
    seu Realtime Database do Firebase (o passo a passo está no LEIA-ME.md).
    Vazio = nada de contador nem de troféu aparece. */
-const CONTADOR = "https://titogames-2eec1-default-rtdb.firebaseio.com/";
+const CONTADOR = "";
 
 /* Links do rodapé. Deixe vazio o que não quiser mostrar. */
 const REDES = {
