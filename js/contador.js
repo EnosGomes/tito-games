@@ -27,7 +27,10 @@ const Contador = (() => {
     relogio = setTimeout(bater, BATIDA);
   }
   async function totais() {
-    try { const [j, t] = await Promise.all([ler("jogadas"), ler("testaram")]); avisar({ jogadas: j || {}, testaram: t || 0 }) } catch (e) {}
+    ler("jogadas").then(j => avisar({ jogadas: j || {} })).catch(() => {});
+    ler("testaram").then(t => avisar({ testaram: t || 0 })).catch(() => {});
+    /* se as regras novas ainda não foram publicadas no Firebase, as curtidas ficam escondidas */
+    ler("curtidas").then(c => avisar({ curtidas: c || {} })).catch(() => {});
   }
   return {
     ligado: !!base,
@@ -37,6 +40,12 @@ const Contador = (() => {
       document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(relogio); else bater() });
       addEventListener("pagehide", () => { clearTimeout(relogio); enviar(`online/${eu}`, "DELETE").catch(() => {}) });
       addEventListener("pageshow", e => { if (e.persisted) { bater(); totais() } });
+    },
+    curtiu: jogo => mem.ler(`tito-curti-${jogo}`) === "sim",
+    async curtir(jogo, sim) {
+      const r = await enviar(`curtidas/${jogo}`, "PUT", { ".sv": { increment: sim ? 1 : -1 } });
+      if (!r.ok) throw r.status;
+      mem.por(`tito-curti-${jogo}`, sim ? "sim" : "nao");
     },
     /* a mesma pessoa abrindo o mesmo jogo conta uma vez a cada meia hora */
     jogou(jogo) {

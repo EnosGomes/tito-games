@@ -9,6 +9,9 @@
    subnome    opcional: segunda linha, menor, no letreiro
    link       endereço do jogo (GitHub Pages, Render, itch.io...)
               vazio = a máquina aparece com o botão "Em breve"
+   acorda     só para jogos que dormem no Render: endereço de uma imagem pequena
+              do próprio jogo. O portal espera ela abrir antes de mandar a pessoa
+   lancado    data de lançamento, "ano-mês-dia". Mostra "Novo" por 14 dias
    nivel      "Fácil", "Médio" ou "Difícil": a etiqueta em cima da máquina
    online     true = tem modo online; false = só offline. Vira etiqueta também
    descricao  uma frase curta
@@ -38,6 +41,7 @@ const JOGOS = [
   {
     nome: "Ludo Faísca",
     link: "https://ludo-faisca.onrender.com/",
+    acorda: "https://ludo-faisca.onrender.com/acordado.svg",
     nivel: "Fácil",
     online: true,
     descricao: "O Ludo de sempre ou com poderes: foguete, TNT, gelo e escudo.",
@@ -55,6 +59,7 @@ const JOGOS = [
   {
     nome: "Stop",
     link: "https://stop-enos.onrender.com/",
+    acorda: "https://stop-enos.onrender.com/comum/convite.png",
     nivel: "Médio",
     online: true,
     descricao: "Sorteie a letra, preencha tudo no celular e grite antes dos outros.",
@@ -72,6 +77,7 @@ const JOGOS = [
   {
     nome: "Traço Torto",
     link: "https://traco-torto.onrender.com/tela",
+    acorda: "https://traco-torto.onrender.com/icone.svg",
     nivel: "Fácil",
     online: true,
     descricao: "Um desenha no celular, o resto da sala tenta adivinhar em voz alta.",
@@ -109,6 +115,7 @@ const JOGOS = [
     link: "https://enosgomes.github.io/esconde/",
     nivel: "Médio",
     online: false,
+    lancado: "2026-12-24",
     descricao: "Duas brincadeiras de rua em 3D: conte no pique ou suma, e ache a camisa para dar camisada.",
     jogadores: "1 pessoa contra a turma do jogo",
     controles: ["joystick", "virtual", "teclado"],
@@ -127,14 +134,15 @@ const JOGOS = [
     link: "https://travinha.onrender.com/",
     nivel: "Difícil",
     online: false,
-    descricao: "Travinha 2 contra 2 em 3D, com caneta, lençol e bicicleta. O vôlei de rua chega em breve.",
+    lancado: "2026-12-24",
+    descricao: "Dois jogos 2 contra 2 em 3D: travinha com caneta e bicicleta, e vôlei com cortada e bloqueio.",
     jogadores: "1 pessoa, com dupla e rivais do jogo",
     controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte"],
-    sobre: "Travinha 2 contra 2 na Rua 27, com gol pequeno e um cachorro de juiz. São dois tempos de 5 minutos, e a calçada devolve a bola. O vôlei de rua chega em breve.",
-    como: ["Pedalada, elástico, caneta, lençol e bicicleta", "Bata a bola na quina da calçada para tabelar", "Controle a dupla ou só o seu craque"],
+    sobre: "Futebol e vôlei na Rua 27, sempre 2 contra 2 e com um cachorro de juiz. Na travinha, o gol é pequeno e a calçada devolve a bola. No vôlei de rua tem saque, manchete, levantamento, cortada, bloqueio e peixinho.",
+    como: ["Travinha: pedalada, elástico, caneta e lençol","Vôlei: 1 set de 15 ou melhor de 3","Controle a dupla ou só o seu craque"],
     previa: "previas/bola-na-rua.gif",
     parada: "previas/bola-na-rua.png",
     cor: "#1fc2c9", tinta: "#1d1030", letra: "cartaz"
@@ -144,14 +152,15 @@ const JOGOS = [
     link: "https://enosgomes.github.io/queimado/",
     nivel: "Médio",
     online: false,
-    descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai para o cemitério.",
+    lancado: "2026-12-24",
+    descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai pros Queimados.",
     jogadores: "1 a 4 pessoas no mesmo aparelho",
     controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte", "Em grupo"],
-    sobre: "4 contra 4 na Rua 27 ou no ginásio Castelinho. Quem leva bolada vai para o cemitério e continua jogando de lá. Bots completam os times.",
-    como: ["Solte a força na faixa amarela: bolada perfeita", "Agarre na hora certa e a bola é sua", "Cinco bolas, e cada uma voa de um jeito"],
+    sobre: "4 contra 4 na Rua 27 ou no ginásio Castelinho. Quem leva bolada vai pros Queimados e continua jogando de lá. Bots completam os times.",
+    como: ["Solte a força na faixa amarela: bolada perfeita", "Agarre na hora certa e a bola é sua", "Seis bolas, e cada uma voa de um jeito"],
     previa: "previas/queimado.gif",
     parada: "previas/queimado.png",
     cor: "#ff6fb0", tinta: "#1d1030", letra: "cartaz"

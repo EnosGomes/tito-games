@@ -67,10 +67,14 @@ const trofeu = n => `<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M11 9H
 const botao = (j, url) => url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
   : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`;
 
+/* "Novo" some sozinho 14 dias depois do lançamento */
+const eNovo = j => { const [a, m, d] = String(j.lancado || "").split("-").map(Number); const t = a ? Date.now() - new Date(a, m - 1, d) : -1; return t >= 0 && t < 14 * 864e5 };
+const curtir = (j, extra = "") => `<button class="curtir ${extra}" type="button" data-curtir="${chaveDe(j)}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span></span></button>`;
+
 const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
     <div class="topoMaq">${rede(j)}${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
-    <div class="tela"><img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
+    <div class="tela">${eNovo(j) ? '<p class="novo">Novo</p>' : ""}<img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
@@ -78,7 +82,7 @@ const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo
       <p class="gente">${limpo(j.jogadores)}</p>
       ${compat(j.roda)}
       ${botao(j, endereco(j.link))}
-      <button class="mais" type="button" aria-haspopup="dialog" aria-label="Ver detalhes de ${limpo(j.nome)}">Ver detalhes</button>
+      <div class="pe">${curtir(j)}<button class="mais" type="button" aria-haspopup="dialog" aria-label="Ver detalhes de ${limpo(j.nome)}">Ver detalhes</button></div>
     </div></article>`;
 
 /* a tela de detalhes, usada ao passar o mouse e no botão "Ver detalhes" */
@@ -88,7 +92,7 @@ function ficha(i, id) {
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}</div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}</div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -208,7 +212,7 @@ function mostrar(c) {
   clearTimeout(fecha);
   if (aberta === c || detalhes.open) return;
   aberta?.classList.remove("aberta"); aberta = c; c.classList.add("aberta");
-  espiar.innerHTML = ficha(+c.dataset.i); espiar.hidden = false;
+  espiar.innerHTML = ficha(+c.dataset.i); espiar.hidden = false; pintarCurtidas();
   const r = c.getBoundingClientRect(), w = espiar.offsetWidth, h = espiar.offsetHeight, W = raiz.clientWidth;
   const dir = r.right + 6 + w <= W - 8 ? r.right + 6 : r.left - 6 - w >= 8 ? r.left - 6 - w : Math.min(W - w - 8, Math.max(8, r.right - 40));
   espiar.style.left = `${dir}px`;
@@ -228,20 +232,92 @@ $("maquinas").addEventListener("click", e => {
   const b = e.target.closest(".mais"); if (!b) return;
   esconder();
   detalhes.innerHTML = ficha(+b.closest(".maq").dataset.i, "detNome");
+  pintarCurtidas();
   detalhes.showModal();
 });
 detalhes.addEventListener("click", e => { if (e.target === detalhes || e.target.closest(".fechar")) detalhes.close() });
+
+/* ---------- curtidas ---------- */
+let curtidas = null;
+function pintarCurtidas() {
+  if (!curtidas) return;
+  document.querySelectorAll("[data-curtir]").forEach(b => {
+    const k = b.dataset.curtir, meu = Contador.curtiu(k), n = Math.max(curtidas[k] || 0, meu ? 1 : 0), nome = JOGOS.find(j => chaveDe(j) === k)?.nome;
+    b.hidden = false;
+    b.setAttribute("aria-pressed", meu);
+    b.setAttribute("aria-label", `Curtir ${nome}, ${num(n)} ${n === 1 ? "curtida" : "curtidas"}`);
+    b.lastElementChild.textContent = n ? num(n) : "Curtir";
+  });
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-curtir]"); if (!b || b.dataset.indo) return;
+  const k = b.dataset.curtir, sim = !Contador.curtiu(k);
+  b.dataset.indo = 1;
+  try {
+    await Contador.curtir(k, sim);
+    curtidas[k] = Math.max(0, (curtidas[k] || 0) + (sim ? 1 : -1));
+    pintarCurtidas();
+    if (sim) { b.classList.add("pulou"); setTimeout(() => b.classList.remove("pulou"), 500) }
+  } catch (x) { avisar("Não deu para registrar a curtida. Tente de novo.") }
+  delete b.dataset.indo;
+});
+
+/* ---------- continuar de onde parou ---------- */
+function continuar() {
+  const j = JOGOS.find(x => chaveDe(x) === ler("tito-ultimo") && endereco(x.link));
+  $("continuar").hidden = !j; if (!j) return;
+  $("contImg").src = j.parada || j.previa; $("contNome").textContent = j.nome;
+  $("contLink").href = j.link; $("contLink").setAttribute("aria-label", `Continuar em ${j.nome}`);
+}
+continuar();
+addEventListener("pageshow", e => { if (e.persisted) { continuar(); if ($("ligando").open) $("ligando").close() } });
+
+/* ---------- ligar o jogo antes de abrir ----------
+   No plano gratuito do Render o jogo dorme sem visitas. Uma imagem do próprio
+   jogo só abre com o servidor ligado, então ela avisa a hora de entrar. */
+const respondeu = (j, ms) => new Promise(ok => {
+  const im = new Image(), t = setTimeout(() => fim(false), ms);
+  const fim = v => { clearTimeout(t); im.onload = im.onerror = null; if (!v) im.src = ""; ok(v) };
+  im.onload = () => fim(true); im.onerror = () => fim(false);
+  im.src = `${j.acorda}${j.acorda.includes("?") ? "&" : "?"}t=${Date.now()}`;
+});
+let vez = 0;
+async function ligar(j) {
+  const minha = ++vez, url = endereco(j.link), inicio = Date.now(), d = $("ligando");
+  let pronto = false;
+  const mostrarLigando = setTimeout(() => {
+    if (pronto || minha !== vez) return;
+    esconder(); if (detalhes.open) detalhes.close();
+    $("ligTit").textContent = `Ligando ${j.nome}`; $("ligJa").href = url;
+    const dica = (j.como || [])[Math.floor(Math.random() * (j.como || []).length)];
+    $("ligDica").textContent = dica ? `Dica: ${dica[0].toLowerCase()}${dica.slice(1)}.` : "";
+    d.querySelector(".progresso i").replaceWith(document.createElement("i"));
+    d.showModal();
+  }, 900);
+  while (minha === vez && Date.now() - inicio < 90000) {
+    if (await respondeu(j, 20000)) { pronto = true; break }
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  clearTimeout(mostrarLigando);
+  if (minha === vez) location.href = url;   /* passou de 1 minuto e meio: abre do mesmo jeito */
+}
+$("ligNao").onclick = () => $("ligando").close();
+$("ligando").addEventListener("close", () => { vez++ });
 
 /* ---------- contadores ---------- */
 const contar = e => {
   const a = e.target.closest("a.jogar"); if (!a || e.button > 1) return;
   const i = a.closest(".maq")?.dataset.i ?? JOGOS.findIndex(j => endereco(j.link) === a.getAttribute("href"));
-  if (JOGOS[i]) Contador.jogou(chaveDe(JOGOS[i]));
+  const j = JOGOS[i]; if (!j) return;
+  Contador.jogou(chaveDe(j)); guardar("tito-ultimo", chaveDe(j));
+  /* botão do meio, Ctrl e afins continuam abrindo em outra aba */
+  if (j.acorda && e.type === "click" && e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); ligar(j) }
 };
 document.addEventListener("click", contar);
 document.addEventListener("auxclick", contar);
 Contador.ouvir(d => {
   if (d.jogadas) { guardar("tito-ranking", JSON.stringify(d.jogadas)); if (!aberta && !detalhes.open) ranquear(d.jogadas) }
+  if (d.curtidas) { curtidas = d.curtidas; pintarCurtidas() }
   if (Number.isFinite(d.online)) $("online").textContent = `${num(d.online)} online agora`;
   if (Number.isFinite(d.testaram)) $("testaram").textContent = d.testaram === 0 ? "Seja a primeira pessoa a testar" : `${num(d.testaram)} ${d.testaram === 1 ? "pessoa já testou" : "pessoas já testaram"} os jogos`;
   $("placar").hidden = !$("online").textContent && !$("testaram").textContent;
@@ -270,6 +346,31 @@ if (PIX.chave) {
   $("copiarCola").onclick = () => copiar(cola, "Pix copia e cola copiado. Obrigado!");
   $("apoio").hidden = false;
 }
+
+/* ---------- instalar como aplicativo ---------- */
+let convite = null;
+const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const iPhone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const toque = matchMedia("(pointer: coarse)").matches;
+function oferecer() {
+  if (instalado) return;
+  $("instRodape").hidden = !convite;
+  $("instalar").hidden = !toque || !ler("tito-ultimo") || ler("tito-instalar") === "nao" || !(convite || iPhone);
+  if (iPhone && !convite) { $("instBt").hidden = true; $("instTxt").textContent = "Toque em Compartilhar e depois em Adicionar à Tela de Início." }
+}
+async function instalarApp() {
+  if (!convite) return;
+  convite.prompt();
+  const { outcome } = await convite.userChoice;
+  convite = null; $("instRodape").hidden = true; $("instalar").hidden = true;
+  if (outcome === "accepted") avisar("Pronto! Procure o Tito na tela inicial.");
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); convite = e; oferecer() });
+addEventListener("appinstalled", () => { $("instalar").hidden = $("instRodape").hidden = true });
+$("instBt").onclick = $("instRodape").onclick = instalarApp;
+$("instNao").onclick = () => { guardar("tito-instalar", "nao"); $("instalar").hidden = true };
+oferecer();
+if ("serviceWorker" in navigator && location.protocol === "https:") try { navigator.serviceWorker.register("sw.js").catch(() => {}) } catch (e) {}
 
 /* ---------- rodapé ---------- */
 $("redes").innerHTML = Object.entries(REDES).filter(([, l]) => endereco(l)).map(([n, l]) => `<a href="${limpo(l)}">${limpo(n)}</a>`).join("");

@@ -6,8 +6,20 @@
 <meta name="claude:search" content="Portal de jogos em português, com cara de fliperama roxo. Cada jogo é uma máquina com prévia animada na tela; o visitante filtra, vê detalhes, dificuldade e ranking dos mais jogados, sorteia um jogo e clica para jogar. Tem área de apoio por Pix. Tem modo escuro e modo claro. O mascote é um bebê roxo de chupeta amarela. Também chamado de site de jogos, arcade, catálogo ou portfólio de jogos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Jogos de navegador para jogar com a família e os amigos. Escolha uma máquina e jogue.">
-<meta property="og:title" content="Tito Games">
-<meta property="og:description" content="Jogos de navegador para jogar com a família e os amigos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tito Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://enosgomes.github.io/tito-games/">
+<meta property="og:title" content="Tito Games: escolha uma máquina e jogue">
+<meta property="og:description" content="Jogos grátis para a família e os amigos, no celular, no computador e na TV. Sem instalar nada.">
+<meta property="og:image" content="https://enosgomes.github.io/tito-games/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tito Games, com o mascote bebê e máquinas de fliperama dos jogos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b0b36">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilo.css">
 <script>try{document.documentElement.dataset.modo=localStorage.getItem('tito-modo')||'escuro'}catch(e){}</script>
@@ -41,6 +53,8 @@
         Sortear um jogo
       </button>
     </div>
+    <div class="faixa" id="continuar" hidden><img id="contImg" alt="" width="96" height="72"><p>Você jogou por último<b id="contNome"></b></p><a class="jogar" id="contLink" href="#jogos">Continuar</a></div>
+    <div class="faixa" id="instalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><p><b>Leve o Tito Games para o celular</b><span id="instTxt">Vira um ícone na tela inicial.</span></p><button type="button" id="instBt">Instalar</button><button type="button" class="fechaFaixa" id="instNao" aria-label="Não mostrar mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div class="barra">
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar jogos"></div>
       <label class="busca" id="buscaCaixa" hidden><span class="so-leitor">Buscar jogo</span><input id="busca" type="search" placeholder="Buscar jogo" autocomplete="off"></label>
@@ -68,10 +82,17 @@
 
 <footer class="rodape">
   <p><b>Tito Games</b> Novas máquinas chegam quando ficam prontas.</p>
+  <button type="button" class="instRodape" id="instRodape" hidden>Instalar o Tito Games</button>
   <nav id="redes" aria-label="Onde me encontrar"></nav>
 </footer>
 <aside class="espiar" id="espiar" aria-hidden="true" hidden></aside>
 <dialog class="detalhes" id="detalhes" aria-labelledby="detNome"></dialog>
+<dialog class="ligando" id="ligando" aria-labelledby="ligTit">
+  <svg class="rosto" viewBox="0 0 48 48" aria-hidden="true"><g class="curva" fill="none" stroke="#8b3dff" stroke-width="3.4" stroke-linecap="round"><path d="M23 11c-3-6 3-11 7-7 2.5 3-2 6-4 3"/></g><g fill="#8b3dff"><circle cx="6.5" cy="28" r="5"/><circle cx="41.5" cy="28" r="5"/><circle cx="24" cy="27.5" r="18"/></g><g class="olhos"><circle cx="16.5" cy="25" r="5.5" fill="#fff"/><circle cx="31.5" cy="25" r="5.5" fill="#fff"/><circle cx="17.5" cy="25.5" r="3" fill="#150728"/><circle cx="30.5" cy="25.5" r="3" fill="#150728"/></g><path d="M15 33.5c3-2.6 6-1 9-1s6-1.6 9 1c2.5 2.2 1 6-2 6H17c-3 0-4.5-3.8-2-6z" fill="#ffd23f"/><circle cx="24" cy="41.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="36.5" r="3" fill="#e3122a"/></svg>
+  <h2 id="ligTit"></h2><p>O jogo estava dormindo. Costuma levar até 1 minuto, e a gente abre sozinho quando ficar pronto.</p>
+  <div class="progresso"><i></i></div><p class="dicaLig" id="ligDica"></p>
+  <div class="ligBts"><button type="button" id="ligNao">Escolher outro</button><a id="ligJa" href="#jogos">Abrir mesmo assim</a></div>
+</dialog>
 <div class="aviso" id="aviso" role="status"></div>
 <script src="js/jogos.js"></script>
 <script src="js/qrcode.js"></script>

@@ -56,6 +56,15 @@ O que cada número conta:
 
 Para zerar ou corrigir um número, edite na aba Dados do Firebase.
 
+As **curtidas** usam o mesmo banco. Se elas não aparecerem, publique de novo o `contador-regras.json` na aba Regras do Firebase: ele ganhou uma parte nova.
+
+## Outras coisas do portal
+
+- **Novo:** a linha `lancado: "2026-12-24"` mostra a etiqueta por 14 dias e depois ela some sozinha.
+- **Jogo que dorme no Render:** a linha `acorda` tem o endereço de uma imagem do próprio jogo. O portal espera ela abrir, mostra "Ligando" e só então entra no jogo.
+- **Capa do link:** é o `capa.jpg` (1200 × 630). O WhatsApp guarda a capa antiga por um tempo; mandar o link com `?2` no fim costuma forçar a nova.
+- **Aplicativo:** o nome e o ícone ficam em `app.webmanifest` e na pasta `icones/`. O `sw.js` sempre busca a versão nova do site.
+
 ## Pix
 
 A chave fica em `const PIX`, no fim do `js/jogos.js`. O QR Code muda sozinho junto com ela. Chave vazia esconde a área.
