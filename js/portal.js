@@ -35,6 +35,11 @@ const icones = {
 };
 const compat = r => (r || []).length ? `<ul class="roda" aria-label="Compatível com">${r.map(n => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icones[n] || ""}</svg>${limpo(n)}</li>`).join("")}</ul>` : "";
 
+const destaques = {
+  controle: '<rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/>',
+  pessoas: '<circle cx="8.5" cy="7.5" r="4"/><path d="M1.5 21c0-10 14-10 14 0M15.5 3.8a4 4 0 0 1 0 7.4M18.5 14.5c2.5 1 4 3.2 4 6.5"/>'
+};
+
 const maquina = (j, i) => {
   const url = endereco(j.link);
   return `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
@@ -43,7 +48,7 @@ const maquina = (j, i) => {
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
-      ${j.destaque ? `<p class="destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/></svg>${limpo(j.destaque)}</p>` : ""}
+      ${j.destaque ? `<p class="destaque"><svg viewBox="0 0 24 24" aria-hidden="true">${destaques[j.iconeDestaque] || destaques.controle}</svg>${limpo(j.destaque)}</p>` : ""}
       <ul><li>${limpo(j.jogadores)}</li><li>${limpo(j.controle)}</li></ul>
       ${compat(j.roda)}
       ${url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`

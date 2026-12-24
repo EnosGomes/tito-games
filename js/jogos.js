@@ -12,6 +12,7 @@
    jogadores  ex.: "1 a 4 pessoas"
    controle   ex.: "Tela e celulares", "Teclado", "Controle ou tela do celular"
    destaque   opcional: algo especial do jogo, em amarelo na máquina
+   iconeDestaque  opcional: "controle" (padrão) ou "pessoas"
    roda       onde o jogo funciona; apague da lista o que não servir
               opções: "PC", "TV", "Celular", "Tablet", "Navegador"
    tipos      viram os botões de filtro lá em cima
@@ -100,6 +101,20 @@ const JOGOS = [
     previa: "previas/bola-na-rua.gif",
     parada: "previas/bola-na-rua.png",
     cor: "#1fc2c9", tinta: "#1d1030", letra: "cartaz"
+  },
+  {
+    nome: "Queimado",
+    link: "https://enosgomes.github.io/queimado/",
+    descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai para o cemitério.",
+    destaque: "Até 4 pessoas no mesmo aparelho",
+    iconeDestaque: "pessoas",
+    jogadores: "1 a 4 pessoas",
+    controle: "Teclado, controle ou toque na tela",
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte", "Em grupo"],
+    previa: "previas/queimado.gif",
+    parada: "previas/queimado.png",
+    cor: "#ff6fb0", tinta: "#1d1030", letra: "cartaz"
   }
 ];
 

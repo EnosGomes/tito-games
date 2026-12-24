@@ -97,7 +97,7 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .rosto .olhos{animation:espia 5s infinite}@keyframes espia{0%,90%,96%,100%{transform:none}93%{transform:scaleY(.06)}}
 .parado .rosto .olhos{animation:none}
 
-.letreiro{min-height:82px}.letreiro:has(small){font-size:29px;white-space:nowrap;align-content:center}
+.letreiro{min-height:86px}.letreiro:has(small){font-size:29px;white-space:nowrap;align-content:center}
 .letreiro small{display:block;font-size:.62em;line-height:1.1;margin-top:3px}
 
 /* ---------- em grupo ---------- */
