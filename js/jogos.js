@@ -12,6 +12,8 @@
    acorda     só para jogos que dormem no Render: endereço de uma imagem pequena
               do próprio jogo. O portal espera ela abrir antes de mandar a pessoa
    lancado    data de lançamento, "ano-mês-dia". Mostra "Novo" por 14 dias
+   chave      só quando o jogo muda de nome: o nome antigo, para não perder
+              as partidas e curtidas já contadas
    repo       nome do projeto no GitHub (tem que ser público). A versão sobe
               sozinha a cada commit e aparece na máquina e dentro do jogo
    versao     só para jogo sem "repo": o número da versão, trocado na mão
@@ -81,7 +83,8 @@ const JOGOS = [
     cor: "#e3122a", tinta: "#ffffff", letra: "cartaz"
   },
   {
-    nome: "Traço Torto",
+    nome: "Acerte o Desenho",
+    chave: "traco-torto",
     link: "https://traco-torto.onrender.com/tela",
     repo: "traco-torto",
     acorda: "https://traco-torto.onrender.com/icone.svg",
@@ -93,7 +96,7 @@ const JOGOS = [
     tv: ["celular"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Desenho", "Em grupo"],
-    sobre: "Uma pessoa recebe a palavra e desenha com o dedo no celular. O desenho aparece na tela grande e a sala inteira tenta adivinhar em voz alta.",
+    sobre: "Uma pessoa recebe a palavra e desenha com o dedo no celular. O desenho aparece na tela grande e a sala inteira tenta adivinhar em voz alta. Baseado no Pictionary da Netflix.",
     como: ["Aponte a câmera para o QR Code e entre", "Quanto antes acertarem, mais pontos", "No fim, uma exposição refaz os desenhos"],
     previa: "previas/traco-torto.gif",
     parada: "previas/traco-torto.png",

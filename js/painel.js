@@ -3,7 +3,7 @@
 const SERVIDORES = [
   { nome: "Ludo Faísca", base: "https://ludo-faisca.onrender.com", cor: "#ff6433", tinta: "#2b0a02" },
   { nome: "Stop", base: "https://stop-enos.onrender.com", cor: "#e3122a", tinta: "#fff" },
-  { nome: "Traço Torto", base: "https://traco-torto.onrender.com", cor: "#f2b134", tinta: "#1d1d2c" }
+  { nome: "Acerte o Desenho", base: "https://traco-torto.onrender.com", cor: "#f2b134", tinta: "#1d1d2c" }
 ];
 const HORAS_MES = 750;
 

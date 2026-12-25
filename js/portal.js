@@ -23,7 +23,7 @@ pintarModo();
 
 /* ---------- ranking: os mais jogados primeiro ---------- */
 const num = n => Number(n).toLocaleString("pt-BR");
-const chaveDe = j => simples(j.nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const chaveDe = j => j.chave || simples(j.nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 let jogadas = {}, lugares = {}, parado = ler("tito-pausa") === "sim" || (ler("tito-pausa") === null && quieto.matches);
 
 /* ---------- máquinas ---------- */
