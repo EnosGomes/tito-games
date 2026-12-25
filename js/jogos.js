@@ -213,6 +213,25 @@ const JOGOS = [
     previa: "previas/rouba-bandeira.gif",
     parada: "previas/rouba-bandeira.png",
     cor: "#c3e63b", tinta: "#1f2a05", letra: "cartaz"
+  },
+  {
+    nome: "Guerra de Tinta",
+    link: "https://enosgomes.github.io/guerra-de-tinta/",
+    repo: "guerra-de-tinta",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-25",
+    descricao: "4 contra 4 em 3D: pinte o chão, mergulhe na sua tinta e dê um banho nos rivais.",
+    jogadores: "1 a 4 pessoas na mesma tela, com bots",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação", "Em grupo"],
+    sobre: "Titonios contra Xabruscos na Rua 27 ou no Sítio do Netto. Vence a equipe que cobrir mais chão quando o tempo acabar. As moedas da partida compram personagens, roupas e armas na loja.",
+    como: ["Só o chão vale ponto, parede e telhado não contam", "Mergulhado na sua cor, você corre mais e enche a tinta", "A tela se divide para até 4 pessoas"],
+    previa: "previas/guerra-de-tinta.gif",
+    parada: "previas/guerra-de-tinta.png",
+    cor: "#c9a6ff", tinta: "#231632", letra: "cartaz"
   }
 ];
 
