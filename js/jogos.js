@@ -235,6 +235,25 @@ const JOGOS = [
     previa: "previas/guerra-de-tinta.gif",
     parada: "previas/guerra-de-tinta.png",
     cor: "#c9a6ff", tinta: "#231632", letra: "cartaz"
+  },
+  {
+    nome: "Taco Betis",
+    link: "https://enosgomes.github.io/taco-betis/",
+    repo: "taco-betis",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-25",
+    descricao: "2 contra 2 em 3D: defenda a garrafa, rebata a bola e corra para bater os tacos em X.",
+    jogadores: "1 a 4 pessoas no mesmo aparelho, com bots",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte", "Em grupo"],
+    sobre: "O taco de rua, também chamado de bets ou bete-ombro, na Rua 27 ou no Sítio do Netto, de dia ou de noite. Uma dupla defende as garrafas com os tacos, a outra arremessa para derrubar. As moedas da partida compram tacos, bolas, garrafas e roupas na loja.",
+    como: ["Cada batida dos tacos em X vale 10 pontos, com 50 você ganha", "Garrafa no chão vale 50 e acaba o jogo", "Sem ninguém no círculo, a garrafa fica aberta"],
+    previa: "previas/taco-betis.gif",
+    parada: "previas/taco-betis.png",
+    cor: "#b05c28", tinta: "#fff8ea", letra: "cartaz"
   }
 ];
 
