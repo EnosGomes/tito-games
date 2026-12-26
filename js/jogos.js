@@ -144,13 +144,11 @@ const JOGOS = [
     parada: "previas/esconde-esconde.png",
     cor: "#4fb84a", tinta: "#1d1030", letra: "cartaz"
   },
-  /* Futebol e Vôlei ainda moram no mesmo projeto. Quando cada um tiver o seu GitHub,
-     troque "link", "repo" e "acorda" só no bloco dele: o resto continua igual. */
   {
     nome: "Futebol",
     subnome: "Travinha, Travão e Areia",
     chave: "bola-na-rua",
-    link: "https://travinha.onrender.com/?jogos=futebol",
+    link: "https://travinha.onrender.com/",
     repo: "travinha",
     acorda: "https://travinha.onrender.com/saude",
     nivel: "Difícil",
@@ -171,9 +169,9 @@ const JOGOS = [
   {
     nome: "Vôlei",
     subnome: "Vôlei e Futevôlei",
-    link: "https://travinha.onrender.com/?jogos=volei",
-    repo: "travinha",
-    acorda: "https://travinha.onrender.com/saude",
+    link: "https://volei-5y3r.onrender.com/",
+    repo: "volei",
+    acorda: "https://volei-5y3r.onrender.com/saude",
     nivel: "Difícil",
     online: true,
     lancado: "2026-12-25",
@@ -184,7 +182,7 @@ const JOGOS = [
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte"],
     sobre: "Dois jogos em um. No Vôlei tem saque viagem, manchete, bloqueio e peixinho, na rua ou na areia, com vento e troca de lado. No Futevôlei a mão não vale: é pé, coxa, peito e cabeça, em sets de 18 pontos.",
-    como: ["Segure o ataque para cortar com força", "Treine sozinho ou em dupla antes de jogar", "Online com salas para chamar os amigos"],
+    como: ["Modo simples: só saque, toque e ataque", "Modo completo: todas as jogadas, com treino para aprender", "Online com salas para chamar os amigos"],
     previa: "previas/volei.gif",
     parada: "previas/volei.png",
     cor: "#ffe04a", tinta: "#1b3a8a", letra: "cartaz"

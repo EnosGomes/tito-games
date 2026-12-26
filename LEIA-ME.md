@@ -100,7 +100,7 @@ Limites: o Pix não é conferido sozinho, porque a chave é pessoal. E a trava �
 
 ## Futebol e Vôlei
 
-Os dois ainda usam o projeto `travinha`. Quando cada um tiver o seu GitHub, troque `link`, `repo` e `acorda` no bloco dele em `js/jogos.js`. Não mexa no `chave` do Futebol: ele guarda as jogadas e curtidas do antigo Bola na Rua.
+O Futebol é o projeto `travinha`, e o Vôlei é o projeto `volei`, cada um com seu endereço no Render. Não mexa no `chave` do Futebol: ele guarda as jogadas e curtidas do antigo Bola na Rua.
 
 ## Painel de controle
 
