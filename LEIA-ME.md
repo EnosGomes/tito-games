@@ -36,7 +36,7 @@ ffmpeg -ss 3 -t 5 -i video.mp4 -vf "fps=12,scale=480:360:force_original_aspect_r
 
 Em alguns minutos o endereço aparece nessa mesma página.
 
-## Ligar os contadores (online, jogadas e ranking)
+## Ligar os contadores (online, jogadas e curtidas)
 
 O GitHub Pages não guarda dados, então os números ficam em um banco gratuito do Google, o Firebase. Leva uns 5 minutos:
 
@@ -52,11 +52,15 @@ O que cada número conta:
 
 - **Online agora:** quem está com o portal aberto. Quem já entrou em um jogo sai da conta.
 - **Já testaram:** quem abriu pelo menos um jogo pelo portal. Conta uma vez por navegador.
-- **Ranking:** quantas vezes cada jogo foi aberto pelo portal. A mesma pessoa conta uma vez a cada meia hora por jogo.
+- **Jogadas:** quantas vezes cada jogo foi aberto pelo portal, somando todo mundo. A mesma pessoa conta uma vez a cada meia hora por jogo.
 
 Para zerar ou corrigir um número, edite na aba Dados do Firebase.
 
 As **curtidas** usam o mesmo banco. Se elas não aparecerem, publique de novo as regras na aba Regras do Firebase.
+
+## Pódio
+
+O pódio é de cada pessoa, e não de todo mundo junto. Primeiro vêm os jogos que ela curtiu; entre eles, e depois deles, os que ela mais jogou pelo portal. Isso fica guardado só no navegador dela: em outro aparelho, ou se ela limpar os dados do site, o pódio começa de novo. Quem entra pela primeira vez vê a ordem de `js/jogos.js`, sem troféus.
 
 ## Outras coisas do portal
 

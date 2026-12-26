@@ -14,7 +14,7 @@ const Contador = (() => {
   /* POST com o método na URL: não precisa de permissão extra e termina mesmo se a pessoa já saiu da página */
   const enviar = (c, metodo, corpo) => fetch(url(c, `?x-http-method-override=${metodo}`), { method: "POST", keepalive: true, body: corpo === undefined ? undefined : JSON.stringify(corpo) });
   const MAIS_UM = { ".sv": { increment: 1 } };
-  let avisar = () => {}, relogio;
+  let avisar = () => {}, relogio, ultima = 0;
 
   async function bater() {
     clearTimeout(relogio);
@@ -60,7 +60,11 @@ const Contador = (() => {
       mem.por(`tito-curti-${jogo}`, sim ? "sim" : "nao");
     },
     /* a mesma pessoa abrindo o mesmo jogo conta uma vez a cada meia hora */
+    /* quantas vezes esta pessoa abriu o jogo. Fica só no navegador dela.
+       Quem já jogava antes desta conta existir começa com 1 */
+    vezes: jogo => +mem.ler(`tito-vezes-${jogo}`) || (mem.ler(`tito-jogou-${jogo}`) ? 1 : 0),
     jogou(jogo) {
+      if (Date.now() - ultima > 3000) { ultima = Date.now(); mem.por(`tito-vezes-${jogo}`, this.vezes(jogo) + 1) }   /* clique duplo conta uma vez */
       if (!base) return;
       const k = `tito-jogou-${jogo}`, agora = Date.now();
       if (agora - (+mem.ler(k) || 0) > REPETE) { mem.por(k, agora); enviar(`jogadas/${jogo}`, "PUT", MAIS_UM).catch(() => {}) }

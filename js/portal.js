@@ -21,7 +21,7 @@ $("modo").onclick = () => {
 };
 pintarModo();
 
-/* ---------- ranking: os mais jogados primeiro ---------- */
+/* ---------- pódio de cada pessoa ---------- */
 const num = n => Number(n).toLocaleString("pt-BR");
 const chaveDe = j => j.chave || simples(j.nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 let jogadas = {}, lugares = {}, parado = ler("tito-pausa") === "sim" || (ler("tito-pausa") === null && quieto.matches);
@@ -104,12 +104,12 @@ const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo
 
 /* a tela de detalhes, usada ao passar o mouse e no botão "Ver detalhes" */
 function ficha(i, id) {
-  const j = JOGOS[i], n = jogadas[chaveDe(j)] || 0, l = lugares[i];
+  const j = JOGOS[i], n = jogadas[chaveDe(j)] || 0, l = lugares[i], v = Contador.vezes(chaveDe(j));
   return `<div class="fichaTopo" style="--c:${limpo(j.cor)};--t:${limpo(j.tinta)}">
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${antecipado(j) ? `<p class="novo solto cedo">Antecipado</p><p>${quandoAbre(j)}</p>` : eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${antecipado(j) ? `<p class="novo solto cedo">Antecipado</p><p>${quandoAbre(j)}</p>` : eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º no seu pódio</p>` : ""}${v ? `<p>Você jogou ${num(v)} ${v === 1 ? "vez" : "vezes"}</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida" : "partidas"} no total</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -136,22 +136,24 @@ JOGOS.forEach(j => {
 });
 const cartas = [...document.querySelectorAll(".maq[data-i]")];
 
-function ranquear(novas) {
-  jogadas = novas; lugares = {};
-  const total = c => jogadas[chaveDe(JOGOS[c.dataset.i])] || 0;
-  cartas.sort((a, b) => total(b) - total(a) || a.dataset.i - b.dataset.i);
+/* o pódio é de cada pessoa: primeiro os jogos que ela curtiu, depois os que ela mais jogou.
+   As duas coisas ficam guardadas no navegador dela. Empate segue a ordem de jogos.js. */
+function ranquear() {
+  lugares = {};
+  const nota = c => { const k = chaveDe(JOGOS[c.dataset.i]); return [Contador.curtiu(k) ? 1 : 0, Contador.vezes(k)] };
+  const notas = new Map(cartas.map(c => [c, nota(c)]));
+  cartas.sort((a, b) => { const x = notas.get(a), y = notas.get(b); return y[0] - x[0] || y[1] - x[1] || a.dataset.i - b.dataset.i });
   const foco = document.activeElement;
   cartas.forEach((c, k) => {
     c.querySelector(".lugar")?.remove();
-    if (k < 3 && total(c) > 0) {
+    if (k < 3 && (notas.get(c)[0] || notas.get(c)[1])) {
       lugares[c.dataset.i] = k + 1;
-      c.insertAdjacentHTML("afterbegin", `<p class="lugar m${k + 1}">${trofeu(k + 1)}<span class="so-leitor">${k + 1}º mais jogado</span></p>`);
+      c.insertAdjacentHTML("afterbegin", `<p class="lugar m${k + 1}">${trofeu(k + 1)}<span class="so-leitor">${k + 1}º no seu pódio</span></p>`);
     }
   });
   if (cartas.some((c, k) => $("maquinas").children[k] !== c)) { $("maquinas").prepend(...cartas); if (foco && foco !== document.activeElement) foco.focus({ preventScroll: true }) }
 }
-/* começa com o último ranking visto, para as máquinas não pularem de lugar */
-if (Contador.ligado) try { ranquear(JSON.parse(ler("tito-ranking")) || {}) } catch (e) {}
+ranquear();
 
 /* ---------- filtros e busca ---------- */
 const tiposDe = j => [...(j.tipos || []), ...(j.online ? ["Online"] : [])];
@@ -230,7 +232,7 @@ $("sortear").onclick = async () => {
 /* ---------- detalhes: mouse abre ao lado, toque e teclado abrem pelo botão ---------- */
 const espiar = $("espiar"), detalhes = $("detalhes");
 let aberta = null, abre, fecha;
-function esconder() { clearTimeout(abre); clearTimeout(fecha); espiar.hidden = true; aberta?.classList.remove("aberta"); aberta = null }
+function esconder() { clearTimeout(abre); clearTimeout(fecha); espiar.hidden = true; aberta?.classList.remove("aberta"); aberta = null; if (refazer && !detalhes.open) reordenar(refazer) }
 function mostrar(c) {
   clearTimeout(fecha);
   if (aberta === c || detalhes.open) return;
@@ -279,11 +281,24 @@ document.addEventListener("click", async e => {
   try {
     await Contador.curtir(k, sim);
     curtidas[k] = Math.max(0, (curtidas[k] || 0) + (sim ? 1 : -1));
-    pintarCurtidas();
+    pintarCurtidas(); reordenar(k);
     if (sim) { b.classList.add("pulou"); setTimeout(() => b.classList.remove("pulou"), 500) }
   } catch (x) { avisar("Não deu para registrar a curtida. Tente de novo.") }
   delete b.dataset.indo;
 });
+
+/* curtiu: refaz o pódio sem tirar a máquina de onde a pessoa está olhando */
+let refazer = "";
+function reordenar(k) {
+  if (aberta || detalhes.open) { refazer = k; return }   /* espera fechar os detalhes */
+  refazer = "";
+  const c = cartas.find(c => chaveDe(JOGOS[c.dataset.i]) === k), y = c?.getBoundingClientRect().top;
+  ranquear();
+  if (c && !c.hidden) scrollBy({ top: c.getBoundingClientRect().top - y, behavior: "instant" });
+  const l = c && lugares[c.dataset.i];
+  if (l && Contador.curtiu(k)) avisar(`${JOGOS[c.dataset.i].nome} ficou em ${l}º no seu pódio`);
+}
+detalhes.addEventListener("close", () => { if (refazer) reordenar(refazer) });
 
 /* ---------- continuar de onde parou ---------- */
 function continuar() {
@@ -293,7 +308,7 @@ function continuar() {
   $("contLink").href = j.link; $("contLink").setAttribute("aria-label", `Continuar em ${j.nome}`);
 }
 continuar();
-addEventListener("pageshow", e => { if (e.persisted) { continuar(); if ($("ligando").open) $("ligando").close() } });
+addEventListener("pageshow", e => { if (e.persisted) { ranquear(); continuar(); if ($("ligando").open) $("ligando").close() } });
 
 /* ---------- ligar o jogo antes de abrir ----------
    No plano gratuito do Render o jogo dorme sem visitas. Uma imagem do próprio
@@ -339,7 +354,7 @@ const contar = e => {
 document.addEventListener("click", contar);
 document.addEventListener("auxclick", contar);
 Contador.ouvir(d => {
-  if (d.jogadas) { guardar("tito-ranking", JSON.stringify(d.jogadas)); if (!aberta && !detalhes.open) ranquear(d.jogadas) }
+  if (d.jogadas) jogadas = d.jogadas;
   if (d.curtidas) { curtidas = d.curtidas; pintarCurtidas() }
   if (Number.isFinite(d.online)) $("online").textContent = `${num(d.online)} online agora`;
   if (Number.isFinite(d.testaram)) $("testaram").textContent = d.testaram === 0 ? "Seja a primeira pessoa a testar" : `${num(d.testaram)} ${d.testaram === 1 ? "pessoa já testou" : "pessoas já testaram"} os jogos`;

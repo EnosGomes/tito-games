@@ -2,8 +2,8 @@
    SEUS JOGOS FICAM AQUI. Este é o único arquivo que você precisa editar.
 
    Para colocar um jogo novo: copie um bloco { ... }, cole embaixo do
-   último e troque os textos. Com os contadores ligados, os mais jogados
-   sobem sozinhos; sem eles, vale a ordem desta lista.
+   último e troque os textos. No topo ficam os que cada pessoa curtiu
+   e mais jogou; para quem é novo, vale a ordem desta lista.
 
    nome       nome que aparece no letreiro da máquina
    subnome    opcional: segunda linha, menor, no letreiro
