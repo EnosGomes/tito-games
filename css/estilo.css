@@ -103,6 +103,9 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .nivel{display:flex;align-items:center;gap:8px;margin:0;padding:0 11px;height:34px;border-radius:11px 11px 0 0;font-weight:800;font-size:15px;color:#0d2415;background:#4be08a}
 .nivel.n2{background:#ffd23f;color:#2a1a02}.nivel.n3{background:#ff7168;color:#320605}
 .nivel.on{background:#5cc8ff;color:#04233a}.nivel.off{background:#d9d2e6;color:#2a1f3d}
+/* com as duas etiquetas de rede, elas ficam sem desenho para caber ao lado do troféu */
+.topoMaq.dois{gap:4px}.topoMaq.dois .nivel{padding:0 9px;gap:6px}.topoMaq.dois :is(.on,.off) svg{display:none}
+@media(max-width:359px){.topoMaq.dois .nivel{padding:0 7px;font-size:14px}.topoMaq.dois .nivel svg{width:16px}}
 .nivel svg{width:20px;height:16px;fill:currentColor}.nivel.solta{border-radius:9px}
 .m1{--m1:#ffd23f;--m2:#c98a0a}.m2{--m1:#e6ebf4;--m2:#98a3b8}.m3{--m1:#eba36a;--m2:#a65f2a}
 .lugar{position:absolute;left:-20px;top:-30px;margin:0;z-index:2;width:64px;height:69px;filter:drop-shadow(0 4px 5px #0007);pointer-events:none}
@@ -116,6 +119,8 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .corpo .versao{margin-top:-6px;font-weight:700;font-size:15px}
 .mais{position:relative;z-index:1;min-height:44px;padding:0 8px;background:none;color:var(--gabtinta);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .maq:has(.jogar):hover .jogar:not(.breve),.maq.aberta .jogar:not(.breve),.espiar .jogar:not(.breve),.jogar:not(.breve):hover,.jogar:not(.breve):focus-visible{background:#2fdc74;color:#04240f}
+
+.quandoAbre{font-weight:700;font-size:15px;color:#ffe07a}
 
 /* ---------- tela de detalhes ---------- */
 .espiar,.detalhes{width:440px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;padding:0;border:3px solid #8b3dff;border-radius:18px;background:var(--gab2);color:var(--gabtinta)}
@@ -182,6 +187,18 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .rodape nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.rodape nav a{padding:10px 0;font-weight:600;color:var(--tinta)}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ficha);color:var(--fichatinta);font-weight:700;font-size:18px;padding:14px 24px;border-radius:14px;max-width:calc(100vw - 32px);width:max-content;visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 8px 30px #0008;z-index:8}
 .aviso.on{transform:translate(-50%,0);visibility:visible}
+
+/* ---------- acesso antecipado ---------- */
+.novo.cedo{background:#ffd23f;color:#2a1a02}
+.apoioCedo{display:block;min-height:48px;margin-top:14px;padding:0 20px;border-radius:12px;background:#fff;color:#4a10b8;font-weight:800;font-size:16px}
+.acesso{position:relative;width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:24px 26px;border:3px solid #8b3dff;border-radius:22px;background:var(--parede);color:var(--tinta)}.acesso[open]{position:fixed}.acesso::backdrop{background:#0b0318d9}
+.acesso .fechar{position:absolute;right:14px;top:14px;background:var(--chip)}.acesso h2{font-size:25px;margin:0 52px 8px 0}.acesso p{margin:0}
+.acPix{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;margin:18px 0}#acQr{background:#fff;border-radius:14px;padding:4px}#acQr svg{display:block;width:100%;height:auto}
+.acPix ol{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:16px;line-height:1.4}.acCodigo{display:block;font:800 25px/1.3 Unbounded,sans-serif;letter-spacing:.04em;user-select:all}
+.acBts{display:flex;flex-wrap:wrap;gap:10px}.acBts button{flex:1 1 200px;min-height:52px;border-radius:12px;font-weight:800;font-size:16px;padding:0 16px}.acBts .jogar::after{content:none}#acPaguei,#acForm button{background:var(--chip);color:var(--tinta)}
+.acAviso{min-height:1.5em;padding:10px 0;font-weight:600}
+#acForm{border-top:2px solid var(--chip);padding-top:14px}#acForm label{display:block;margin-bottom:8px;font-size:15px;color:var(--suave)}#acForm div{display:flex;gap:10px}#acForm input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid #8b3dff;background:transparent;color:inherit;font:700 18px/1 Onest,sans-serif;text-transform:uppercase}#acForm button{min-height:48px;padding:0 20px;border-radius:12px;font-weight:800}
+@media(max-width:560px){.acesso{padding:18px 16px}.acPix{grid-template-columns:1fr}#acQr{width:min(210px,70vw);margin:auto}}
 
 @media(max-width:760px){.dentro{grid-template-columns:1fr}.apoio figure{width:min(270px,100%);margin:auto}}
 @media(max-width:600px){

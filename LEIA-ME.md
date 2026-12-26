@@ -42,7 +42,7 @@ O GitHub Pages não guarda dados, então os números ficam em um banco gratuito 
 
 1. Entre em https://console.firebase.google.com com sua conta Google e crie um projeto. Pode desligar o Google Analytics. Fique no plano gratuito, sem cadastrar cartão.
 2. No menu, abra **Realtime Database** e clique em **Criar banco de dados**. Escolha o local e o modo **bloqueado**.
-3. Na aba **Regras**, apague tudo, cole o conteúdo do arquivo `contador-regras.json` e clique em **Publicar**.
+3. Na aba **Regras**, apague tudo, cole as regras criadas em `liberar.html` (veja "Acesso antecipado por Pix") e clique em **Publicar**.
 4. Na aba **Dados**, copie o endereço que aparece no topo, parecido com `https://seu-projeto-default-rtdb.firebaseio.com`.
 5. Em `js/jogos.js`, cole o endereço em `const CONTADOR = "";`, entre as aspas, e envie para o GitHub.
 
@@ -56,7 +56,7 @@ O que cada número conta:
 
 Para zerar ou corrigir um número, edite na aba Dados do Firebase.
 
-As **curtidas** usam o mesmo banco. Se elas não aparecerem, publique de novo o `contador-regras.json` na aba Regras do Firebase: ele ganhou uma parte nova.
+As **curtidas** usam o mesmo banco. Se elas não aparecerem, publique de novo as regras na aba Regras do Firebase.
 
 ## Outras coisas do portal
 
@@ -76,6 +76,27 @@ O Vigilanche está no itch.io: troque `versao` e `atualizado` à mão em `js/jog
 ## Pix
 
 A chave fica em `const PIX`, no fim do `js/jogos.js`. O QR Code muda sozinho junto com ela. Chave vazia esconde a área.
+
+## Acesso antecipado por Pix
+
+Um jogo pode abrir primeiro só para quem ajudou com um Pix. Enquanto nenhum jogo estiver marcado, nada disso aparece no site.
+
+Uma vez só:
+
+1. Abra `liberar.html` no site, em **Primeira vez**, e clique em **Criar senha e regras**. Guarde a senha.
+2. Copie as regras e cole no Firebase, em Realtime Database, aba **Regras**, no lugar das antigas. Clique em **Publicar**.
+
+Não cole mais o `contador-regras.json` direto: ele vem sem a sua senha, e aí ninguém consegue ser liberado.
+
+Para cada jogo: ponha `antecipado: "2027-01-10"` no bloco dele em `js/jogos.js`. Nesse dia ele abre para todo mundo sozinho. O valor fica em `ACESSO`, no mesmo arquivo (0 = a pessoa escolhe).
+
+Quando chegar um Pix: veja o código de 8 letras e números na mensagem ou no identificador, abra `liberar.html` e libere. O jogo abre para a pessoa em até 30 segundos. Um código libera todos os jogos antecipados.
+
+Limites: o Pix não é conferido sozinho, porque a chave é pessoal. E a trava é só do portal: quem já tiver o link direto do jogo entra.
+
+## Futebol e Vôlei
+
+Os dois ainda usam o projeto `travinha`. Quando cada um tiver o seu GitHub, troque `link`, `repo` e `acorda` no bloco dele em `js/jogos.js`. Não mexa no `chave` do Futebol: ele guarda as jogadas e curtidas do antigo Bola na Rua.
 
 ## Painel de controle
 

@@ -18,6 +18,19 @@
       ".read": true,
       ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
     },
+    "acessos": {
+      "$codigo": {
+        ".read": "root.child('liberados/TROQUE').hasChild($codigo)"
+      }
+    },
+    "liberados": {
+      "$senha": {
+        ".read": "$senha.length >= 16 && $senha === 'TROQUE'",
+        "$codigo": {
+          ".write": "$senha.length >= 16 && $senha === 'TROQUE' && $codigo.matches(/^[A-HJKMNP-Z2-9]+$/) && $codigo.length === 8 && (!newData.exists() || newData.val() === now)"
+        }
+      }
+    },
     "online": {
       ".read": true,
       ".indexOn": ".value",

@@ -62,10 +62,23 @@ function avisos(j) {
 }
 const nivelBarras = { "Fácil": 1, "Médio": 2, "Difícil": 3 };
 const nivel = (n, extra = "") => nivelBarras[n] ? `<p class="nivel n${nivelBarras[n]} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true">${[1, 2, 3].map(k => `<rect x="${k * 7 - 7}" y="${15 - k * 5}" width="5" height="${k * 5}" rx="1.5" opacity="${k <= nivelBarras[n] ? 1 : .3}"/>`).join("")}</svg><span class="so-leitor">Dificuldade: </span>${n}</p>` : "";
-const rede = (j, extra = "") => `<p class="nivel ${j.online ? "on" : "off"} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6c5-5 11-5 16 0M5.5 9.5c3-3 6-3 9 0"/>${j.online ? "" : '<path d="M4 15L16 1"/>'}</g><circle cx="10" cy="13.4" r="1.9"/></svg>${j.online ? "Online" : "Offline"}</p>`;
+/* offline vale para todos, a não ser que o jogo diga offline: false */
+const modos = j => [...(j.offline === false ? [] : ["Offline"]), ...(j.online ? ["Online"] : [])];
+const rede = (j, extra = "") => modos(j).map(m => `<p class="nivel ${m === "Online" ? "on" : "off"} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6c5-5 11-5 16 0M5.5 9.5c3-3 6-3 9 0"/>${m === "Online" ? "" : '<path d="M4 15L16 1"/>'}</g><circle cx="10" cy="13.4" r="1.9"/></svg>${m}</p>`).join("");
 const trofeu = n => `<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M11 9H3c0 11 4 16 11 17M37 9h8c0 11-4 16-11 17" fill="none" stroke="var(--m2)" stroke-width="4.5"/><path d="M10 3h28v14c0 10-6 16-14 16S10 27 10 17z" fill="var(--m1)"/><path d="M15 3h5v27c-4-2-5-7-5-12z" fill="#fff" opacity=".45"/><path d="M21 33h6v7h-6z" fill="var(--m2)"/><rect x="13" y="40" width="22" height="9" rx="2.5" fill="var(--m2)"/><text x="24" y="24.5" text-anchor="middle" font-size="19" font-weight="900" fill="#2a1602">${n}</text></svg>`;
-const botao = (j, url) => url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
+const botao = (j, url) => trancado(j) ? `<button class="jogar antes" type="button" aria-haspopup="dialog" aria-label="Acesso antecipado a ${limpo(j.nome)}">Acesso antecipado</button>` : url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
   : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`;
+
+/* ---------- acesso antecipado ----------
+   Um jogo com "antecipado" em jogos.js abre primeiro para quem ajudou com um Pix.
+   Com uma data, ele abre para todo mundo sozinho quando o dia chega. */
+const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const eCodigo = c => /^[A-HJKMNP-Z2-9]{8}$/.test(c || "");
+let liberado = eCodigo(ler("tito-acesso"));
+const abreEm = j => { const [a, m, d] = String(j.antecipado || "").split("-").map(Number); return a && m && d ? new Date(a, m - 1, d) : null };
+const antecipado = j => { if (!j.antecipado || !Contador.ligado || !PIX.chave) return false; const d = abreEm(j); return d ? Date.now() < d : true };
+const trancado = j => antecipado(j) && !liberado;
+const quandoAbre = j => { const d = abreEm(j); return d ? `Abre para todo mundo em ${d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "Aberto só para quem ajudou" };
 
 /* "Novo" some sozinho 14 dias depois do lançamento */
 const eNovo = j => { const [a, m, d] = String(j.lancado || "").split("-").map(Number); const t = a ? Date.now() - new Date(a, m - 1, d) : -1; return t >= 0 && t < 14 * 864e5 };
@@ -74,15 +87,16 @@ const curtir = (j, extra = "") => `<button class="curtir ${extra}" type="button"
 /* a versão vem do GitHub (js/versao.js); o Vigilanche, do itch.io, tem número fixo em jogos.js */
 const versoes = {};
 const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
-    <div class="topoMaq">${rede(j)}${nivel(j.nivel)}</div>
+    <div class="topoMaq${modos(j).length > 1 ? " dois" : ""}">${rede(j)}${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
-    <div class="tela">${eNovo(j) ? '<p class="novo">Novo</p>' : ""}<img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
+    <div class="tela">${antecipado(j) ? '<p class="novo cedo">Antecipado</p>' : eNovo(j) ? '<p class="novo">Novo</p>' : ""}<img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
       <ul class="avisos" aria-label="Como controlar">${avisos(j)}</ul>
       <p class="gente">${limpo(j.jogadores)}</p>
       <p class="versao" data-versao="${chaveDe(j)}" hidden></p>
+      ${antecipado(j) ? `<p class="quandoAbre">${quandoAbre(j)}</p>` : ""}
       ${compat(j.roda)}
       ${botao(j, endereco(j.link))}
       <div class="pe">${curtir(j)}<button class="mais" type="button" aria-haspopup="dialog" aria-label="Ver detalhes de ${limpo(j.nome)}">Ver detalhes</button></div>
@@ -95,7 +109,7 @@ function ficha(i, id) {
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${antecipado(j) ? `<p class="novo solto cedo">Antecipado</p><p>${quandoAbre(j)}</p>` : eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º mais jogado</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida aberta" : "partidas abertas"}</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -140,7 +154,8 @@ function ranquear(novas) {
 if (Contador.ligado) try { ranquear(JSON.parse(ler("tito-ranking")) || {}) } catch (e) {}
 
 /* ---------- filtros e busca ---------- */
-const tipos = ["Todos", ...new Set(JOGOS.flatMap(j => j.tipos || []))];
+const tiposDe = j => [...(j.tipos || []), ...(j.online ? ["Online"] : [])];
+const tipos = ["Todos", ...new Set(JOGOS.flatMap(j => j.tipos || [])), ...(JOGOS.some(j => j.online) ? ["Online"] : [])];
 let tipo = "Todos";
 $("filtros").innerHTML = tipos.map(t => `<button type="button" aria-pressed="${t === tipo}">${limpo(t)}</button>`).join("");
 $("buscaCaixa").hidden = JOGOS.length < 6;   /* a busca só aparece com 6 jogos ou mais */
@@ -149,7 +164,7 @@ function filtrar() {
   let n = 0;
   cartas.forEach(c => {
     const j = JOGOS[c.dataset.i];
-    const ok = (tipo === "Todos" || (j.tipos || []).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${j.nivel || ""} ${j.online ? "online" : "offline"} ${(j.tipos || []).join(" ")}`).includes(q);
+    const ok = (tipo === "Todos" || tiposDe(j).includes(tipo)) && simples(`${j.nome} ${j.subnome || ""} ${j.descricao} ${j.nivel || ""} ${modos(j).join(" ")} ${(j.tipos || []).join(" ")}`).includes(q);
     c.hidden = !ok; n += ok;
   });
   const fim = document.querySelector(".desligada");
@@ -190,7 +205,7 @@ $("maquinas").addEventListener("keydown", e => {
 
 /* ---------- sortear ---------- */
 $("sortear").onclick = async () => {
-  const op = cartas.filter(c => !c.hidden);
+  const op = cartas.filter(c => !c.hidden && !trancado(JOGOS[c.dataset.i]));
   if (!op.length) return;
   $("sortear").disabled = true;
   const alvo = Math.floor(Math.random() * op.length);
@@ -272,7 +287,7 @@ document.addEventListener("click", async e => {
 
 /* ---------- continuar de onde parou ---------- */
 function continuar() {
-  const j = JOGOS.find(x => chaveDe(x) === ler("tito-ultimo") && endereco(x.link));
+  const j = JOGOS.find(x => chaveDe(x) === ler("tito-ultimo") && endereco(x.link) && !trancado(x));
   $("continuar").hidden = !j; if (!j) return;
   $("contImg").src = j.parada || j.previa; $("contNome").textContent = j.nome;
   $("contLink").href = j.link; $("contLink").setAttribute("aria-label", `Continuar em ${j.nome}`);
@@ -283,7 +298,7 @@ addEventListener("pageshow", e => { if (e.persisted) { continuar(); if ($("ligan
 /* ---------- ligar o jogo antes de abrir ----------
    No plano gratuito do Render o jogo dorme sem visitas. Uma imagem do próprio
    jogo só abre com o servidor ligado, então ela avisa a hora de entrar. */
-const respondeu = (j, ms) => new Promise(ok => {
+const respondeu = (j, ms) => /\/saude$/.test(j.acorda) ? fetch(j.acorda, { cache: "no-store", signal: AbortSignal.timeout(ms) }).then(r => r.ok, () => false) : new Promise(ok => {
   const im = new Image(), t = setTimeout(() => fim(false), ms);
   const fim = v => { clearTimeout(t); im.onload = im.onerror = null; if (!v) im.src = ""; ok(v) };
   im.onload = () => fim(true); im.onerror = () => fim(false);
@@ -333,10 +348,10 @@ Contador.ouvir(d => {
 
 /* ---------- Pix ---------- */
 const semAcento = t => simples(t).toUpperCase();
-function copiaECola({ chave, nome, cidade }) {
+function copiaECola({ chave, nome, cidade, valor, codigo }) {
   const c = (id, v) => id + String(v.length).padStart(2, "0") + v;
-  const s = c("00", "01") + c("26", c("00", "br.gov.bcb.pix") + c("01", chave)) + c("52", "0000") + c("53", "986") + c("58", "BR")
-    + c("59", semAcento(nome).slice(0, 25)) + c("60", semAcento(cidade).slice(0, 15)) + c("62", c("05", "***")) + "6304";
+  const s = c("00", "01") + c("26", c("00", "br.gov.bcb.pix") + c("01", chave) + (codigo ? c("02", `Tito Games ${codigo}`) : "")) + c("52", "0000") + c("53", "986") + (valor > 0 ? c("54", (+valor).toFixed(2)) : "") + c("58", "BR")
+    + c("59", semAcento(nome).slice(0, 25)) + c("60", semAcento(cidade).slice(0, 15)) + c("62", c("05", codigo || "***")) + "6304";
   let crc = 0xFFFF;
   for (const ch of s) { crc ^= ch.charCodeAt(0) << 8; for (let k = 0; k < 8; k++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xFFFF }
   return s + crc.toString(16).toUpperCase().padStart(4, "0");
@@ -353,6 +368,42 @@ if (PIX.chave) {
   $("copiarPix").onclick = () => copiar(PIX.chave, "Chave Pix copiada. Obrigado!");
   $("copiarCola").onclick = () => copiar(cola, "Pix copia e cola copiado. Obrigado!");
   $("apoio").hidden = false;
+}
+
+/* ---------- pedir e usar o acesso antecipado ----------
+   O aparelho sorteia um código, que vai dentro do Pix. Quem recebe libera o código
+   em liberar.html, e esta página percebe sozinha. */
+const comEspaco = c => `${c.slice(0, 4)}-${c.slice(4)}`;
+const cedo = JOGOS.filter(antecipado);
+if (cedo.length) {
+  const d = $("acesso"), reais = ACESSO.valor > 0 ? (+ACESSO.valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "";
+  let meu = ler("tito-codigo"), olhar;
+  if (!eCodigo(meu)) { meu = [...crypto.getRandomValues(new Uint8Array(8))].map(b => ALFABETO[b % ALFABETO.length]).join(""); guardar("tito-codigo", meu) }
+  const cola = copiaECola({ ...PIX, valor: ACESSO.valor, codigo: meu }), q = qrcode(0, "M"); q.addData(cola); q.make();
+  $("acQr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+  $("acCodigo").textContent = comEspaco(meu);
+  $("acValor").textContent = reais ? `Faça um Pix de ${reais}` : "Faça um Pix de qualquer valor";
+  $("acJogos").textContent = cedo.map(j => j.nome).join(", ").replace(/, ([^,]*)$/, " e $1");
+  $("acCola").onclick = () => copiar(cola, "Pix copia e cola copiado. Seu código já vai junto.");
+  const conferir = async (c, falar) => {
+    if (liberado) return;
+    if (!eCodigo(c)) { if (falar) $("acAviso").textContent = "O código tem 8 letras e números. Confira e tente de novo."; return }
+    if (falar) $("acAviso").textContent = "Conferindo...";
+    try {
+      if (await Contador.acesso(c)) { guardar("tito-acesso", c); guardar("tito-pedi", ""); location.reload(); return }
+      if (falar) $("acAviso").textContent = c === meu ? "Ainda não foi liberado. Assim que o Pix for conferido, esta página abre o jogo sozinha." : "Este código ainda não foi liberado. Confira se digitou certo.";
+    } catch (e) { if (falar) $("acAviso").textContent = "Não deu para conferir agora. Veja a internet e tente de novo." }
+  };
+  const vigiar = () => { clearInterval(olhar); olhar = setInterval(() => { if (!document.hidden) conferir(meu) }, 30000) };
+  const abrirAcesso = () => { esconder(); if (detalhes.open) detalhes.close(); $("acAviso").textContent = ""; d.showModal() };
+  document.addEventListener("click", e => { if (e.target.closest(".antes")) abrirAcesso() });
+  $("acPaguei").onclick = () => { guardar("tito-pedi", "sim"); vigiar(); conferir(meu, true) };
+  $("acForm").onsubmit = e => { e.preventDefault(); conferir($("acOutro").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), true) };
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest(".fechar")) d.close() });
+  $("apoioCedo").hidden = liberado; $("apoioCedo").onclick = abrirAcesso;
+  if (!liberado && ler("tito-pedi") === "sim") { conferir(meu); vigiar() }
+  /* um acesso cancelado para de valer; sem internet, continua valendo */
+  if (liberado) Contador.acesso(ler("tito-acesso")).then(ok => { if (!ok) { guardar("tito-acesso", ""); location.reload() } }).catch(() => {});
 }
 
 /* ---------- instalar como aplicativo ---------- */

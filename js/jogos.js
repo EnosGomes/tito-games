@@ -19,7 +19,11 @@
    versao     só para jogo sem "repo": o número da versão, trocado na mão
    atualizado junto com "versao": data da última atualização, "ano-mês-dia"
    nivel      "Fácil", "Médio" ou "Difícil": a etiqueta em cima da máquina
-   online     true = tem modo online; false = só offline. Vira etiqueta também
+   online     true = tem modo online. Vira etiqueta e filtro
+   offline    todo jogo já ganha a etiqueta Offline; ponha false se só der online
+   antecipado acesso antecipado para quem ajudou com um Pix. Use a data em que o
+              jogo abre para todo mundo, "ano-mês-dia", ou true para não ter data.
+              Apague a linha para abrir o jogo para todos
    descricao  uma frase curta
    jogadores  ex.: "1 a 4 pessoas"
    controles  com o que dá para jogar. Opções:
@@ -140,37 +144,62 @@ const JOGOS = [
     parada: "previas/esconde-esconde.png",
     cor: "#4fb84a", tinta: "#1d1030", letra: "cartaz"
   },
+  /* Futebol e Vôlei ainda moram no mesmo projeto. Quando cada um tiver o seu GitHub,
+     troque "link", "repo" e "acorda" só no bloco dele: o resto continua igual. */
   {
-    nome: "Bola na Rua",
-    subnome: "Travinha e Vôlei",
-    link: "https://travinha.onrender.com/",
+    nome: "Futebol",
+    subnome: "Travinha, Travão e Areia",
+    chave: "bola-na-rua",
+    link: "https://travinha.onrender.com/?jogos=futebol",
     repo: "travinha",
+    acorda: "https://travinha.onrender.com/saude",
     nivel: "Difícil",
-    online: false,
+    online: true,
     lancado: "2026-12-24",
-    descricao: "Dois jogos 2 contra 2 em 3D: travinha com caneta e bicicleta, e vôlei com cortada e bloqueio.",
-    jogadores: "1 pessoa, com dupla e rivais do jogo",
+    descricao: "2 contra 2 em 3D: gol pequeno na rua, golzão com goleiro ou bicicleta na areia.",
+    jogadores: "1 a 4 pessoas, cada uma no seu aparelho, ou sozinho com os bots",
     controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte"],
-    sobre: "Futebol e vôlei na Rua 27, sempre 2 contra 2 e com um cachorro de juiz. Na travinha, o gol é pequeno e a calçada devolve a bola. No vôlei de rua tem saque, manchete, levantamento, cortada, bloqueio e peixinho.",
-    como: ["Travinha: pedalada, elástico, caneta e lençol","Vôlei: 1 set de 15 ou melhor de 3","Controle a dupla ou só o seu craque"],
-    previa: "previas/bola-na-rua.gif",
-    parada: "previas/bola-na-rua.png",
-    cor: "#1fc2c9", tinta: "#1d1030", letra: "cartaz"
+    sobre: "Três jogos em um. Na Travinha o gol é pequeno e a rua é sua. No Travão tem um gol de estádio com um goleiro só, e os dois times atacam o mesmo lado. No Futebol de Areia são dois goleiros, falta, pênalti e três períodos. Dá para treinar sozinho ou em dupla.",
+    como: ["Modo simples: só passe e chute", "Modo completo: bicicleta e sete dribles", "Online com salas para chamar os amigos"],
+    previa: "previas/futebol.gif",
+    parada: "previas/futebol.png",
+    cor: "#20c0cc", tinta: "#1d1030", letra: "cartaz"
+  },
+  {
+    nome: "Vôlei",
+    subnome: "Vôlei e Futevôlei",
+    link: "https://travinha.onrender.com/?jogos=volei",
+    repo: "travinha",
+    acorda: "https://travinha.onrender.com/saude",
+    nivel: "Difícil",
+    online: true,
+    lancado: "2026-12-25",
+    descricao: "2 contra 2 em 3D: cortada e bloqueio no vôlei, peito e shark attack no futevôlei.",
+    jogadores: "1 a 4 pessoas, cada uma no seu aparelho, ou sozinho com os bots",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte"],
+    sobre: "Dois jogos em um. No Vôlei tem saque viagem, manchete, bloqueio e peixinho, na rua ou na areia, com vento e troca de lado. No Futevôlei a mão não vale: é pé, coxa, peito e cabeça, em sets de 18 pontos.",
+    como: ["Segure o ataque para cortar com força", "Treine sozinho ou em dupla antes de jogar", "Online com salas para chamar os amigos"],
+    previa: "previas/volei.gif",
+    parada: "previas/volei.png",
+    cor: "#ffe04a", tinta: "#1b3a8a", letra: "cartaz"
   },
   {
     nome: "Queimado",
     link: "https://enosgomes.github.io/queimado/",
     repo: "queimado",
     nivel: "Médio",
-    online: false,
+    online: true,
     lancado: "2026-12-24",
     descricao: "4 contra 4 em 3D: queime, agarre e esquive. Levou bolada, vai pros Queimados.",
-    jogadores: "1 a 4 pessoas no mesmo aparelho",
-    controles: ["joystick", "virtual", "teclado"],
-    tv: ["joystick"],
+    jogadores: "1 a 4 pessoas no mesmo aparelho ou online, com bots",
+    controles: ["celular", "joystick", "virtual", "teclado"],
+    tv: ["celular", "joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte", "Em grupo"],
     sobre: "4 contra 4 na Rua 27 ou no ginásio Castelinho. Quem leva bolada vai pros Queimados e continua jogando de lá. Bots completam os times.",
@@ -203,12 +232,12 @@ const JOGOS = [
     link: "https://enosgomes.github.io/rouba-bandeira/",
     repo: "rouba-bandeira",
     nivel: "Médio",
-    online: false,
+    online: true,
     lancado: "2026-12-24",
     descricao: "5 contra 5 em 3D: invada o campo rival, pegue a bandeira e volte sem ser pego.",
-    jogadores: "1 pessoa, com o time e os rivais do jogo",
-    controles: ["joystick", "virtual", "teclado"],
-    tv: ["joystick"],
+    jogadores: "1 a 4 pessoas no mesmo aparelho ou online, com bots",
+    controles: ["celular", "joystick", "virtual", "teclado"],
+    tv: ["celular", "joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Ação"],
     sobre: "O pique-bandeira da infância, na Rua 27 ou no ginásio Castelinho. No seu campo você está seguro; no deles, encostou, colou. Um colega pode correr até lá e salvar quem ficou parado.",
@@ -222,15 +251,15 @@ const JOGOS = [
     link: "https://enosgomes.github.io/guerra-de-tinta/",
     repo: "guerra-de-tinta",
     nivel: "Médio",
-    online: false,
+    online: true,
     lancado: "2026-12-25",
-    descricao: "4 contra 4 em 3D: pinte o chão, mergulhe na sua tinta e dê um banho nos rivais.",
-    jogadores: "1 a 4 pessoas na mesma tela, com bots",
+    descricao: "4 contra 4 em 3D: guerra de tinta, de água ou de neve, na rua e no sítio.",
+    jogadores: "1 a 4 pessoas na mesma tela, com bots, ou até 8 online",
     controles: ["joystick", "virtual", "teclado"],
     tv: ["joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Ação", "Em grupo"],
-    sobre: "Titonios contra Xabruscos na Rua 27 ou no Sítio do Netto. Vence a equipe que cobrir mais chão quando o tempo acabar. As moedas da partida compram personagens, roupas e armas na loja.",
+    sobre: "Três brincadeiras em uma. Na tinta, vence quem pintar mais chão. Na água, cada banho vale um ponto. Na neve, tem bola feita com a neve do chão e uma bolona que engole gente. As moedas da partida compram personagens, roupas e armas na loja.",
     como: ["Só o chão vale ponto, parede e telhado não contam", "Mergulhado na sua cor, você corre mais e enche a tinta", "A tela se divide para até 4 pessoas"],
     previa: "previas/guerra-de-tinta.gif",
     parada: "previas/guerra-de-tinta.png",
@@ -241,12 +270,12 @@ const JOGOS = [
     link: "https://enosgomes.github.io/taco-betis/",
     repo: "taco-betis",
     nivel: "Médio",
-    online: false,
+    online: true,
     lancado: "2026-12-25",
     descricao: "2 contra 2 em 3D: defenda a garrafa, rebata a bola e corra para bater os tacos em X.",
-    jogadores: "1 a 4 pessoas no mesmo aparelho, com bots",
-    controles: ["joystick", "virtual", "teclado"],
-    tv: ["joystick"],
+    jogadores: "1 a 4 pessoas no mesmo aparelho ou em salas online, com bots",
+    controles: ["celular", "joystick", "virtual", "teclado"],
+    tv: ["celular", "joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte", "Em grupo"],
     sobre: "O taco de rua, também chamado de bets ou bete-ombro, na Rua 27 ou no Sítio do Netto, de dia ou de noite. Uma dupla defende as garrafas com os tacos, a outra arremessa para derrubar. As moedas da partida compram tacos, bolas, garrafas e roupas na loja.",
@@ -265,6 +294,11 @@ const MOSTRAR_PROXIMO = true;
    O QR Code é montado sozinho a partir da chave. O nome aparece no site
    para a pessoa conferir antes de pagar. */
 const PIX = { chave: "60281084300", nome: "Enos Santos Gomes", cidade: "BRASIL" };
+
+/* Acesso antecipado: quanto custa, em reais. 0 = a pessoa escolhe o valor.
+   Os jogos que entram são os que têm "antecipado" na lista lá em cima.
+   Para liberar quem pagou, abra liberar.html (passo a passo no LEIA-ME.md). */
+const ACESSO = { valor: 0 };
 
 /* Contadores de pessoas online, jogadas e ranking. Cole aqui o endereço do
    seu Realtime Database do Firebase (o passo a passo está no LEIA-ME.md).

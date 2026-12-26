@@ -74,6 +74,7 @@
         <p>Jogar é de graça. Se quiser ajudar, qualquer valor conta para o próximo jogo sair.</p>
         <div class="chave"><span>Chave Pix<b id="chavePix"></b>Em nome de <strong class="nomePix"></strong></span><button type="button" id="copiarPix">Copiar chave</button></div>
         <button type="button" class="colar" id="copiarCola">Copiar o Pix copia e cola</button>
+        <button type="button" class="apoioCedo" id="apoioCedo" hidden>Quem ajuda joga antes: ver acesso antecipado</button>
       </div>
       <figure><div id="qrPix" role="img" aria-label="QR Code para fazer um Pix"></div><figcaption>Aponte a câmera do app do banco. Antes de pagar, confira se o nome é <strong class="nomePix"></strong></figcaption></figure>
     </div>
@@ -92,6 +93,18 @@
   <h2 id="ligTit"></h2><p>O jogo estava dormindo. Costuma levar até 1 minuto, e a gente abre sozinho quando ficar pronto.</p>
   <div class="progresso"><i></i></div><p class="dicaLig" id="ligDica"></p>
   <div class="ligBts"><button type="button" id="ligNao">Escolher outro</button><a id="ligJa" href="#jogos">Abrir mesmo assim</a></div>
+</dialog>
+<dialog class="acesso" id="acesso" aria-labelledby="acTit">
+  <button type="button" class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2 id="acTit">Jogue antes de todo mundo</h2>
+  <p>Quem ajuda com um Pix abre agora: <b id="acJogos"></b>.</p>
+  <div class="acPix"><div id="acQr" role="img" aria-label="QR Code do Pix com o seu código"></div>
+    <ol><li><b id="acValor"></b> para <span class="nomePix"></span>, pelo QR Code ou pelo copia e cola.</li>
+      <li>Seu código já vai junto. Se o banco tiver campo de mensagem, escreva ele lá também: <b class="acCodigo" id="acCodigo"></b></li>
+      <li>O Pix é conferido por uma pessoa, então pode demorar. Quando for liberado, o jogo abre aqui sozinho.</li></ol></div>
+  <div class="acBts"><button type="button" class="jogar" id="acCola">Copiar o Pix copia e cola</button><button type="button" id="acPaguei">Já fiz o Pix</button></div>
+  <p class="acAviso" id="acAviso" role="status"></p>
+  <form id="acForm"><label for="acOutro">Já tem um código liberado em outro aparelho?</label><div><input id="acOutro" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button type="submit">Usar</button></div></form>
 </dialog>
 <div class="aviso" id="aviso" role="status"></div>
 <script src="js/jogos.js"></script>

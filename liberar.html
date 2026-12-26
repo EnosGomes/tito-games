@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="escuro">
+<head>
+<meta charset="utf-8">
+<title>Liberar acesso antecipado</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/painel.css">
+<style>
+.liberar{max-width:680px;margin:auto}.liberar form,.liberar details{margin:22px 0;padding:18px;border-radius:16px;background:var(--chip)}
+.liberar label{display:block;font-weight:700;margin-bottom:8px}.liberar .linha{display:flex;flex-wrap:wrap;gap:10px}
+.liberar input{flex:1 1 200px;min-width:0;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid #8b3dff;background:transparent;color:inherit;font:700 18px/1 Onest,sans-serif}
+.liberar button{min-height:50px;padding:0 20px;border-radius:12px;font-weight:800;background:var(--ficha);color:var(--fichatinta)}
+.liberar #cod{text-transform:uppercase}.liberar #diz{min-height:1.6em;font-weight:700}
+.liberar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.liberar li{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:var(--chip)}
+.liberar li b{font-size:19px;letter-spacing:.04em}.liberar li span{flex:1;color:var(--suave)}.liberar li button{min-height:44px;background:transparent;color:inherit;text-decoration:underline}
+.liberar summary{font-weight:700;cursor:pointer;min-height:44px;align-content:center}.liberar textarea{width:100%;height:220px;margin:12px 0;border-radius:12px;padding:12px;font:14px/1.4 monospace;background:var(--parede);color:var(--tinta);border:2px solid #8b3dff}
+</style>
+<script>try{document.documentElement.dataset.modo=localStorage.getItem('tito-modo')||'escuro'}catch(e){}</script>
+</head>
+<body>
+<main class="painel-geral liberar">
+  <h1>Liberar acesso antecipado</h1>
+  <p>O Pix chegou? Copie o código que veio na mensagem ou no identificador dele e libere aqui.</p>
+  <form id="fSenha"><label for="senha">Sua senha de dono</label><div class="linha"><input id="senha" type="password" autocomplete="current-password" required><button type="submit">Entrar</button></div></form>
+  <p id="diz" role="status"></p>
+  <div id="dentro" hidden>
+    <form id="fCod"><label for="cod">Código da pessoa</label><div class="linha"><input id="cod" type="text" maxlength="9" autocomplete="off" spellcheck="false" placeholder="ABCD-2345"><button type="submit">Liberar</button></div></form>
+    <h2 id="quantos"></h2><ul id="lista"></ul>
+  </div>
+  <details><summary>Primeira vez: criar a senha</summary>
+    <p>Clique no botão, guarde a senha e cole as regras prontas no Firebase, em Realtime Database, aba Regras. Depois clique em Publicar. A senha fica só com você e no Firebase, nunca no GitHub.</p>
+    <button type="button" id="criar">Criar senha e regras</button>
+    <div id="novo" hidden><p>Senha: <b id="nova" style="user-select:all"></b></p><textarea id="regras" readonly aria-label="Regras para colar no Firebase"></textarea><button type="button" id="copiar">Copiar as regras</button></div>
+  </details>
+</main>
+<script src="js/jogos.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), base = CONTADOR.replace(/\/$/, ""), ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let senha = "";
+  const url = c => `${base}/liberados/${encodeURIComponent(senha)}${c ? "/" + c : ""}.json`, diz = t => $("diz").textContent = t;
+  const pede = async (c, op) => { const r = await fetch(url(c), { cache: "no-store", ...op }); if (!r.ok) throw r.status; return r.json() };
+  const falhou = e => diz(e === 401 || e === 403 ? "Senha errada, ou as regras novas ainda não foram publicadas no Firebase." : "Não deu para falar com o Firebase. Tente de novo.");
+  const bonito = c => c.slice(0, 4) + "-" + c.slice(4);
+  async function listar() {
+    const l = Object.entries(await pede("") || {}).sort((a, b) => b[1] - a[1]);
+    $("quantos").textContent = l.length ? `${l.length} ${l.length === 1 ? "pessoa liberada" : "pessoas liberadas"}` : "Ninguém liberado ainda";
+    $("lista").replaceChildren(...l.map(([c, q]) => {
+      const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
+      b.textContent = bonito(c); s.textContent = new Date(q).toLocaleDateString("pt-BR"); x.type = "button"; x.textContent = "Cancelar"; x.setAttribute("aria-label", `Cancelar ${bonito(c)}`);
+      x.onclick = async () => { if (!confirm(`Cancelar o acesso de ${bonito(c)}?`)) return; try { await pede(c, { method: "DELETE" }); diz(`${bonito(c)} cancelado.`); await listar() } catch (e) { falhou(e) } };
+      li.append(b, s, x); return li;
+    }));
+  }
+  $("fSenha").onsubmit = async e => {
+    e.preventDefault(); senha = $("senha").value.trim();
+    if (!/^[A-Za-z0-9]{16,}$/.test(senha)) return diz("A senha tem 16 letras e números ou mais.");
+    diz("Conferindo...");
+    try { await listar(); $("dentro").hidden = false; $("fSenha").hidden = true; $("senha").value = ""; diz(""); $("cod").focus() } catch (x) { falhou(x) }
+  };
+  $("fCod").onsubmit = async e => {
+    e.preventDefault(); const c = $("cod").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!/^[A-HJKMNP-Z2-9]{8}$/.test(c)) return diz("O código tem 8 letras e números, sem I, L, O, 0 e 1. Confira.");
+    try { await pede(c, { method: "PUT", body: JSON.stringify({ ".sv": "timestamp" }) }); $("cod").value = ""; diz(`${bonito(c)} liberado. O jogo abre para a pessoa em até 30 segundos.`); await listar() } catch (x) { falhou(x) }
+  };
+  $("criar").onclick = async () => {
+    const nova = [...crypto.getRandomValues(new Uint8Array(20))].map(b => ABC[b % ABC.length]).join("");
+    try { $("regras").value = (await (await fetch("contador-regras.json", { cache: "no-store" })).text()).replaceAll("TROQUE", nova); $("nova").textContent = nova; $("novo").hidden = false }
+    catch (e) { diz("Não deu para ler as regras. Atualize a página.") }
+  };
+  $("copiar").onclick = async () => { try { await navigator.clipboard.writeText($("regras").value); $("copiar").textContent = "Copiado" } catch (e) { $("regras").select() } };
+}
+</script>
+</body>
+</html>
