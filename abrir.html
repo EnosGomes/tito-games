@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-modo="escuro">
+<head>
+<meta charset="utf-8">
+<title>Abrindo o jogo</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b0b36">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+<style>body{min-height:100dvh;display:grid;place-items:center;margin:0}main{transition:opacity .2s}main.espera{opacity:0}</style>
+<script>try{document.documentElement.dataset.modo=localStorage.getItem('tito-modo')||'escuro'}catch(e){}</script>
+</head>
+<body>
+<!-- aba nova dos jogos que dormem no Render: espera o servidor ligar e entra sozinha -->
+<main class="ligando espera" id="ligando" role="status">
+  <svg class="rosto" viewBox="0 0 48 48" aria-hidden="true"><g class="curva" fill="none" stroke="#8b3dff" stroke-width="3.4" stroke-linecap="round"><path d="M23 11c-3-6 3-11 7-7 2.5 3-2 6-4 3"/></g><g fill="#8b3dff"><circle cx="6.5" cy="28" r="5"/><circle cx="41.5" cy="28" r="5"/><circle cx="24" cy="27.5" r="18"/></g><g class="olhos"><circle cx="16.5" cy="25" r="5.5" fill="#fff"/><circle cx="31.5" cy="25" r="5.5" fill="#fff"/><circle cx="17.5" cy="25.5" r="3" fill="#150728"/><circle cx="30.5" cy="25.5" r="3" fill="#150728"/></g><path d="M15 33.5c3-2.6 6-1 9-1s6-1.6 9 1c2.5 2.2 1 6-2 6H17c-3 0-4.5-3.8-2-6z" fill="#ffd23f"/><circle cx="24" cy="41.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="36.5" r="3" fill="#e3122a"/></svg>
+  <h2 id="ligTit"></h2><p>O jogo estava dormindo. Costuma levar até 1 minuto, e a gente abre sozinho quando ficar pronto.</p>
+  <div class="progresso"><i></i></div><p class="dicaLig" id="ligDica"></p>
+  <div class="ligBts"><a href="./">Escolher outro</a><a id="ligJa" href="./">Abrir mesmo assim</a></div>
+</main>
+<script src="js/jogos.js"></script>
+<script src="js/abrir.js"></script>
+</body>
+</html>

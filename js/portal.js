@@ -67,7 +67,7 @@ const nivel = (n, extra = "") => nivelBarras[n] ? `<p class="nivel n${nivelBarra
 const modos = j => [...(j.offline === false ? [] : ["Offline"]), ...(j.online ? ["Online"] : [])];
 const rede = (j, extra = "") => modos(j).map(m => `<p class="nivel ${m === "Online" ? "on" : "off"} ${extra}"><svg viewBox="0 0 20 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6c5-5 11-5 16 0M5.5 9.5c3-3 6-3 9 0"/>${m === "Online" ? "" : '<path d="M4 15L16 1"/>'}</g><circle cx="10" cy="13.4" r="1.9"/></svg>${m}</p>`).join("");
 const trofeu = n => `<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M11 9H3c0 11 4 16 11 17M37 9h8c0 11-4 16-11 17" fill="none" stroke="var(--m2)" stroke-width="4.5"/><path d="M10 3h28v14c0 10-6 16-14 16S10 27 10 17z" fill="var(--m1)"/><path d="M15 3h5v27c-4-2-5-7-5-12z" fill="#fff" opacity=".45"/><path d="M21 33h6v7h-6z" fill="var(--m2)"/><rect x="13" y="40" width="22" height="9" rx="2.5" fill="var(--m2)"/><text x="24" y="24.5" text-anchor="middle" font-size="19" font-weight="900" fill="#2a1602">${n}</text></svg>`;
-const botao = (j, url) => trancado(j) ? `<button class="jogar antes" type="button" aria-haspopup="dialog" aria-label="Acesso antecipado a ${limpo(j.nome)}">Acesso antecipado</button>` : url ? `<a class="jogar" href="${limpo(url)}" aria-label="Jogar ${limpo(j.nome)}">Jogar</a>`
+const botao = (j, url) => trancado(j) ? `<button class="jogar antes" type="button" aria-haspopup="dialog" aria-label="Acesso antecipado a ${limpo(j.nome)}">Acesso antecipado</button>` : url ? `<a class="jogar" href="${limpo(url)}" target="_blank" rel="noopener" aria-label="Jogar ${limpo(j.nome)}, abre em outra aba">Jogar</a>`
   : `<button class="jogar breve" type="button" aria-label="${limpo(j.nome)}, em breve">Em breve</button>`;
 
 /* ---------- acesso antecipado ----------
@@ -290,14 +290,14 @@ document.addEventListener("click", async e => {
 
 /* curtiu: refaz o pódio sem tirar a máquina de onde a pessoa está olhando */
 let refazer = "";
-function reordenar(k) {
+function reordenar(k, quieta) {
   if (aberta || detalhes.open) { refazer = k; return }   /* espera fechar os detalhes */
   refazer = "";
   const c = cartas.find(c => chaveDe(JOGOS[c.dataset.i]) === k), y = c?.getBoundingClientRect().top;
   ranquear();
   if (c && !c.hidden) scrollBy({ top: c.getBoundingClientRect().top - y, behavior: "instant" });
   const l = c && lugares[c.dataset.i];
-  if (l && Contador.curtiu(k)) avisar(`${JOGOS[c.dataset.i].nome} ficou em ${l}º no seu pódio`);
+  if (l && !quieta && Contador.curtiu(k)) avisar(`${JOGOS[c.dataset.i].nome} ficou em ${l}º no seu pódio`);
 }
 detalhes.addEventListener("close", () => { if (refazer) reordenar(refazer) });
 
@@ -309,51 +309,23 @@ function continuar() {
   $("contLink").href = j.link; $("contLink").setAttribute("aria-label", `Continuar em ${j.nome}`);
 }
 continuar();
-addEventListener("pageshow", e => { if (e.persisted) { ranquear(); continuar(); if ($("ligando").open) $("ligando").close() } });
-
-/* ---------- ligar o jogo antes de abrir ----------
-   No plano gratuito do Render o jogo dorme sem visitas. Uma imagem do próprio
-   jogo só abre com o servidor ligado, então ela avisa a hora de entrar. */
-const respondeu = (j, ms) => /\/saude$/.test(j.acorda) ? fetch(j.acorda, { cache: "no-store", signal: AbortSignal.timeout(ms) }).then(r => r.ok, () => false) : new Promise(ok => {
-  const im = new Image(), t = setTimeout(() => fim(false), ms);
-  const fim = v => { clearTimeout(t); im.onload = im.onerror = null; if (!v) im.src = ""; ok(v) };
-  im.onload = () => fim(true); im.onerror = () => fim(false);
-  im.src = `${j.acorda}${j.acorda.includes("?") ? "&" : "?"}t=${Date.now()}`;
-});
-let vez = 0;
-async function ligar(j) {
-  const minha = ++vez, url = endereco(j.link), inicio = Date.now(), d = $("ligando");
-  let pronto = false;
-  const mostrarLigando = setTimeout(() => {
-    if (pronto || minha !== vez) return;
-    esconder(); if (detalhes.open) detalhes.close();
-    $("ligTit").textContent = `Ligando ${j.nome}`; $("ligJa").href = url;
-    const dica = (j.como || [])[Math.floor(Math.random() * (j.como || []).length)];
-    $("ligDica").textContent = dica ? `Dica: ${dica[0].toLowerCase()}${dica.slice(1)}.` : "";
-    d.querySelector(".progresso i").replaceWith(document.createElement("i"));
-    d.showModal();
-  }, 900);
-  while (minha === vez && Date.now() - inicio < 90000) {
-    if (await respondeu(j, 20000)) { pronto = true; break }
-    await new Promise(r => setTimeout(r, 2500));
-  }
-  clearTimeout(mostrarLigando);
-  if (minha === vez) location.href = url;   /* passou de 1 minuto e meio: abre do mesmo jeito */
-}
-$("ligNao").onclick = () => $("ligando").close();
-$("ligando").addEventListener("close", () => { vez++ });
+addEventListener("pageshow", e => { if (e.persisted) { ranquear(); continuar(); } });
 
 /* ---------- contadores ---------- */
+let jogou = "";
 const contar = e => {
   const a = e.target.closest("a.jogar"); if (!a || e.button > 1) return;
   const i = a.closest(".maq")?.dataset.i ?? JOGOS.findIndex(j => endereco(j.link) === a.getAttribute("href"));
   const j = JOGOS[i]; if (!j) return;
   Contador.jogou(chaveDe(j)); guardar("tito-ultimo", chaveDe(j));
-  /* botão do meio, Ctrl e afins continuam abrindo em outra aba */
-  if (j.acorda && e.type === "click" && e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); ligar(j) }
+  jogou = chaveDe(j);
+  /* jogo que dorme no Render: a aba nova passa por abrir.html, que espera ele ligar */
+  if (j.acorda && e.type === "click" && e.button === 0) { e.preventDefault(); window.open(`abrir.html?jogo=${encodeURIComponent(chaveDe(j))}`, "_blank", "noopener") }
 };
 document.addEventListener("click", contar);
 document.addEventListener("auxclick", contar);
+/* o jogo abre em outra aba e o portal continua aqui: na volta, atualiza o pódio e o "Continuar" */
+document.addEventListener("visibilitychange", () => { if (document.hidden || !jogou) return; const k = jogou; jogou = ""; continuar(); reordenar(k, true) });
 Contador.ouvir(d => {
   if (d.jogadas) jogadas = d.jogadas;
   if (d.curtidas) { curtidas = d.curtidas; pintarCurtidas() }

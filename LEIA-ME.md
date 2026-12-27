@@ -65,7 +65,8 @@ O pódio é de cada pessoa, e não de todo mundo junto. Primeiro vêm os jogos q
 ## Outras coisas do portal
 
 - **Novo:** a linha `lancado: "2026-12-24"` mostra a etiqueta por 14 dias e depois ela some sozinha.
-- **Jogo que dorme no Render:** a linha `acorda` tem o endereço de uma imagem do próprio jogo. O portal espera ela abrir, mostra "Ligando" e só então entra no jogo.
+- **Jogo que dorme no Render:** a linha `acorda` tem o endereço de uma imagem do próprio jogo. A aba nova passa por `abrir.html`, que espera ela abrir, mostra "Ligando" e só então entra no jogo.
+- **Aba nova:** todo jogo abre em outra aba do navegador, e o portal continua aberto.
 - **Capa do link:** é o `capa.jpg` (1200 × 630). O WhatsApp guarda a capa antiga por um tempo; mandar o link com `?2` no fim costuma forçar a nova.
 - **Aplicativo:** o nome e o ícone ficam em `app.webmanifest` e na pasta `icones/`. O `sw.js` sempre busca a versão nova do site.
 

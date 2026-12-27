@@ -53,7 +53,7 @@
         Sortear um jogo
       </button>
     </div>
-    <div class="faixa" id="continuar" hidden><img id="contImg" alt="" width="96" height="72"><p>Você jogou por último<b id="contNome"></b></p><a class="jogar" id="contLink" href="#jogos">Continuar</a></div>
+    <div class="faixa" id="continuar" hidden><img id="contImg" alt="" width="96" height="72"><p>Você jogou por último<b id="contNome"></b></p><a class="jogar" id="contLink" href="#jogos" target="_blank" rel="noopener">Continuar</a></div>
     <div class="faixa" id="instalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><p><b>Leve o Tito Games para o celular</b><span id="instTxt">Vira um ícone na tela inicial.</span></p><button type="button" id="instBt">Instalar</button><button type="button" class="fechaFaixa" id="instNao" aria-label="Não mostrar mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div class="barra">
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar jogos"></div>
@@ -88,12 +88,6 @@
 </footer>
 <aside class="espiar" id="espiar" aria-hidden="true" hidden></aside>
 <dialog class="detalhes" id="detalhes" aria-labelledby="detNome"></dialog>
-<dialog class="ligando" id="ligando" aria-labelledby="ligTit">
-  <svg class="rosto" viewBox="0 0 48 48" aria-hidden="true"><g class="curva" fill="none" stroke="#8b3dff" stroke-width="3.4" stroke-linecap="round"><path d="M23 11c-3-6 3-11 7-7 2.5 3-2 6-4 3"/></g><g fill="#8b3dff"><circle cx="6.5" cy="28" r="5"/><circle cx="41.5" cy="28" r="5"/><circle cx="24" cy="27.5" r="18"/></g><g class="olhos"><circle cx="16.5" cy="25" r="5.5" fill="#fff"/><circle cx="31.5" cy="25" r="5.5" fill="#fff"/><circle cx="17.5" cy="25.5" r="3" fill="#150728"/><circle cx="30.5" cy="25.5" r="3" fill="#150728"/></g><path d="M15 33.5c3-2.6 6-1 9-1s6-1.6 9 1c2.5 2.2 1 6-2 6H17c-3 0-4.5-3.8-2-6z" fill="#ffd23f"/><circle cx="24" cy="41.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="36.5" r="3" fill="#e3122a"/></svg>
-  <h2 id="ligTit"></h2><p>O jogo estava dormindo. Costuma levar até 1 minuto, e a gente abre sozinho quando ficar pronto.</p>
-  <div class="progresso"><i></i></div><p class="dicaLig" id="ligDica"></p>
-  <div class="ligBts"><button type="button" id="ligNao">Escolher outro</button><a id="ligJa" href="#jogos">Abrir mesmo assim</a></div>
-</dialog>
 <dialog class="acesso" id="acesso" aria-labelledby="acTit">
   <button type="button" class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h2 id="acTit">Jogue antes de todo mundo</h2>
