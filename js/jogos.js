@@ -301,6 +301,25 @@ const JOGOS = [
     previa: "previas/ping-pong.gif",
     parada: "previas/ping-pong.png",
     cor: "#1557c0", tinta: "#ffffff", letra: "cartaz"
+  },
+  {
+    nome: "Corrida de Rolimã",
+    link: "https://enosgomes.github.io/corrida-rolima/",
+    repo: "corrida-rolima",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-27",
+    descricao: "Empurre, pule no carrinho e desça a ladeira em 3D, com rampa, derrapagem e cachorro atrás.",
+    jogadores: "1 pessoa",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Corrida"],
+    sobre: "O carrinho de rolimã da infância, numa rua dos anos 90. São duas ladeiras: a do bairro, fácil, e a Praça Gonçalves Dias, média, inspirada em São Luís do Maranhão, que chega a 60 km/h. Quem cai se suja, ganha curativo e continua.",
+    como: ["Deitado corre mais, sentado vira melhor", "Freie virando para derrapar e solte para ganhar embalo", "Entre inteiro na rampa e bata o recorde de salto", "Pegue os caixotes: tem refri, mola, tampa de panela e osso para os cachorros"],
+    previa: "previas/corrida-de-rolima.gif",
+    parada: "previas/corrida-de-rolima.png",
+    cor: "#1f5b45", tinta: "#ffcf3a", letra: "cartaz"
   }
 ];
 
