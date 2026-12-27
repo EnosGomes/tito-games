@@ -30,6 +30,7 @@
               "remoto"   controle remoto da TV
               "celular"  o celular vira controle
               "joystick" controle de videogame
+              "wii"      controle do Wii com MotionPlus, no Chrome ou Edge do PC
               "virtual"  botões e alavanca desenhados na tela do celular ou tablet
               "teclado"
               "toque"    basta tocar na tela
@@ -272,12 +273,12 @@ const JOGOS = [
     lancado: "2026-12-25",
     descricao: "2 contra 2 em 3D: defenda a garrafa, rebata a bola e corra para bater os tacos em X.",
     jogadores: "1 a 4 pessoas no mesmo aparelho ou em salas online, com bots",
-    controles: ["celular", "joystick", "virtual", "teclado"],
+    controles: ["celular", "joystick", "wii", "virtual", "teclado"],
     tv: ["celular", "joystick"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
     tipos: ["Esporte", "Em grupo"],
     sobre: "O taco de rua, também chamado de bets ou bete-ombro, na Rua 27 ou no Sítio do Netto, de dia ou de noite. Uma dupla defende as garrafas com os tacos, a outra arremessa para derrubar. As moedas da partida compram tacos, bolas, garrafas e roupas na loja.",
-    como: ["Cada batida dos tacos em X vale 10 pontos, com 50 você ganha", "Garrafa no chão vale 50 e acaba o jogo", "Sem ninguém no círculo, a garrafa fica aberta"],
+    como: ["Cada batida dos tacos em X vale 10 pontos, com 50 você ganha", "Garrafa no chão vale 50 e acaba o jogo", "Sem ninguém no círculo, a garrafa fica aberta", "Com o controle do Wii, balance de verdade para rebater"],
     previa: "previas/taco-betis.gif",
     parada: "previas/taco-betis.png",
     cor: "#b05c28", tinta: "#fff8ea", letra: "cartaz"

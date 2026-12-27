@@ -45,6 +45,7 @@ const jeitos = {
   remoto: ["Controle remoto da TV", '<rect x="7" y="1" width="10" height="22" rx="4"/><circle cx="12" cy="7.5" r="2.4"/><path d="M10.5 14h3M10.5 18h3"/>'],
   celular: ["Celular vira controle", '<rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M9 12h6M12 9v6"/>'],
   joystick: ["Controle de videogame", '<path d="M7 6h10a5 5 0 0 1 5 4.5l.6 5a3 3 0 0 1-5.4 2L15.5 15h-7l-1.7 2.5a3 3 0 0 1-5.4-2l.6-5A5 5 0 0 1 7 6z"/><path d="M8 9v3.5M6.2 10.7h3.6M16 9.5v.1M17.8 11.7v.1"/>'],
+  wii: ["Controle do Wii, no computador", '<rect x="7.5" y="1" width="9" height="22" rx="2.5"/><path d="M12 4v4M10 6h4M12 18.5v.1M12 20.6v.1"/><circle cx="12" cy="12" r="1.3"/>'],
   virtual: ["Controles na tela do celular ou tablet", '<rect x="1.5" y="5" width="21" height="14" rx="3"/><circle cx="7.5" cy="12" r="2.6"/><circle cx="17.5" cy="10" r=".8"/><circle cx="15.5" cy="14" r=".8"/>'],
   teclado: ["Teclado", '<rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5.5 9.5v.1M9.5 9.5v.1M13.5 9.5v.1M17.5 9.5v.1M7.5 14.5h9"/>'],
   toque: ["Toque na tela", '<path d="M9 12V5a2 2 0 0 1 4 0v6l5 1.3a2.5 2.5 0 0 1 1.9 2.9L19 22h-8l-5-6.5a1.8 1.8 0 0 1 2.7-2.3z"/>']
