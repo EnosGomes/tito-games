@@ -320,6 +320,25 @@ const JOGOS = [
     previa: "previas/corrida-de-rolima.gif",
     parada: "previas/corrida-de-rolima.png",
     cor: "#1f5b45", tinta: "#ffcf3a", letra: "cartaz"
+  },
+  {
+    nome: "Pilha Fraca",
+    link: "https://enosgomes.github.io/pilha-fraca/",
+    repo: "pilha-fraca",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-27",
+    descricao: "Terror com humor em 3D: chacoalhe a lanterna para ter luz, mas o barulho acorda os fantasmas.",
+    jogadores: "1 pessoa",
+    controles: ["wii", "joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Terror", "Ação"],
+    sobre: "A luz da casa da Vó Nair caiu e três fantasmas esconderam os fusíveis. Mude a cor da lanterna para achar cada um, prenda na luz e puxe. Depois, encare o Apagão na casa de força. São três níveis de coragem e um final secreto.",
+    como: ["Espere o trovão para chacoalhar: ele abafa o barulho", "O móvel que treme esconde alguém", "Ache os cinco recados nas paredes para ver o final verdadeiro", "Com o controle do Wii, chacoalhe de verdade e sinta o fantasma na vibração"],
+    previa: "previas/pilha-fraca.gif",
+    parada: "previas/pilha-fraca.png",
+    cor: "#17302d", tinta: "#ffd84a", letra: "cartaz"
   }
 ];
 
