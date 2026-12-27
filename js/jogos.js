@@ -339,6 +339,25 @@ const JOGOS = [
     previa: "previas/pilha-fraca.gif",
     parada: "previas/pilha-fraca.png",
     cor: "#17302d", tinta: "#ffd84a", letra: "cartaz"
+  },
+  {
+    nome: "Convés Zero",
+    link: "https://enosgomes.github.io/conves-zero/",
+    repo: "conves-zero",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-27",
+    descricao: "Tiro em primeira pessoa num ferryboat de carnaval: armas de energia, 4 contra 4 e bots.",
+    jogadores: "1 a 4 pessoas na mesma tela, com bots",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação", "Em grupo"],
+    sobre: "Uma guerra de energia num navio em alto-mar, com trio elétrico, salão, casa de máquinas e botes pendurados. Jogue em equipes ou cada um por si. A rampa sobe e desce, os barris escorregam com as ondas e, quando você é eliminado, o replay mostra a jogada.",
+    como: ["Corra e agache para escorregar", "Três eliminações seguidas chamam a gaivota espiã, cinco a torreta e sete a chuva de rojão", "O corredor da direita é molhado: cuidado para não cair no mar", "A tela se divide para até 4 pessoas"],
+    previa: "previas/conves-zero.gif",
+    parada: "previas/conves-zero.png",
+    cor: "#1d7f86", tinta: "#fff1da", letra: "cartaz"
   }
 ];
 
