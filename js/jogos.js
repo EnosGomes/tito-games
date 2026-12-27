@@ -282,6 +282,25 @@ const JOGOS = [
     previa: "previas/taco-betis.gif",
     parada: "previas/taco-betis.png",
     cor: "#b05c28", tinta: "#fff8ea", letra: "cartaz"
+  },
+  {
+    nome: "Ping Pong",
+    link: "https://enosgomes.github.io/ping-pong/",
+    repo: "ping-pong",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-26",
+    descricao: "Tênis de mesa em 3D: efeito, cortada, curtinha e bola de fogo contra os bots.",
+    jogadores: "1 pessoa contra bots, sozinha ou em dupla",
+    controles: ["joystick", "wii", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte"],
+    sobre: "O tênis de mesa da turma, no ginásio, na praia ou no quintal da vó. Tem partida em 1 contra 1 ou duplas, torneio e treino. As moedas do jogo compram mesas, bolas e raquetes na loja, até frigideira e chinelo da vó.",
+    como: ["Bata quando o anel em volta da bola ficar verde", "A direção que você segura é para onde a bola vai", "Encha a barra e solte a bola de fogo", "Com o controle do Wii, balance de verdade para bater"],
+    previa: "previas/ping-pong.gif",
+    parada: "previas/ping-pong.png",
+    cor: "#1557c0", tinta: "#ffffff", letra: "cartaz"
   }
 ];
 
