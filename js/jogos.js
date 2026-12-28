@@ -376,6 +376,25 @@ const JOGOS = [
     previa: "previas/cacapa.gif",
     parada: "previas/cacapa.png",
     cor: "#14724a", tinta: "#f7f1e3", letra: "cartaz"
+  },
+  {
+    nome: "Peteca",
+    link: "https://enosgomes.github.io/peteca-codigo/",
+    repo: "peteca-codigo",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-28",
+    descricao: "A bolinha de gude de São Luís em 3D: tire as petecas do triângulo e fique com elas.",
+    jogadores: "1 a 4 pessoas, uma de cada vez, com bots",
+    controles: ["joystick", "teclado", "toque"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte", "Em grupo"],
+    sobre: "Rua de terra batida, casarões de azulejo e o bolso cheio de petecas. No Triângulo, tire as petecas com o seu capitão. Na Borroca, vá e volte pelos três buracos e ganhe o poder de eliminar os outros. No Cai, é todos contra todos, com um círculo vermelho que vai fechando. O que você ganha ou perde muda a sua coleção.",
+    como: ["No celular, puxe para trás e solte; no computador, segure o clique para dar força", "Capitão preso no triângulo perde a vez: bata com força", "Na Borroca, chegue devagar para a peteca cair no buraco", "Zoe um bot na hora da mira: com raiva, ele erra mais"],
+    previa: "previas/peteca.gif",
+    parada: "previas/peteca.png",
+    cor: "#b8321a", tinta: "#ffd84a", letra: "cartaz"
   }
 ];
 
