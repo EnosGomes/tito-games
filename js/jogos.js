@@ -395,6 +395,25 @@ const JOGOS = [
     previa: "previas/peteca.gif",
     parada: "previas/peteca.png",
     cor: "#b8321a", tinta: "#ffd84a", letra: "cartaz"
+  },
+  {
+    nome: "Pipa",
+    link: "https://enosgomes.github.io/pipa/",
+    repo: "pipa",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-28",
+    descricao: "Empine pipa em São Luís em 3D: dê linha, recolha e dê aquele puxão no vento da praia.",
+    jogadores: "1 pessoa, com até 5 amigos bots no céu",
+    controles: ["joystick", "virtual", "teclado"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Esporte"],
+    sobre: "Fim de tarde no Viva da Cidade Operária ou vento forte na praia: escolha a criança, a pipa, a hora do dia e solte a linha. Por enquanto é voo livre, sem derrota e sem pressa, com uma aula curta para quem nunca empinou. A batalha no céu vem em uma próxima atualização.",
+    como: ["Dar linha leva a pipa para longe; recolher faz ela subir", "O puxão arranca para o lado que você aponta", "Folhas voando avisam que vem rajada", "Na praia o vento é mais forte"],
+    previa: "previas/pipa.gif",
+    parada: "previas/pipa.png",
+    cor: "#c4124a", tinta: "#ffe27a", letra: "cartaz"
   }
 ];
 
