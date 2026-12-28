@@ -169,18 +169,6 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 .abre .placar{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;font-weight:700;color:var(--tinta);font-size:17px;font-variant-numeric:tabular-nums}
 .vivo:not(:empty)::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#2fdc74;box-shadow:0 0 0 4px #2fdc7440}
 
-/* ---------- Pix ---------- */
-.apoio{background:#6419e0;color:#fff;padding:clamp(44px,6vw,80px) clamp(16px,3vw,40px)}.apoio :focus-visible{outline-color:#ffd23f}
-.dentro{max-width:1060px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(28px,6vw,80px);align-items:center}
-.apoio h2{font-size:clamp(26px,3.4vw,42px);margin:14px 0}.apoio p{margin:0;font-size:18px;max-width:46ch}
-.apoio .marcaPix{display:flex;align-items:center;gap:12px;font:800 26px/1 Unbounded,sans-serif;color:#6ff0dc}.marcaPix svg{width:52px;height:52px;fill:currentColor}
-.chave{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:26px 0 12px;padding:14px 14px 14px 20px;border-radius:16px;background:#fff;color:#1a0540}
-.chave span{font-size:15px}.chave b{display:block;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
-.chave button{min-height:50px;padding:0 22px;border-radius:12px;background:var(--ficha);color:var(--fichatinta);font-weight:800}
-.colar{min-height:44px;padding:0;background:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.apoio figure{margin:0;text-align:center}.apoio figcaption{margin-top:12px;font-size:15px;line-height:1.35}
-#qrPix{background:#fff;border-radius:18px;padding:10px}#qrPix svg{display:block;width:100%;height:auto}
-
 /* ---------- rodapé e aviso ---------- */
 .rodape{max-width:1320px;margin:auto;padding:36px clamp(16px,3vw,40px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;color:var(--suave)}
 .rodape p{margin:0}.rodape b{display:block;font-family:Unbounded,sans-serif;color:var(--tinta)}
@@ -190,7 +178,6 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 
 /* ---------- acesso antecipado ---------- */
 .novo.cedo{background:#ffd23f;color:#2a1a02}
-.apoioCedo{display:block;min-height:48px;margin-top:14px;padding:0 20px;border-radius:12px;background:#fff;color:#4a10b8;font-weight:800;font-size:16px}
 .acesso{position:relative;width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:24px 26px;border:3px solid #8b3dff;border-radius:22px;background:var(--parede);color:var(--tinta)}.acesso[open]{position:fixed}.acesso::backdrop{background:#0b0318d9}
 .acesso .fechar{position:absolute;right:14px;top:14px;background:var(--chip)}.acesso h2{font-size:25px;margin:0 52px 8px 0}.acesso p{margin:0}
 .acPix{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;margin:18px 0}#acQr{background:#fff;border-radius:14px;padding:4px}#acQr svg{display:block;width:100%;height:auto}
@@ -200,7 +187,6 @@ h1{font-size:clamp(30px,3.3vw,44px)}
 #acForm{border-top:2px solid var(--chip);padding-top:14px}#acForm label{display:block;margin-bottom:8px;font-size:15px;color:var(--suave)}#acForm div{display:flex;gap:10px}#acForm input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid #8b3dff;background:transparent;color:inherit;font:700 18px/1 Onest,sans-serif;text-transform:uppercase}#acForm button{min-height:48px;padding:0 20px;border-radius:12px;font-weight:800}
 @media(max-width:560px){.acesso{padding:18px 16px}.acPix{grid-template-columns:1fr}#acQr{width:min(210px,70vw);margin:auto}}
 
-@media(max-width:760px){.dentro{grid-template-columns:1fr}.apoio figure{width:min(270px,100%);margin:auto}}
 @media(max-width:600px){
   .topo nav{display:none}.marca{font-size:20px}.marca span,.modo{white-space:nowrap}.modo{padding:0 12px}.abre>div{flex-basis:100%}.ficha{width:100%;justify-content:center}
   .maquinas{gap:52px}.letreiro.cartaz{font-size:40px}.letreiro.mao{font-size:44px}

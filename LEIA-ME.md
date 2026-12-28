@@ -78,13 +78,9 @@ Jogo novo: ponha `repo` em `js/jogos.js` e, no menu do jogo, `<versao-tito jogo=
 
 O Vigilanche está no itch.io: troque `versao` e `atualizado` à mão em `js/jogos.js`.
 
-## Pix
-
-A chave fica em `const PIX`, no fim do `js/jogos.js`. O QR Code muda sozinho junto com ela. Chave vazia esconde a área.
-
 ## Acesso antecipado por Pix
 
-Um jogo pode abrir primeiro só para quem ajudou com um Pix. Enquanto nenhum jogo estiver marcado, nada disso aparece no site.
+Um jogo pode abrir primeiro só para quem ajudou com um Pix. Hoje está desligado, porque a chave Pix foi retirada do site. Para usar, preencha `chave` e `nome` em `const PIX`, no `js/jogos.js`.
 
 Uma vez só:
 
@@ -117,4 +113,4 @@ Abra `painel.html` no endereço do portal. Ele mostra pessoas, salas, quanto ain
 - Cores: estão no começo do `css/estilo.css`, um bloco para o modo escuro e outro para o claro.
 - Links do rodapé (GitHub, itch.io, Instagram): no fim do `js/jogos.js`.
 
-As fontes em `fonts/` (Unbounded, Onest, Lilita One e Patrick Hand) têm licença aberta SIL OFL. O QR Code usa a biblioteca qrcode-generator, de Kazuhiko Arase, licença MIT. O símbolo do Pix vem do Font Awesome Free, licença CC BY 4.0.
+As fontes em `fonts/` (Unbounded, Onest, Lilita One e Patrick Hand) têm licença aberta SIL OFL. O QR Code usa a biblioteca qrcode-generator, de Kazuhiko Arase, licença MIT.

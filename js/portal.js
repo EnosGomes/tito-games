@@ -334,7 +334,7 @@ Contador.ouvir(d => {
   $("placar").hidden = !$("online").textContent && !$("testaram").textContent;
 });
 
-/* ---------- Pix ---------- */
+/* ---------- Pix do acesso antecipado (desligado enquanto PIX.chave estiver vazia) ---------- */
 const semAcento = t => simples(t).toUpperCase();
 function copiaECola({ chave, nome, cidade, valor, codigo }) {
   const c = (id, v) => id + String(v.length).padStart(2, "0") + v;
@@ -348,16 +348,6 @@ async function copiar(t, dito) {
   try { await navigator.clipboard.writeText(t); avisar(dito) }
   catch (e) { avisar("Não deu para copiar. Selecione a chave e copie na mão.") }
 }
-if (PIX.chave) {
-  const cola = copiaECola(PIX), q = qrcode(0, "M"); q.addData(cola); q.make();
-  $("chavePix").textContent = PIX.chave;
-  document.querySelectorAll(".nomePix").forEach(e => e.textContent = PIX.nome);
-  $("qrPix").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
-  $("copiarPix").onclick = () => copiar(PIX.chave, "Chave Pix copiada. Obrigado!");
-  $("copiarCola").onclick = () => copiar(cola, "Pix copia e cola copiado. Obrigado!");
-  $("apoio").hidden = false;
-}
-
 /* ---------- pedir e usar o acesso antecipado ----------
    O aparelho sorteia um código, que vai dentro do Pix. Quem recebe libera o código
    em liberar.html, e esta página percebe sozinha. */
@@ -368,6 +358,7 @@ if (cedo.length) {
   let meu = ler("tito-codigo"), olhar;
   if (!eCodigo(meu)) { meu = [...crypto.getRandomValues(new Uint8Array(8))].map(b => ALFABETO[b % ALFABETO.length]).join(""); guardar("tito-codigo", meu) }
   const cola = copiaECola({ ...PIX, valor: ACESSO.valor, codigo: meu }), q = qrcode(0, "M"); q.addData(cola); q.make();
+  document.querySelectorAll("#acesso .nomePix").forEach(e => e.textContent = PIX.nome);
   $("acQr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
   $("acCodigo").textContent = comEspaco(meu);
   $("acValor").textContent = reais ? `Faça um Pix de ${reais}` : "Faça um Pix de qualquer valor";
@@ -388,7 +379,6 @@ if (cedo.length) {
   $("acPaguei").onclick = () => { guardar("tito-pedi", "sim"); vigiar(); conferir(meu, true) };
   $("acForm").onsubmit = e => { e.preventDefault(); conferir($("acOutro").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), true) };
   d.addEventListener("click", e => { if (e.target === d || e.target.closest(".fechar")) d.close() });
-  $("apoioCedo").hidden = liberado; $("apoioCedo").onclick = abrirAcesso;
   if (!liberado && ler("tito-pedi") === "sim") { conferir(meu); vigiar() }
   /* um acesso cancelado para de valer; sem internet, continua valendo */
   if (liberado) Contador.acesso(ler("tito-acesso")).then(ok => { if (!ok) { guardar("tito-acesso", ""); location.reload() } }).catch(() => {});

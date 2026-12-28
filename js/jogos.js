@@ -365,10 +365,8 @@ const JOGOS = [
    Ela some sozinha quando ficaria isolada em uma fileira. */
 const MOSTRAR_PROXIMO = true;
 
-/* Pix da área "Curtiu os jogos?". Chave vazia esconde a área toda.
-   O QR Code é montado sozinho a partir da chave. O nome aparece no site
-   para a pessoa conferir antes de pagar. */
-const PIX = { chave: "60281084300", nome: "Enos Santos Gomes", cidade: "BRASIL" };
+/* Pix, usado só no acesso antecipado. Vazio = desligado, nada de Pix aparece no site. */
+const PIX = { chave: "", nome: "", cidade: "BRASIL" };
 
 /* Acesso antecipado: quanto custa, em reais. 0 = a pessoa escolhe o valor.
    Os jogos que entram são os que têm "antecipado" na lista lá em cima.
