@@ -471,6 +471,44 @@ const JOGOS = [
     previa: "previas/navegantes.gif",
     parada: "previas/navegantes.png",
     cor: "#12395c", tinta: "#f7e3b0", letra: "cartaz"
+  },
+  {
+    nome: "Quem de Nós?",
+    link: "https://enosgomes.github.io/quem-de-nos/",
+    repo: "quem-de-nos",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-28",
+    descricao: "Sai uma pergunta sobre alguém do grupo e todo mundo vota em segredo pelo celular.",
+    jogadores: "4 a 12 pessoas, cada uma com seu celular",
+    controles: ["celular"],
+    tv: ["celular"],
+    roda: ["PC", "TV", "Navegador"],
+    tipos: ["Em grupo"],
+    sobre: "Abra o jogo na TV ou no computador, e cada pessoa entra apontando a câmera do celular para o QR code. A tela sorteia alguém e uma pergunta sobre essa pessoa. Ela mostra só quem foi mais votado, nunca quem votou em quem. No final sai o ranking.",
+    como: ["Precisa de pelo menos 4 celulares com internet", "Quem é o assunto da pergunta também vota", "A primeira pessoa a entrar comanda a partida pelo celular", "As perguntas começam leves. As picantes, para adultos, só entram se você ligar em Regras"],
+    previa: "previas/quem-de-nos.gif",
+    parada: "previas/quem-de-nos.png",
+    cor: "#ff9ec7", tinta: "#3b0520", letra: "cartaz"
+  },
+  {
+    nome: "Cozinha Maluca",
+    link: "https://enosgomes.github.io/cozinha-maluca/",
+    repo: "cozinha-maluca",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-28",
+    descricao: "Corte, frite e entregue em 3D antes que o cliente desista, o gás acabe ou a panela exploda.",
+    jogadores: "1 a 4 pessoas na mesma tela, com bots",
+    controles: ["celular", "joystick", "virtual", "teclado"],
+    tv: ["celular", "joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação", "Em grupo"],
+    sobre: "Escolha a casa: um bar de esquina, uma pizzaria com forno a lenha ou um restaurante chique. Compre os ingredientes, prepare os pratos e entregue os pedidos. Dá para jogar todos juntos ou time contra time, com duas cozinhas.",
+    como: ["Panela apitando? Segure Usar para tirar a pressão", "Deu fogo? Pegue o extintor na base vermelha", "Compre o botijão antes de o gás acabar", "Rato rouba comida largada no chão e na bancada"],
+    previa: "previas/cozinha-maluca.gif",
+    parada: "previas/cozinha-maluca.png",
+    cor: "#b3301f", tinta: "#fff6e3", letra: "cartaz"
   }
 ];
 
