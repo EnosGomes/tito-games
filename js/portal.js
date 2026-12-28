@@ -90,7 +90,7 @@ const versoes = {};
 const maquina = (j, i) => `<article class="maq" data-i="${i}" style="--c:${limpo(j.cor || "#8b3dff")};--t:${limpo(j.tinta || "#fff")}">
     <div class="topoMaq${modos(j).length > 1 ? " dois" : ""}">${rede(j)}${nivel(j.nivel)}</div>
     <h2 class="letreiro ${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>
-    <div class="tela">${antecipado(j) ? '<p class="novo cedo">Antecipado</p>' : eNovo(j) ? '<p class="novo">Novo</p>' : ""}<img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
+    <div class="tela">${antecipado(j) ? '<p class="novo cedo">Antecipado</p>' : j.secreto ? '<p class="novo cedo">Secreto</p>' : eNovo(j) ? '<p class="novo">Novo</p>' : ""}<img src="${limpo(j.previa)}" data-gif="${limpo(j.previa)}" data-parada="${limpo(j.parada || j.previa)}" alt="Prévia do jogo ${limpo(j.nome)}" width="480" height="360"></div>
     <div class="painel">${painel}</div>
     <div class="corpo">
       <p>${limpo(j.descricao)}</p>
@@ -110,7 +110,7 @@ function ficha(i, id) {
       <h2 ${id ? `id="${id}"` : ""} class="${limpo(j.letra || "larga")}">${limpo(j.nome)}${j.subnome ? ` <small>${limpo(j.subnome)}</small>` : ""}</h2>${id ? `<button type="button" class="fechar" aria-label="Fechar">${desenho('<path d="M5 5l14 14M19 5L5 19"/>')}</button>` : ""}</div>
     <div class="fichaCorpo">
       <img src="${limpo(parado ? j.parada || j.previa : j.previa)}" alt="" width="480" height="360">
-      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${antecipado(j) ? `<p class="novo solto cedo">Antecipado</p><p>${quandoAbre(j)}</p>` : eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º no seu pódio</p>` : ""}${v ? `<p>Você jogou ${num(v)} ${v === 1 ? "vez" : "vezes"}</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida" : "partidas"} no total</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
+      <div class="fichaDados">${nivel(j.nivel, "solta")}${rede(j, "solta")}${antecipado(j) ? `<p class="novo solto cedo">Antecipado</p><p>${quandoAbre(j)}</p>` : j.secreto ? '<p class="novo solto cedo">Secreto</p>' : eNovo(j) ? '<p class="novo solto">Novo</p>' : ""}${l ? `<p class="medalha m${l}">${trofeu(l)}${l}º no seu pódio</p>` : ""}${v ? `<p>Você jogou ${num(v)} ${v === 1 ? "vez" : "vezes"}</p>` : ""}${n ? `<p>${num(n)} ${n === 1 ? "partida" : "partidas"} no total</p>` : ""}${curtir(j, "solta")}<p data-versao="${chaveDe(j)}" ${versoes[chaveDe(j)] ? "" : "hidden"}>${limpo(versoes[chaveDe(j)] || "")}</p></div>
       <p class="sobre">${limpo(j.sobre || j.descricao)}</p>
       ${(j.como || []).length ? `<ul class="como">${j.como.map(c => `<li>${limpo(c)}</li>`).join("")}</ul>` : ""}
       <h3>Dá para jogar com</h3>
@@ -280,7 +280,7 @@ document.addEventListener("click", async e => {
   const k = b.dataset.curtir, sim = !Contador.curtiu(k);
   b.dataset.indo = 1;
   try {
-    await Contador.curtir(k, sim);
+    await Contador.curtir(k, sim, JOGOS.find(j => chaveDe(j) === k)?.secreto);
     curtidas[k] = Math.max(0, (curtidas[k] || 0) + (sim ? 1 : -1));
     pintarCurtidas(); reordenar(k);
     if (sim) { b.classList.add("pulou"); setTimeout(() => b.classList.remove("pulou"), 500) }
@@ -317,10 +317,10 @@ const contar = e => {
   const a = e.target.closest("a.jogar"); if (!a || e.button > 1) return;
   const i = a.closest(".maq")?.dataset.i ?? JOGOS.findIndex(j => endereco(j.link) === a.getAttribute("href"));
   const j = JOGOS[i]; if (!j) return;
-  Contador.jogou(chaveDe(j)); guardar("tito-ultimo", chaveDe(j));
+  Contador.jogou(chaveDe(j), j.secreto); guardar("tito-ultimo", chaveDe(j));
   jogou = chaveDe(j);
   /* jogo que dorme no Render: a aba nova passa por abrir.html, que espera ele ligar */
-  if (j.acorda && e.type === "click" && e.button === 0) { e.preventDefault(); window.open(`abrir.html?jogo=${encodeURIComponent(chaveDe(j))}`, "_blank", "noopener") }
+  if (j.acorda && !j.secreto && e.type === "click" && e.button === 0) { e.preventDefault(); window.open(`abrir.html?jogo=${encodeURIComponent(chaveDe(j))}`, "_blank", "noopener") }
 };
 document.addEventListener("click", contar);
 document.addEventListener("auxclick", contar);
@@ -382,6 +382,30 @@ if (cedo.length) {
   if (!liberado && ler("tito-pedi") === "sim") { conferir(meu); vigiar() }
   /* um acesso cancelado para de valer; sem internet, continua valendo */
   if (liberado) Contador.acesso(ler("tito-acesso")).then(ok => { if (!ok) { guardar("tito-acesso", ""); location.reload() } }).catch(() => {});
+}
+
+/* ---------- jogos secretos (js/segredos.js) ---------- */
+{
+  const d = $("cofre"), diz = t => $("sgAviso").textContent = t, tem = JOGOS.some(j => j.secreto);
+  $("segredo").hidden = !Segredos.pode;
+  $("segredo").onclick = () => { esconder(); diz(""); $("sgForm").hidden = tem; $("sgAberto").hidden = !tem; d.showModal(); (tem ? $("sgEsconde") : $("sgCod")).focus() };
+  $("sgForm").onsubmit = async e => {
+    e.preventDefault(); if ($("sgBt").disabled) return;
+    $("sgBt").disabled = true; diz("Conferindo...");
+    try {
+      if (await Segredos.tentar($("sgCod").value.toUpperCase().replace(/[^A-Z0-9]/g, ""))) { try { sessionStorage.setItem("tito-revelou", "sim") } catch (x) {} location.reload(); return }
+      diz("Código errado. Confira e tente de novo."); $("sgCod").select();
+    } catch (x) { diz("Não deu para conferir agora. Veja a internet e tente de novo.") }
+    $("sgBt").disabled = false;
+  };
+  $("sgEsconde").onclick = () => { Segredos.esquecer(); location.reload() };
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest(".fechar")) d.close() });
+  let revelou = null; try { revelou = sessionStorage.getItem("tito-revelou"); sessionStorage.removeItem("tito-revelou") } catch (x) {}
+  if (revelou) {
+    const c = cartas.find(c => JOGOS[c.dataset.i].secreto);
+    if (c) { c.scrollIntoView({ block: "center", behavior: "instant" }); c.querySelector(".jogar").focus({ preventScroll: true }); avisar("Código certo! Os jogos secretos apareceram.") }
+    else avisar("Código certo, mas os jogos não carregaram. Atualize a página.");
+  }
 }
 
 /* ---------- instalar como aplicativo ---------- */

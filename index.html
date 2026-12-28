@@ -59,6 +59,7 @@
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar jogos"></div>
       <label class="busca" id="buscaCaixa" hidden><span class="so-leitor">Buscar jogo</span><input id="busca" type="search" placeholder="Buscar jogo" autocomplete="off"></label>
       <button class="pausa" id="pausa" type="button" aria-pressed="false">Pausar prévias</button>
+      <button class="pausa" id="segredo" type="button" aria-haspopup="dialog">Código secreto</button>
     </div>
     <div class="maquinas" id="maquinas"></div>
     <p class="vazio" id="vazio" hidden>Nenhuma máquina com esse filtro. <button type="button" id="limpar">Mostrar todas</button></p>
@@ -86,11 +87,18 @@
   <p class="acAviso" id="acAviso" role="status"></p>
   <form id="acForm"><label for="acOutro">Já tem um código liberado em outro aparelho?</label><div><input id="acOutro" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button type="submit">Usar</button></div></form>
 </dialog>
+<dialog class="acesso segredo" id="cofre" aria-labelledby="sgTit">
+  <button type="button" class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2 id="sgTit">Código secreto</h2>
+  <form id="sgForm"><label for="sgCod">Digite o código para mostrar os jogos secretos neste aparelho.</label><div><input id="sgCod" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button type="submit" id="sgBt">Mostrar jogos</button></div></form>
+  <div id="sgAberto" hidden><p>Os jogos secretos estão aparecendo neste aparelho.</p><button type="button" id="sgEsconde">Esconder jogos secretos</button></div>
+  <p class="acAviso" id="sgAviso" role="status"></p>
+</dialog>
 <div class="aviso" id="aviso" role="status"></div>
 <script src="js/jogos.js"></script>
 <script src="js/qrcode.js"></script>
 <script src="js/contador.js"></script>
 <script src="js/versao.js"></script>
-<script src="js/portal.js"></script>
+<script src="js/segredos.js"></script>
 </body>
 </html>

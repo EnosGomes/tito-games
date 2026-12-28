@@ -473,25 +473,6 @@ const JOGOS = [
     cor: "#12395c", tinta: "#f7e3b0", letra: "cartaz"
   },
   {
-    nome: "Quem de Nós?",
-    link: "https://enosgomes.github.io/quem-de-nos/",
-    repo: "quem-de-nos",
-    nivel: "Fácil",
-    online: false,
-    lancado: "2026-12-28",
-    descricao: "Sai uma pergunta sobre alguém do grupo e todo mundo vota em segredo pelo celular.",
-    jogadores: "4 a 12 pessoas, cada uma com seu celular",
-    controles: ["celular"],
-    tv: ["celular"],
-    roda: ["PC", "TV", "Navegador"],
-    tipos: ["Em grupo"],
-    sobre: "Abra o jogo na TV ou no computador, e cada pessoa entra apontando a câmera do celular para o QR code. A tela sorteia alguém e uma pergunta sobre essa pessoa. Ela mostra só quem foi mais votado, nunca quem votou em quem. No final sai o ranking.",
-    como: ["Precisa de pelo menos 4 celulares com internet", "Quem é o assunto da pergunta também vota", "A primeira pessoa a entrar comanda a partida pelo celular", "As perguntas começam leves. As picantes, para adultos, só entram se você ligar em Regras"],
-    previa: "previas/quem-de-nos.gif",
-    parada: "previas/quem-de-nos.png",
-    cor: "#ff9ec7", tinta: "#3b0520", letra: "cartaz"
-  },
-  {
     nome: "Cozinha Maluca",
     link: "https://enosgomes.github.io/cozinha-maluca/",
     repo: "cozinha-maluca",

@@ -95,6 +95,16 @@ Quando chegar um Pix: veja o código de 8 letras e números na mensagem ou no id
 
 Limites: o Pix não é conferido sozinho, porque a chave é pessoal. E a trava é só do portal: quem já tiver o link direto do jogo entra.
 
+## Jogos secretos
+
+O botão "Código secreto", ao lado de "Pausar prévias", mostra os jogos secretos para quem tem o código. O aparelho lembra. Para tirar, clique de novo no botão e em "Esconder jogos secretos".
+
+- Os textos e as imagens ficam embaralhados na pasta `segredos/`. O código não fica no projeto: anote.
+- Para esconder mais um jogo, com o mesmo código: coloque ele normalmente em `js/jogos.js` e, antes de enviar, rode `node ferramentas/segredo.mjs guardar chave-do-jogo`. Se ele nunca passou pelo GitHub aberto, nem o histórico mostra.
+- Para trocar o código: `node ferramentas/segredo.mjs trocar`. Os aparelhos que já tinham aberto perdem o acesso.
+- As partidas e curtidas dos secretos ficam só no aparelho, porque os contadores são públicos.
+- O portal esconde a máquina, não o jogo: quem tem o endereço direto consegue abrir. Para fechar isso, o próprio jogo precisa pedir o código.
+
 ## Futebol e Vôlei
 
 O Futebol é o projeto `travinha`, e o Vôlei é o projeto `volei`, cada um com seu endereço no Render. Não mexa no `chave` do Futebol: ele guarda as jogadas e curtidas do antigo Bola na Rua.

@@ -54,7 +54,8 @@ const Contador = (() => {
       throw r.status;
     },
     curtiu: jogo => mem.ler(`tito-curti-${jogo}`) === "sim",
-    async curtir(jogo, sim) {
+    async curtir(jogo, sim, secreto) {
+      if (secreto) return mem.por(`tito-curti-${jogo}`, sim ? "sim" : "nao");   /* os contadores são públicos: jogo secreto fica só no aparelho */
       const r = await enviar(`curtidas/${jogo}`, "PUT", { ".sv": { increment: sim ? 1 : -1 } });
       if (!r.ok) throw r.status;
       mem.por(`tito-curti-${jogo}`, sim ? "sim" : "nao");
@@ -63,11 +64,11 @@ const Contador = (() => {
     /* quantas vezes esta pessoa abriu o jogo. Fica só no navegador dela.
        Quem já jogava antes desta conta existir começa com 1 */
     vezes: jogo => +mem.ler(`tito-vezes-${jogo}`) || (mem.ler(`tito-jogou-${jogo}`) ? 1 : 0),
-    jogou(jogo) {
+    jogou(jogo, secreto) {
       if (Date.now() - ultima > 3000) { ultima = Date.now(); mem.por(`tito-vezes-${jogo}`, this.vezes(jogo) + 1) }   /* clique duplo conta uma vez */
       if (!base) return;
       const k = `tito-jogou-${jogo}`, agora = Date.now();
-      if (agora - (+mem.ler(k) || 0) > REPETE) { mem.por(k, agora); enviar(`jogadas/${jogo}`, "PUT", MAIS_UM).catch(() => {}) }
+      if (agora - (+mem.ler(k) || 0) > REPETE) { mem.por(k, agora); if (!secreto) enviar(`jogadas/${jogo}`, "PUT", MAIS_UM).catch(() => {}) }
       if (!mem.ler("tito-testou")) { mem.por("tito-testou", "sim"); enviar("testaram", "PUT", MAIS_UM).catch(() => {}) }
     }
   };

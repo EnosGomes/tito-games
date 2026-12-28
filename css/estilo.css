@@ -192,3 +192,10 @@ h1{font-size:clamp(30px,3.3vw,44px)}
   .maquinas{gap:52px}.letreiro.cartaz{font-size:40px}.letreiro.mao{font-size:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- jogos secretos ---------- */
+.segredo{width:min(480px,calc(100vw - 20px))}.segredo label{display:block;margin:0 0 14px}
+.segredo form>div{display:flex;flex-wrap:wrap;gap:10px}
+.segredo input{flex:1 1 170px;min-width:0;min-height:50px;padding:0 14px;border:2px solid #8b3dff;border-radius:12px;background:transparent;color:inherit;font:700 20px/1 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.segredo form button,#sgEsconde{min-height:50px;padding:0 20px;border-radius:12px;font-weight:800;background:var(--ficha);color:var(--fichatinta)}
+#sgEsconde{margin-top:16px}.segredo .acAviso{min-height:1.5em;margin-top:12px}
