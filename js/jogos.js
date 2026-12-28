@@ -358,6 +358,24 @@ const JOGOS = [
     previa: "previas/conves-zero.gif",
     parada: "previas/conves-zero.png",
     cor: "#1d7f86", tinta: "#fff1da", letra: "cartaz"
+  },
+  {
+    nome: "Caçapa",
+    link: "https://enosgomes.github.io/cacapa/",
+    repo: "cacapa",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-28",
+    descricao: "Sinuca de boteco com o controle do Wii no lugar do taco: a força é a do seu braço.",
+    jogadores: "1 pessoa contra o computador",
+    controles: ["wii"],
+    roda: ["PC", "Navegador"],
+    tipos: ["Esporte"],
+    sobre: "Aponte o controle do Wii para a TV, mire e dê a tacada de verdade: quanto mais rápido o braço, mais forte a branca sai. Tem sinuca brasileira, bola 8 e treino livre, três adversários, replay das jogadas bonitas e uma loja de tacos, panos e bolas.",
+    como: ["Só dá para jogar com o controle do Wii com MotionPlus, no Chrome ou no Edge do computador", "Antes da primeira partida, faça Calibrar a força", "Mire, segure B para travar a mira, puxe o braço e bata", "Com o B seguro, as setas escolhem onde o taco pega na branca, para dar efeito", "Quer ajuda para mirar? Ligue a linha de mira nos Ajustes"],
+    previa: "previas/cacapa.gif",
+    parada: "previas/cacapa.png",
+    cor: "#14724a", tinta: "#f7f1e3", letra: "cartaz"
   }
 ];
 
