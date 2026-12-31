@@ -33,6 +33,8 @@
               "wii"      controle do Wii com MotionPlus, no Chrome ou Edge do PC
               "virtual"  botões e alavanca desenhados na tela do celular ou tablet
               "teclado"
+              "camera"   o corpo da pessoa, visto pela webcam
+              "mouse"
               "toque"    basta tocar na tela
    tv         "remoto", "celular" ou "joystick": o que a pessoa precisa
               ter na mão para jogar na TV. Aceita mais de um.
@@ -528,6 +530,24 @@ const JOGOS = [
     previa: "previas/show-de-perguntas.gif",
     parada: "previas/show-de-perguntas.png",
     cor: "#d3312b", tinta: "#fff6e3", letra: "cartaz"
+  },
+  {
+    nome: "Feira Voadora",
+    link: "https://enosgomes.github.io/feira-voadora/",
+    repo: "feira-voadora",
+    nivel: "Médio",
+    online: false,
+    lancado: "2026-12-31",
+    descricao: "Fique na frente da câmera e corte no ar, com as próprias mãos, as frutas que voam da feira.",
+    jogadores: "1 pessoa",
+    controles: ["camera", "mouse", "toque"],
+    roda: ["PC", "Celular", "Tablet", "Navegador"],
+    tipos: ["Ação"],
+    sobre: "Corte com as duas mãos, com uma só ou segurando uma espada. Tem modo clássico, 1 minuto e treino, e as moedas das partidas compram espadas na loja. A imagem da câmera é lida no seu aparelho: não é gravada nem enviada.",
+    como: ["Fique de pé, a uns 2 metros da câmera, e afaste os móveis", "Passe a mão rápido: mão devagar não corta", "Duas ou mais frutas de uma vez dão combo", "Não encoste na casa de marimbondo", "Sem câmera, dá para jogar com o mouse ou o dedo"],
+    previa: "previas/feira-voadora.gif",
+    parada: "previas/feira-voadora.png",
+    cor: "#ffc928", tinta: "#3b0f2e", letra: "cartaz"
   }
 ];
 

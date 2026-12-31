@@ -48,6 +48,8 @@ const jeitos = {
   wii: ["Controle do Wii, no computador", '<rect x="7.5" y="1" width="9" height="22" rx="2.5"/><path d="M12 4v4M10 6h4M12 18.5v.1M12 20.6v.1"/><circle cx="12" cy="12" r="1.3"/>'],
   virtual: ["Controles na tela do celular ou tablet", '<rect x="1.5" y="5" width="21" height="14" rx="3"/><circle cx="7.5" cy="12" r="2.6"/><circle cx="17.5" cy="10" r=".8"/><circle cx="15.5" cy="14" r=".8"/>'],
   teclado: ["Teclado", '<rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5.5 9.5v.1M9.5 9.5v.1M13.5 9.5v.1M17.5 9.5v.1M7.5 14.5h9"/>'],
+  camera: ["Seu corpo, na frente da câmera", '<rect x="1.5" y="6" width="14.5" height="12" rx="3"/><path d="M16 10.5l6.5-3.5v10L16 13.5z"/>'],
+  mouse: ["Mouse", '<rect x="6" y="1.5" width="12" height="21" rx="6"/><path d="M12 6v4"/>'],
   toque: ["Toque na tela", '<path d="M9 12V5a2 2 0 0 1 4 0v6l5 1.3a2.5 2.5 0 0 1 1.9 2.9L19 22h-8l-5-6.5a1.8 1.8 0 0 1 2.7-2.3z"/>']
 };
 const desenho = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -58,6 +60,7 @@ function avisos(j) {
   if (tv.includes("remoto")) l.push(["remoto", "Funciona com o controle remoto da TV"]);
   if (tv.includes("celular")) l.push(["celular", "O celular vira controle"]);
   if (tv.length === 1 && tv[0] === "joystick") l.push(["joystick", "Na TV, só com controle de videogame"]);
+  if ((j.controles || []).includes("camera")) l.push(["camera", "Jogue com o corpo, usando a câmera"]);
   if ((j.controles || []).includes("virtual")) l.push(["virtual", "No celular e tablet, controles na tela"]);
   return l.map(([k, t]) => `<li class="${k}">${desenho(jeitos[k][1])}${t}</li>`).join("");
 }
