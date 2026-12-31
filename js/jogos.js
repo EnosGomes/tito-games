@@ -548,6 +548,25 @@ const JOGOS = [
     previa: "previas/feira-voadora.gif",
     parada: "previas/feira-voadora.png",
     cor: "#ffc928", tinta: "#3b0f2e", letra: "cartaz"
+  },
+  {
+    nome: "Encontre a Palavra",
+    link: "https://encontre-a-palavra.onrender.com/",
+    repo: "encontre-a-palavra",
+    nivel: "Médio",
+    online: true,
+    lancado: "2026-12-31",
+    descricao: "Caça-palavras com roleta: gire, ganhe seu tempo e ache a palavra antes que ele acabe.",
+    jogadores: "1 a 4 pessoas na mesma tela, na TV ou online, com bots",
+    controles: ["celular", "joystick", "virtual", "teclado", "mouse", "toque"],
+    tv: ["celular", "joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Palavras", "Em grupo"],
+    sobre: "O caça-palavras da revistinha virou disputa. O tabuleiro é o mesmo para todos, mas cada um procura a sua palavra, com o tempo que a roleta der: de 5 a 60 segundos. Achou, joga de novo; perdeu, a palavra vai para a repescagem e outro pode pegar. Tem oito temas de palavras, sete tamanhos de tabuleiro e cinco visuais.",
+    como: ["Na TV, aponte a câmera para o QR code e o celular vira controle", "Tabuleiro 5x5 ou 10x10 dá partida rápida", "Para jogar sem pressa, escolha o modo Livre: não tem roleta nem tempo", "Travou no modo Livre? Ligue a ajuda para ver a lista", "No online, o servidor pode levar cerca de 1 minuto para acordar"],
+    previa: "previas/encontre-a-palavra.gif",
+    parada: "previas/encontre-a-palavra.png",
+    cor: "#2333c4", tinta: "#ffd21f", letra: "cartaz"
   }
 ];
 
