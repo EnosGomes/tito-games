@@ -490,6 +490,25 @@ const JOGOS = [
     previa: "previas/cozinha-maluca.gif",
     parada: "previas/cozinha-maluca.png",
     cor: "#b3301f", tinta: "#fff6e3", letra: "cartaz"
+  },
+  {
+    nome: "Rumo à Arca",
+    link: "https://enosgomes.github.io/rumo-a-arca/",
+    repo: "rumo-a-arca",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-31",
+    descricao: "Quiz bíblico em equipes: cada acerto leva o seu bicho mais perto da arca.",
+    jogadores: "Sozinho ou de 2 a 4 equipes, na mesma tela",
+    controles: ["remoto", "teclado", "toque"],
+    tv: ["remoto"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Em grupo"],
+    sobre: "Escolha um bicho para cada equipe e abra as cartas do painel. São 180 perguntas em seis provas: perguntas, que cena é essa, mímica, quem sou eu, versículos e verdade ou mentira. A partida dura de 10 a 40 minutos e pode continuar depois.",
+    como: ["Tem nível para crianças, adolescentes e adultos, ou todos juntos", "As cartas de baixo valem mais", "Errou? A próxima equipe pode ficar com os pontos", "Duas cartas escondem pontos em dobro, e a pergunta final vale 50"],
+    previa: "previas/rumo-a-arca.gif",
+    parada: "previas/rumo-a-arca.png",
+    cor: "#1a7fb0", tinta: "#ffffff", letra: "cartaz"
   }
 ];
 
