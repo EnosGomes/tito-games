@@ -503,12 +503,31 @@ const JOGOS = [
     controles: ["remoto", "teclado", "toque"],
     tv: ["remoto"],
     roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
-    tipos: ["Em grupo"],
+    tipos: ["Perguntas", "Em grupo"],
     sobre: "Escolha um bicho para cada equipe e abra as cartas do painel. São 180 perguntas em seis provas: perguntas, que cena é essa, mímica, quem sou eu, versículos e verdade ou mentira. A partida dura de 10 a 40 minutos e pode continuar depois.",
     como: ["Tem nível para crianças, adolescentes e adultos, ou todos juntos", "As cartas de baixo valem mais", "Errou? A próxima equipe pode ficar com os pontos", "Duas cartas escondem pontos em dobro, e a pergunta final vale 50"],
     previa: "previas/rumo-a-arca.gif",
     parada: "previas/rumo-a-arca.png",
     cor: "#1a7fb0", tinta: "#ffffff", letra: "cartaz"
+  },
+  {
+    nome: "Show de Perguntas",
+    link: "https://enosgomes.github.io/show-de-perguntas/",
+    repo: "show-de-perguntas",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-31",
+    descricao: "A TV pergunta, o celular responde e joga torta na cara dos amigos.",
+    jogadores: "1 a 6 pessoas, com robôs para completar",
+    controles: ["celular", "toque"],
+    tv: ["celular"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Perguntas", "Em grupo"],
+    sobre: "Um programa de auditório na sua sala, apresentado pelo Seu Bicudo. São três rodadas: aquecimento, sabotagem com poderes e aposta final. Tem comida, música, novela, Brasil, bichos, ciência, esporte e filmes.",
+    como: ["Aponte a câmera para o QR code e monte seu boneco", "Cada partida sorteia 8 de 17 poderes", "Duas certas seguidas dão mais uma carta", "Na última pergunta dá para apostar tudo", "Precisa de internet. Melhor com todos no mesmo Wi-Fi"],
+    previa: "previas/show-de-perguntas.gif",
+    parada: "previas/show-de-perguntas.png",
+    cor: "#d3312b", tinta: "#fff6e3", letra: "cartaz"
   }
 ];
 
