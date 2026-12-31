@@ -567,6 +567,24 @@ const JOGOS = [
     previa: "previas/encontre-a-palavra.gif",
     parada: "previas/encontre-a-palavra.png",
     cor: "#2333c4", tinta: "#ffd21f", letra: "cartaz"
+  },
+  {
+    nome: "Última!",
+    link: "https://enosgomes.github.io/uno/",
+    repo: "uno",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-31",
+    descricao: "Combine cor ou número e fique sem cartas antes dos outros, com fogo, gelo e bomba na mesa.",
+    jogadores: "1 pessoa contra 1 a 3 bots",
+    controles: ["toque", "mouse", "teclado"],
+    roda: ["PC", "Celular", "Tablet", "Navegador"],
+    tipos: ["Cartas"],
+    sobre: "Jogo de cartas numa mesa de pôquer, em três modos. O Tradicional tem as regras de sempre. O Minhas Regras deixa ligar e desligar nove regras da casa. O Poderes tem fogo, gelo, raio, bomba, tornado, escudo, espelho e buraco negro.",
+    como: ["Com 2 cartas na mão, aperte Última! antes de jogar a penúltima", "Sem carta que sirva? Compre do monte", "Os bots têm nível fácil, médio e difícil", "No teclado: setas escolhem, Enter joga e Espaço compra"],
+    previa: "previas/ultima.gif",
+    parada: "previas/ultima.png",
+    cor: "#ffc23c", tinta: "#3a0a1c", letra: "cartaz"
   }
 ];
 
