@@ -585,6 +585,25 @@ const JOGOS = [
     previa: "previas/ultima.gif",
     parada: "previas/ultima.png",
     cor: "#ffc23c", tinta: "#3a0a1c", letra: "cartaz"
+  },
+  {
+    nome: "Dominó",
+    link: "https://enosgomes.github.io/domino/",
+    repo: "domino",
+    nivel: "Fácil",
+    online: false,
+    lancado: "2026-12-31",
+    descricao: "A mesa fica na TV e as suas peças, escondidas, no seu celular.",
+    jogadores: "1 a 4 pessoas, com bots nas vagas",
+    controles: ["celular", "toque"],
+    tv: ["celular"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Tabuleiro", "Em grupo"],
+    sobre: "Abra a mesa na TV ou no computador, e cada pessoa entra com o celular pelo QR code. Dá para jogar cada um por si ou em duplas, no modo normal ou em pontos de 5. Se um celular cair, um bot joga no lugar até ele voltar.",
+    como: ["O maior camburão da mesa começa", "Sem peça que encaixe? Compre do monte. Com 4 jogadores não há monte", "Jogo fechado: ganha quem tem menos pontos na mão", "Precisa de internet. Melhor com todos no mesmo Wi-Fi", "O treino funciona em um aparelho só"],
+    previa: "previas/domino.gif",
+    parada: "previas/domino.png",
+    cor: "#0f5a6e", tinta: "#ffd24a", letra: "cartaz"
   }
 ];
 
