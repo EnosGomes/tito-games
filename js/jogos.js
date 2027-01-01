@@ -624,6 +624,25 @@ const JOGOS = [
     previa: "previas/jogo-da-forca.gif",
     parada: "previas/jogo-da-forca.png",
     cor: "#7a4a24", tinta: "#fff1d0", letra: "cartaz"
+  },
+  {
+    nome: "Brasil",
+    link: "https://enosgomes.github.io/brasil/",
+    repo: "brasil",
+    nivel: "Médio",
+    online: false,
+    lancado: "2027-01-01",
+    descricao: "Jogo de tabuleiro em 3D: compre cidades, financie a casa própria, fuja do Leão e vença na vida.",
+    jogadores: "2 a 6 na mesa: pessoas no mesmo aparelho e bots",
+    controles: ["joystick", "teclado", "mouse", "toque"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Tabuleiro", "Em grupo"],
+    sobre: "Escolha um personagem e tente vencer na vida, com humor e crítica social. Tem cartas, prisão, eleições e um sonho secreto para cada um. A partida vai de 30 minutos a sem limite de tempo, e o tabuleiro tem três visuais: Clássico, Cordel e Rua.",
+    como: ["Vence quem juntar casa própria quitada, nome limpo e o sonho secreto", "Na partida de 30 minutos, duas das três bastam", "Todos jogam no mesmo aparelho, um de cada vez", "Bots no Fácil, Médio ou Difícil"],
+    previa: "previas/brasil.gif",
+    parada: "previas/brasil.png",
+    cor: "#1f6b45", tinta: "#f7cb3e", letra: "cartaz"
   }
 ];
 
