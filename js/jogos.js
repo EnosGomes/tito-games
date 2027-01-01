@@ -604,6 +604,26 @@ const JOGOS = [
     previa: "previas/domino.gif",
     parada: "previas/domino.png",
     cor: "#0f5a6e", tinta: "#ffd24a", letra: "cartaz"
+  },
+  {
+    nome: "Jogo da Forca",
+    link: "https://enosgomes.github.io/pirata-ao-mar/",
+    repo: "pirata-ao-mar",
+    nivel: "Fácil",
+    online: true,
+    offline: false,
+    lancado: "2027-01-01",
+    descricao: "Forca com piratas: acerte a palavra antes de cair da prancha no meio dos tubarões.",
+    jogadores: "1 a 5 pessoas, cada uma no seu aparelho, com bots",
+    controles: ["joystick", "teclado", "toque"],
+    tv: ["joystick"],
+    roda: ["PC", "TV", "Celular", "Tablet", "Navegador"],
+    tipos: ["Palavras", "Em grupo"],
+    sobre: "Quem está na prancha não sabe a palavra; os outros sabem. Chute uma letra por vez ou arrisque tudo. Cada erro é um passo e no sexto você cai no mar. Cada pirata tem três vidas, e a loja troca moedas do jogo por visual novo.",
+    como: ["Crie a sala e mande o convite para os amigos", "Quem criou a sala deixa o jogo aberto até o fim", "Sozinho? Coloque bots e escolha a dificuldade", "O Treino ensina a jogar com calma"],
+    previa: "previas/jogo-da-forca.gif",
+    parada: "previas/jogo-da-forca.png",
+    cor: "#7a4a24", tinta: "#fff1d0", letra: "cartaz"
   }
 ];
 
